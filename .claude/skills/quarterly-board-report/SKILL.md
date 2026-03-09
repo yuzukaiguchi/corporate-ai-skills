@@ -1,11 +1,11 @@
 ---
 name: quarterly-board-report
-description: "四半期取締役会報告スライド（PPTX）の作成スキル。四半期の財務実績・SaaS KPI・事業進捗をBCGスタイルのPowerPointで自動生成し、PDF化して00_報告用資料/四半期報告書/に格納する。月次報告3ヶ月分を統合し、四半期ベースの分析・計画対比・トレンド分析を追加する。使用トリガー: 四半期報告、Q1/Q2/Q3/Q4報告、四半期レビュー、quarterly report、quarterly board report、四半期取締役会。このスキルを使う場合は、先にPPTXスキルのSKILL.md（pptxgenjs.mdを含む）と月次報告スキルを読むこと。"
+description: "四半期取締役会報告スライド（PPTX）の作成スキル。四半期の財務実績・SaaS KPI・事業進捗をコーポレートスタイルのPowerPointで自動生成し、PDF化して00_報告用資料/四半期報告書/に格納する。月次報告3ヶ月分を統合し、四半期ベースの分析・計画対比・トレンド分析を追加する。使用トリガー: 四半期報告、Q1/Q2/Q3/Q4報告、四半期レビュー、quarterly report、quarterly board report、四半期取締役会。このスキルを使う場合は、先にPPTXスキルのSKILL.md（pptxgenjs.mdを含む）と月次報告スキルを読むこと。"
 ---
 
 # 四半期取締役会報告スライド作成スキル
 
-B2B SaaS企業の四半期取締役会報告をBCGスタイルのPowerPointで生成する。月次報告の拡張版で、四半期ベースの深い分析を加える。
+B2B SaaS企業の四半期取締役会報告をコーポレートスタイルのPowerPointで生成する。月次報告の拡張版で、四半期ベースの深い分析を加える。
 
 **前提**: PPTXスキルのSKILL.md → pptxgenjs.md、および月次報告スキルを先に読むこと。
 
@@ -13,9 +13,9 @@ B2B SaaS企業の四半期取締役会報告をBCGスタイルのPowerPointで�
 
 ## デザインテーマ
 
-**テーマ: `pptx-bcg-theme` を参照**
+**テーマ: `pptx-corporate-theme` を参照**
 
-スライド生成コードを書く前に、必ず `.claude/skills/pptx-bcg-theme/SKILL.md` を読むこと。カラーパレット、フォント、座標管理、テーブル・グラフ・KPIカード・Key Insightボックスのスタイルが定義されている。ヘルパー関数テンプレートは `.claude/skills/pptx-bcg-theme/scripts/helpers.js` を参照。
+スライド生成コードを書く前に、必ず `.claude/skills/pptx-corporate-theme/SKILL.md` を読むこと。カラーパレット、フォント、座標管理、テーブル・グラフ・KPIカード・Key Insightボックスのスタイルが定義されている。ヘルパー関数テンプレートは `.claude/skills/pptx-corporate-theme/scripts/helpers.js` を参照。
 
 ---
 
@@ -63,7 +63,7 @@ B2B SaaS企業の四半期取締役会報告をBCGスタイルのPowerPointで�
 
 ### Step 4: スライド生成
 
-**スライド生成コードを書く前に、必ず `pptx-bcg-theme` のSKILL.mdとhelpers.jsを読むこと。**
+**スライド生成コードを書く前に、必ず `pptx-corporate-theme` のSKILL.mdとhelpers.jsを読むこと。**
 
 **スライド構成**: `pptx-slide-patterns` カタログからパターンを選択・組み合わせる。構成は報告内容に応じて自由に変更可能。
 
@@ -152,8 +152,8 @@ libreoffice --headless --convert-to pdf <output.pptx>
 | ファイル | 内容 | 読むタイミング |
 |---------|------|--------------|
 | `.claude/skills/pptx-slide-patterns/SKILL.md` | スライドパターンカタログ（パターンID・レイアウト図・入力データ仕様） | Step 4 のスライド構成決定時 |
-| `.claude/skills/pptx-bcg-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード） | Step 4 のコード記述前 |
-| `.claude/skills/pptx-bcg-theme/scripts/helpers.js` | ヘルパー関数テンプレート | Step 4 のコード記述時 |
+| `.claude/skills/pptx-corporate-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード） | Step 4 のコード記述前 |
+| `.claude/skills/pptx-corporate-theme/scripts/helpers.js` | ヘルパー関数テンプレート | Step 4 のコード記述時 |
 | `references/analysis-logic.md` | 四半期分析ロジック（累計集計・NRR/GRR・コホート分析） | Step 3 の分析前 |
 | `.claude/skills/monthly-board-report/` | 月次報告スキル（基本分析ロジック） | 全体の前提として |
 | `02_仕様・設計/scripts/calc_rpo.py` | RPO/cRPO/MRR算出スクリプト | Step 3 のKPI算出時 |

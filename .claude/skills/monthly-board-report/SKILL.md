@@ -1,6 +1,6 @@
 ---
 name: monthly-board-report
-description: "月次取締役会報告スライド（PPTX）の作成スキル。B2B SaaSビジネスの月次財務報告用PowerPointを、マッキンゼースタイルの高密度・プロフェッショナルなデザインで自動生成する。Freee会計データ（PL/BS）、Salesforce商談・契約データ（日割り売上・ARR・Booking）、QuickBooks（米国子会社）、事業計画データを統合し、取締役会向け報告スライドを作成する。使用トリガー: 月次報告、取締役会報告、取締役会資料、ボードレポート、月次スライド、月次プレゼン、board report、monthly report slides、月次レポート。このスキルを使う場合は、先にPPTXスキルのSKILL.md（pptxgenjs.mdを含む）を読んでからこのスキルを読むこと。"
+description: "月次取締役会報告スライド（PPTX）の作成スキル。B2B SaaSビジネスの月次財務報告用PowerPointを、エグゼクティブスタイルの高密度・プロフェッショナルなデザインで自動生成する。Freee会計データ（PL/BS）、Salesforce商談・契約データ（日割り売上・ARR・Booking）、QuickBooks（米国子会社）、事業計画データを統合し、取締役会向け報告スライドを作成する。使用トリガー: 月次報告、取締役会報告、取締役会資料、ボードレポート、月次スライド、月次プレゼン、board report、monthly report slides、月次レポート。このスキルを使う場合は、先にPPTXスキルのSKILL.md（pptxgenjs.mdを含む）を読んでからこのスキルを読むこと。"
 ---
 
 # 月次取締役会報告スライド作成スキル
@@ -13,9 +13,9 @@ B2B SaaS企業の月次取締役会報告用PowerPointを、戦略コンサル�
 
 ## デザインテーマ
 
-**テーマ: `pptx-mckinsey-theme` を参照**
+**テーマ: `pptx-executive-theme` を参照**
 
-スライド生成コードを書く前に、必ず `.claude/skills/pptx-mckinsey-theme/SKILL.md` を読むこと。カラーパレット、フォント、座標管理、テーブル・グラフ・KPIカードのスタイルが定義されている。
+スライド生成コードを書く前に、必ず `.claude/skills/pptx-executive-theme/SKILL.md` を読むこと。カラーパレット、フォント、座標管理、テーブル・グラフ・KPIカードのスタイルが定義されている。
 
 ---
 
@@ -206,7 +206,7 @@ Google Sheets ID: {sfdc_sheets_doc_id}
 
 ### Step 5: スライド生成（ビルド実行）
 
-**スライド生成コードを書く前に、必ず `pptx-mckinsey-theme` のSKILL.mdを読むこと。**
+**スライド生成コードを書く前に、必ず `pptx-executive-theme` のSKILL.mdを読むこと。**
 
 スクリプトは `shared/scripts/` に共通化されており、月固有の値は `config.json` から読み込む。ビルドはオーケストレーター `run.sh` で1コマンド実行する。
 
@@ -230,7 +230,7 @@ shared/
   scripts/
     lib/
       config_loader.js                 # config.json 読み込み + パス解決
-      theme.js                         # McKinsey テーマ定数・共通関数
+      theme.js                         # Executive テーマ定数・共通関数
     01_generate_board_report.js        # 表紙+本編9枚 → output/main_slides_{suffix}.pptx
     02_build_pl_slides.js              # PL詳細ディバイダー+3枚 → output/pl_detail_slides_{suffix}.pptx
     03_build_us_slides.js              # 米国子会社ディバイダー+3枚 → output/us_slides_{suffix}.pptx
@@ -250,7 +250,7 @@ YYYY年M月/
 
 **共通ライブラリ**:
 - `lib/config_loader.js`: `MONTH_DIR` 環境変数 or CLI引数（`node script.js 2026年3月`）で月ディレクトリを特定し、`config.json` を読み込む。`DATA_DIR`, `OUTPUT_DIR`, `MONTH_DIR` をエクスポート
-- `lib/theme.js`: McKinseyテーマの定数（`SLIDE_W`, `SLIDE_H`, `M`, `COLORS` 等）と共通関数（`addTitleBar`, `addFooter`, `fmt`, `fmtPct` 等）を集約
+- `lib/theme.js`: Executiveテーマの定数（`SLIDE_W`, `SLIDE_H`, `M`, `COLORS` 等）と共通関数（`addTitleBar`, `addFooter`, `fmt`, `fmtPct` 等）を集約
 
 **スライド構成**: `pptx-slide-patterns` カタログからパターンを選択・組み合わせる。構成は報告内容に応じて自由に変更可能。
 
@@ -410,9 +410,9 @@ bash shared/run.sh 2026年3月
 | ファイル | 内容 | 読むタイミング |
 |---------|------|--------------|
 | `.claude/skills/pptx-slide-patterns/SKILL.md` | スライドパターンカタログ（パターンID・レイアウト図・入力データ仕様） | Step 5 のスライド構成決定時 |
-| `.claude/skills/pptx-mckinsey-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード） | Step 5 のコード記述前 |
+| `.claude/skills/pptx-executive-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード） | Step 5 のコード記述前 |
 | `references/analysis-logic.md` | KPI算出ロジック、データソースマッピング | Step 4 の分析前 |
 | `03_月次報告/shared/scripts/` | 共通スクリプト一式（全月共通） | スクリプト修正時 |
-| `03_月次報告/shared/scripts/lib/theme.js` | McKinseyテーマ定数・共通関数 | テーマ修正時 |
+| `03_月次報告/shared/scripts/lib/theme.js` | Executiveテーマ定数・共通関数 | テーマ修正時 |
 | `03_月次報告/shared/scripts/lib/config_loader.js` | config.json読み込み・パス解決 | パス解決の仕組み確認時 |
 | `03_月次報告/2026年2月/config.json` | config.jsonのリファレンス実装 | 翌月作成時 |

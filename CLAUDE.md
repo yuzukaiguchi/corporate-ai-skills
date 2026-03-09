@@ -35,8 +35,8 @@
 | `quarterly-board-report` | 四半期取締役会報告スライド（PPTX） |
 | `business-plan-report` | 中期事業計画スライド（PPTX） |
 | `pptx-slide-patterns` | 再利用可能なスライドパターンカタログ（報告書スキルから参照） |
-| `pptx-mckinsey-theme` | マッキンゼースタイルのスライドデザインテーマ |
-| `pptx-bcg-theme` | BCG スタイルのスライドデザインテーマ |
+| `pptx-executive-theme` | 濃紺 + グレー階調のエグゼクティブ向けスライドテーマ |
+| `pptx-corporate-theme` | グリーン + グレー階調のコーポレートスライドテーマ |
 | `auth-setup` | MCP サーバーの認証状態一括確認・再認証案内 |
 | `monthly-close-check` | 月次締めチェック — 計上漏れ検出・締め処理状況確認 |
 
@@ -62,7 +62,8 @@
 
 ## 言語
 
-- スキルファイル・コード: 英語
+- スキルファイル（SKILL.md）: 日本語
+- コード内の変数名・コメント: 英語
 - ユーザーへの報告・出力: `config/company.yaml` の `company.language` に従う（デフォルト: 日本語）
 
 ## ファイル配置ルール

@@ -1,11 +1,11 @@
 ---
 name: business-plan-report
-description: "中期事業計画スライド（PPTX）の作成スキル。FY2026-FY2028の3カ年事業計画をBCGスタイルのPowerPointで自動生成し、PDF化して00_報告用資料/事業計画/に格納する。事業計画シミュレーション結果（Excel）、Freee実績データ、SFDC商談データ、人員計画を統合し、取締役会・経営会議向けの事業計画プレゼンテーションを作成する。使用トリガー: 事業計画スライド、中期計画、3カ年計画、事業計画プレゼン、business plan slides、mid-term plan presentation。このスキルを使う場合は、先にPPTXスキルのSKILL.md（pptxgenjs.mdを含む）を読んでからこのスキルを読むこと。"
+description: "中期事業計画スライド（PPTX）の作成スキル。FY2026-FY2028の3カ年事業計画をコーポレートスタイルのPowerPointで自動生成し、PDF化して00_報告用資料/事業計画/に格納する。事業計画シミュレーション結果（Excel）、Freee実績データ、SFDC商談データ、人員計画を統合し、取締役会・経営会議向けの事業計画プレゼンテーションを作成する。使用トリガー: 事業計画スライド、中期計画、3カ年計画、事業計画プレゼン、business plan slides、mid-term plan presentation。このスキルを使う場合は、先にPPTXスキルのSKILL.md（pptxgenjs.mdを含む）を読んでからこのスキルを読むこと。"
 ---
 
 # 中期事業計画スライド作成スキル
 
-B2B SaaS企業の中期事業計画（3カ年）を、BCGスタイルのPowerPointで生成する。
+B2B SaaS企業の中期事業計画（3カ年）を、コーポレートスタイルのPowerPointで生成する。
 
 **前提**: このスキルはPPTXスキルの上に構築されている。先にPPTXスキルのSKILL.md → pptxgenjs.md を読んでおくこと。
 
@@ -13,9 +13,9 @@ B2B SaaS企業の中期事業計画（3カ年）を、BCGスタイルのPowerPoi
 
 ## デザインテーマ
 
-**テーマ: `pptx-bcg-theme` を参照**
+**テーマ: `pptx-corporate-theme` を参照**
 
-スライド生成コードを書く前に、必ず `.claude/skills/pptx-bcg-theme/SKILL.md` を読むこと。カラーパレット、フォント、座標管理、テーブル・グラフ・KPIカード・Key Insightボックス・マイルストーンバーのスタイルが定義されている。ヘルパー関数テンプレートは `.claude/skills/pptx-bcg-theme/scripts/helpers.js` を参照。
+スライド生成コードを書く前に、必ず `.claude/skills/pptx-corporate-theme/SKILL.md` を読むこと。カラーパレット、フォント、座標管理、テーブル・グラフ・KPIカード・Key Insightボックス・マイルストーンバーのスタイルが定義されている。ヘルパー関数テンプレートは `.claude/skills/pptx-corporate-theme/scripts/helpers.js` を参照。
 
 ---
 
@@ -89,7 +89,7 @@ Pythonスクリプトで全ソースから必要データを抽出し、2つのJ
 
 ### Step 4: スライド生成
 
-**スライド生成コードを書く前に、必ず `pptx-bcg-theme` のSKILL.mdとhelpers.jsを読むこと。**
+**スライド生成コードを書く前に、必ず `pptx-corporate-theme` のSKILL.mdとhelpers.jsを読むこと。**
 
 **スライド構成**: `pptx-slide-patterns` カタログからパターンを選択・組み合わせる。構成は報告内容に応じて自由に変更可能。
 
@@ -160,7 +160,7 @@ libreoffice --headless --convert-to pdf <output.pptx>
 | ファイル | 内容 | 読むタイミング |
 |---------|------|--------------|
 | `.claude/skills/pptx-slide-patterns/SKILL.md` | スライドパターンカタログ（パターンID・レイアウト図・入力データ仕様） | Step 4 のスライド構成決定時 |
-| `.claude/skills/pptx-bcg-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード・Key Insightボックス・マイルストーンバー） | Step 4 のコード記述前 |
-| `.claude/skills/pptx-bcg-theme/scripts/helpers.js` | ヘルパー関数テンプレート（hC/dC/lC/gC等） | Step 4 のコード記述時 |
+| `.claude/skills/pptx-corporate-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード・Key Insightボックス・マイルストーンバー） | Step 4 のコード記述前 |
+| `.claude/skills/pptx-corporate-theme/scripts/helpers.js` | ヘルパー関数テンプレート（hC/dC/lC/gC等） | Step 4 のコード記述時 |
 | `references/analysis-logic.md` | データ取得・加工ロジック、JSON生成手順 | Step 2-3 のデータ取得前 |
 | `scripts/create_slides_template.js` | スライド生成テンプレート（座標・レイアウト参考） | Step 4 のコード記述時の参考 |

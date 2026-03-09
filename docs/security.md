@@ -52,12 +52,12 @@ Corporate AI Skills で使用する認証方式、認証情報の管理、セキ
 
 ## gitignore すべきファイル一覧
 
-以下のファイルは `.gitignore` に含まれている。追加で認証関連ファイルを作成した場合は必ず gitignore に追加すること。
+以下のファイルは `.gitignore` に含まれている（実際の `.gitignore` と同期済み）。追加で認証関連ファイルを作成した場合は必ず gitignore に追加すること。
 
 ```gitignore
 # 認証情報（絶対にコミットしない）
-.env
 config/company.yaml
+.env
 
 # 出力データ（機密情報を含む可能性）
 output/
@@ -68,13 +68,13 @@ output/
 # Playwright の一時ファイル
 .playwright-mcp/
 
+# OS ファイル
+.DS_Store
+
 # Python キャッシュ
 __pycache__/
 *.pyc
 .venv/
-
-# OS ファイル
-.DS_Store
 ```
 
 ### 追加で gitignore すべきファイル（手動で作成した場合）
@@ -110,11 +110,11 @@ logs/
 ### 誤って認証情報をコミットした場合
 
 1. **即座にトークンを無効化する**（freee 開発者ポータル、QB 開発者ポータル等）
-2. Git 履歴から除去する:
+2. Git 履歴から除去する（[git-filter-repo](https://github.com/newren/git-filter-repo) を推奨）:
    ```bash
-   git filter-branch --force --index-filter \
-     'git rm --cached --ignore-unmatch .env' \
-     --prune-empty --tag-name-filter cat -- --all
+   # git filter-branch は非推奨。git-filter-repo を使う
+   pip install git-filter-repo
+   git filter-repo --invert-paths --path .env
    ```
 3. 新しいトークンを発行する
 4. Force push する（チームに事前通知すること）

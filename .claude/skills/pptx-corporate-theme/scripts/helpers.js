@@ -1,5 +1,5 @@
 // ============================================================
-// BCG Theme - PptxGenJS Helper Functions
+// Corporate Theme - PptxGenJS Helper Functions
 // ============================================================
 // このファイルはテンプレートとして参照する。
 // スライド生成スクリプトにこれらのヘルパー関数をコピーして使用すること。
@@ -110,7 +110,7 @@ function gC(text, options = {}) {
 // ============================================================
 
 /**
- * Add standard BCG header with green accent bar, title, subtitle, footer.
+ * Add standard corporate header with green accent bar, title, subtitle, footer.
  * @param {object} pres - PptxGenJS presentation instance
  * @param {object} slide - Slide object
  * @param {string} title - Slide title

@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Corporate AI Skills - Claude Code skills for back-office automation",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}

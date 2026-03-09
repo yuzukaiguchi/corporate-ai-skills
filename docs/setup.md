@@ -99,7 +99,7 @@ freee 会計・人事労務のデータを Claude Code から直接操作する�
 
 #### 誰がやるか
 
-freee の管理者権限が必要。初回セットアップはエンジニアに依頼するのが現実的。一度設定すれば以降は誰でも使える。
+freee の管理者権限が必要。初回セットアップはエンジニアに依頼するのが現実的。設定後はトークンの有効期限管理のみ必要（通常は自動リフレッシュ）。
 
 ### 2. QuickBooks Online MCP
 
@@ -152,7 +152,7 @@ Salesforce 管理者 + エンジニア。Connected App の作成には Salesforc
 
 #### 誰がやるか
 
-自分でできる。特別な管理者権限は不要（ブラウザのログインセッションを使用）。
+エンジニアでなくても設定可能。特別な管理者権限は不要（ブラウザのログインセッションを使用）。
 
 ### 5. Box MCP
 
@@ -200,7 +200,7 @@ GOG_KEYRING_PASSWORD=gogcli gog sheets get <doc_id> '<シート名>!A1:Z100' \
 
 #### 誰がやるか
 
-自分でできる。ただし、企業の Google Workspace アカウントでは管理者がサードパーティアプリのアクセスを制限している場合がある。`admin_policy_enforced` エラーが出た場合は Google Workspace 管理者にアプリの承認を依頼する。
+エンジニアでなくても設定可能。ただし、企業の Google Workspace アカウントでは管理者がサードパーティアプリのアクセスを制限している場合がある。`admin_policy_enforced` エラーが出た場合は Google Workspace 管理者にアプリの承認を依頼する。
 
 ### ローカル同期（Box Drive / Google Drive）
 
@@ -226,7 +226,7 @@ claude -a "/Users/<username>/Library/CloudStorage/Box-Box/経理フォルダ"
 
 #### 誰がやるか
 
-自分でできる。
+エンジニアでなくても設定可能。
 
 ## npm / Python パッケージ
 

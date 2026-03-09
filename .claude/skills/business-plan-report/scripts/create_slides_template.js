@@ -13,7 +13,7 @@ pres.author = ""; // config/company.yaml の company.name を設定
 pres.title = "{fy_label} 中期事業計画"; // 実行時に置換
 
 // ============================================================
-// BCG Style Constants
+// Corporate Theme Style Constants
 // ============================================================
 const C = {
   WHITE: "FFFFFF", BLACK: "000000",

@@ -91,25 +91,32 @@ Pythonスクリプトで全ソースから必要データを抽出し、2つのJ
 
 **スライド生成コードを書く前に、必ず `pptx-bcg-theme` のSKILL.mdとhelpers.jsを読むこと。**
 
-**スライド構成（15枚）**:
+**スライド構成**: `pptx-slide-patterns` カタログからパターンを選択・組み合わせる。構成は報告内容に応じて自由に変更可能。
 
-| # | スライド | レイアウト | 主な要素 |
-|---|---------|-----------|---------|
-| 1 | 表紙 | 全面 | 社名、タイトル「FY20XX 中期事業計画」、日付、CONFIDENTIAL |
-| 2 | エグゼクティブサマリー | 4 KPIカード + 3列テーマ | 売上/営業利益/ライセンス比率/Booking + 成長/収益性/Cash |
-| 3 | 中期財務ロードマップ | 積み上げ棒 + PL表 + マイルストーン | FY25-28売上推移、PL要約表（FY27-28グレー）、下部マイルストーンバー |
-| 4 | FY2025→FY2026対比 | 比較表 + ウォーターフォール | PL比較表（左）、増減要因ウォーターフォール（右） |
-| 5 | FY2026四半期PL詳細 | 積み上げ棒 + 四半期テーブル | 四半期売上チャート（左）、四半期PL表（右）、Key Insight |
-| 6 | 収益構成の転換 | 100%積み上げ棒 + テーブル | ライセンス比率推移グラフ、比率テーブル |
-| 7 | Booking計画（月次） | 積み上げ棒 + 折れ線 + テーブル + フロー図 | 月次Booking金額、件数推移、内訳表、T/D→本番展開ロジック |
-| 8 | 費用構造と組織計画 | 販管費テーブル + 効率指標 | 販管費上位10費目、コスト効率KPI、費用戦略コメント |
-| 9 | キャッシュフロー計画 | 折れ線 + Callout | 月次キャッシュ推移、期首/最低/期末のCalloutボックス |
-| 10 | 純資産推移と財務健全性 | 折れ線 + 株主資本テーブル | 純資産推移（債務超過ライン付き）、株主資本内訳表、「要注意」Callout |
-| 11 | 財務三表サマリー | 3段テーブル | PL/BS/CF年度要約（FY26列ハイライト） |
-| 12 | 人員計画 | 積み上げ棒 + テーブル | 部門別人員推移、採用計画、インサイトボックス |
-| 13 | 計画前提条件 | 3列テーブル | 収益前提 / ファネル前提 / 費用・組織前提 |
-| 14 | 感応度分析 | テーブル + シナリオボックス | パラメータ感応度表、悲観/基準/楽観の3シナリオ |
-| 15 | 中期見通しと議論のポイント | KPIサマリー + 3列 | 中期財務サマリー表、主要リスク/成長機会/要議論事項 |
+**デフォルト構成（15枚の例）**:
+
+```yaml
+slides:
+  - pattern: cover
+  - pattern: executive-summary
+    variant: 4-kpi-cards
+  - pattern: multi-year-pl
+  - pattern: yoy-comparison
+    params: { base_year: "FY2025", target_year: "FY2026" }
+  - pattern: quarterly-pl
+  - pattern: revenue-mix
+  - pattern: booking-plan
+  - pattern: opex-breakdown
+  - pattern: cashflow
+  - pattern: net-assets
+  - pattern: financial-statements
+  - pattern: headcount
+  - pattern: assumptions
+  - pattern: sensitivity
+  - pattern: closing-discussion
+```
+
+パターンの追加・削除・並べ替えは自由。たとえば人員計画が不要なら `headcount` を外し、パイプラインを入れたければ `pipeline` を追加する。各パターンの詳細（レイアウト図、入力データ仕様）は `.claude/skills/pptx-slide-patterns/SKILL.md` を参照。
 
 ### Step 5: QA（必須 -- 省略不可）
 
@@ -152,7 +159,8 @@ libreoffice --headless --convert-to pdf <output.pptx>
 
 | ファイル | 内容 | 読むタイミング |
 |---------|------|--------------|
+| `.claude/skills/pptx-slide-patterns/SKILL.md` | スライドパターンカタログ（パターンID・レイアウト図・入力データ仕様） | Step 4 のスライド構成決定時 |
 | `.claude/skills/pptx-bcg-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード・Key Insightボックス・マイルストーンバー） | Step 4 のコード記述前 |
 | `.claude/skills/pptx-bcg-theme/scripts/helpers.js` | ヘルパー関数テンプレート（hC/dC/lC/gC等） | Step 4 のコード記述時 |
 | `references/analysis-logic.md` | データ取得・加工ロジック、JSON生成手順 | Step 2-3 のデータ取得前 |
-| `scripts/create_slides_template.js` | スライド生成テンプレート（15枚の座標・レイアウト参考） | Step 4 のコード記述時の参考 |
+| `scripts/create_slides_template.js` | スライド生成テンプレート（座標・レイアウト参考） | Step 4 のコード記述時の参考 |

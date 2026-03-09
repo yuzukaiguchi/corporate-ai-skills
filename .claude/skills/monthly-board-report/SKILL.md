@@ -254,33 +254,49 @@ YYYY年M月/
 - `lib/config_loader.js`: `MONTH_DIR` 環境変数 or CLI引数（`node script.js 2026年3月`）で月ディレクトリを特定し、`config.json` を読み込む。`DATA_DIR`, `OUTPUT_DIR`, `MONTH_DIR` をエクスポート
 - `lib/theme.js`: McKinseyテーマの定数（`SLIDE_W`, `SLIDE_H`, `M`, `COLORS` 等）と共通関数（`addTitleBar`, `addFooter`, `fmt`, `fmtPct` 等）を集約
 
-**固定スライド構成（21枚）**:
+**スライド構成**: `pptx-slide-patterns` カタログからパターンを選択・組み合わせる。構成は報告内容に応じて自由に変更可能。
 
 5つのセクションで構成。各セクション（表紙・目次を除く）の前にディバイダースライドを配置する。
 
-| Page | スライド | セクション | レイアウト | 主な要素 |
-|------|---------|-----------|-----------|---------|
-| 1 | 表紙 | — | 全面 | タイトル、対象月、社名、日付 |
-| 2 | 目次 | — | 2列×6行グリッド | 12項目のTOC（番号+タイトル+サブタイトル） |
-| 3 | エグゼクティブサマリー | 本編 | 2x3 KPIカード | 6指標（売上/営業利益/ARR/Booking/前受/Cash） |
-| 4 | 損益概況・単月 | 本編 | テーブル + 折れ線グラフ | PL科目x比較軸テーブル（左）、月次推移（右） |
-| 5 | 損益概況・年度累計 | 本編 | テーブル + 折れ線グラフ | YTD PL（左）、累計推移（右） |
-| 6 | 売上内訳 | 本編 | 積み上げ棒 + テーブル | 区分別認識収益グラフ（左）、内訳テーブル（右） |
-| 7 | 前受収益ブリッジ | 本編 | ウォーターフォール + テーブル | 契約負債増減（左）、明細テーブル（右） |
-| 8 | SaaS KPI・ARRブリッジ | 本編 | ウォーターフォール + テーブル | ARRブリッジ（左）、KPIテーブル（右） |
-| 9 | Booking分析 | 本編 | 棒グラフ + テーブル | 種別Booking推移（左）、実績テーブル（右） |
-| 10 | キャッシュフロー | 本編 | 折れ線 + KPIカード | Cash推移グラフ（左）、Runway等（右） |
-| 11 | FY通期見通し | 本編 | 14列テーブル + 計画対比 | 12ヶ月損益見通し（経過月=実績黒字/未経過月=計画青字italic）、通期計画対比テーブル |
-| 12 | ディバイダー | PL詳細 | セクション区切り | 「損益計算書 詳細」 |
-| 13 | PL単月（前月比較） | PL詳細 | 全幅テーブル | 勘定科目別・前月/計画/前年同月との比較テーブル |
-| 14 | PL YTD | PL詳細 | 全幅テーブル | YTD累計テーブル + 計画比・前年比 |
-| 15 | 販管費明細 | PL詳細 | 全幅テーブル | 販管費の勘定科目別内訳 + 前月比 |
-| 16 | ディバイダー | 米国子会社 | セクション区切り | 「米国子会社 財務状況」 |
-| 17 | 損益概況（USD） | 米国子会社 | テーブル | PL 3期間比較（当月/前月/前年同月）USD建て |
-| 18 | 貸借対照表概況 & キャッシュ分析 | 米国子会社 | テーブル + KPIカード | BS概況テーブル（左）、Cash/Runway KPI（右） |
-| 19 | 親子間取引サマリー | 米国子会社 | テーブル + KPIカード | Intercompany残高テーブル（左）、差異・コメント（右） |
-| 20 | ディバイダー | 長期トレンド | セクション区切り | 「長期トレンド」 |
-| 21 | Revenue Trend | 長期トレンド | 積み上げ棒グラフ + KPIボックス | SFDC日割り按分による認識収益推移（FY2020〜対象FY対象月、License/Service/3rdP内訳） |
+**デフォルト構成（21枚の例）**:
+
+```yaml
+slides:
+  - pattern: cover
+  - pattern: toc
+  - pattern: executive-summary
+    variant: 6-kpi-cards
+  - pattern: monthly-pl
+  - pattern: ytd-pl
+  - pattern: revenue-breakdown
+  - pattern: deferred-revenue
+  - pattern: saas-kpi
+  - pattern: booking-analysis
+  - pattern: cashflow
+  - pattern: fy-outlook
+  - pattern: divider
+    params: { title: "損益計算書 詳細" }
+  - pattern: pl-detail           # × 3枚（単月/YTD/販管費）
+  - pattern: divider
+    params: { title: "米国子会社 財務状況" }
+  - pattern: subsidiary-pl
+  - pattern: subsidiary-bs
+  - pattern: intercompany
+  - pattern: divider
+    params: { title: "長期トレンド" }
+  - pattern: revenue-trend
+```
+
+パターンの追加・削除・並べ替えは自由。各パターンの詳細（レイアウト図、入力データ仕様）は `.claude/skills/pptx-slide-patterns/SKILL.md` を参照。
+
+**現行スクリプトとパターンの対応**:
+
+| スクリプト | 生成するパターン |
+|-----------|----------------|
+| `01_generate_board_report.js` | cover, toc, executive-summary, monthly-pl, ytd-pl, revenue-breakdown, deferred-revenue, saas-kpi, booking-analysis, cashflow, fy-outlook |
+| `02_build_pl_slides.js` | divider + pl-detail × 3 |
+| `03_build_us_slides.js` | divider + subsidiary-pl, subsidiary-bs, intercompany |
+| `07_build_trend_chart.js` | divider + revenue-trend |
 
 #### 目次スライド（Page 2）
 
@@ -395,6 +411,7 @@ bash shared/run.sh 2026年3月
 
 | ファイル | 内容 | 読むタイミング |
 |---------|------|--------------|
+| `.claude/skills/pptx-slide-patterns/SKILL.md` | スライドパターンカタログ（パターンID・レイアウト図・入力データ仕様） | Step 5 のスライド構成決定時 |
 | `.claude/skills/pptx-mckinsey-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード） | Step 5 のコード記述前 |
 | `references/analysis-logic.md` | KPI算出ロジック、データソースマッピング | Step 4 の分析前 |
 | `03_月次報告/shared/scripts/` | 共通スクリプト一式（全月共通） | スクリプト修正時 |

@@ -65,24 +65,32 @@ FY2026の四半期定義:
 
 **スライド生成コードを書く前に、必ず `pptx-bcg-theme` のSKILL.mdとhelpers.jsを読むこと。**
 
-**スライド構成（14枚）**:
+**スライド構成**: `pptx-slide-patterns` カタログからパターンを選択・組み合わせる。構成は報告内容に応じて自由に変更可能。
 
-| # | スライド | レイアウト | 主な要素 |
-|---|---------|-----------|---------|
-| 1 | タイトル | 全面 | 会社名、対象四半期、日付 |
-| 2 | エグゼクティブサマリー | 4 KPIカード + ハイライト | 四半期ハイライト3-5点 |
-| 3 | PL概況（四半期累計） | テーブル + ウォーターフォール | 四半期累計PL（計画比・前四半期比・YoY）、差異分解 |
-| 4 | PL月次推移 | 折れ線 + テーブル | 四半期内3ヶ月の月次トレンド、計画線との乖離 |
-| 5 | 売上内訳分析 | 積み上げ棒 + テーブル | License/Service別、顧客別上位、認識収益トレンド |
-| 6 | Booking分析 | 棒グラフ + テーブル | 新規/更新/アップセル、四半期目標対比、パイプライン |
-| 7 | パイプライン | テーブル + 棒グラフ | 来四半期パイプライン金額、フェーズ別、転換率推移 |
-| 8 | SaaS KPI | 折れ線 + KPIカード + テーブル | ARR/MRR推移、NRR/GRR四半期トレンド、RPO/cRPO |
-| 9 | 前受収益・キャッシュ | 折れ線 + Callout | Deferred Revenue推移、現預金推移、Runway |
-| 10 | 顧客分析 | テーブル + 棒グラフ | 新規獲得・解約・アップセル/ダウンセルの顧客リスト、コホート分析 |
-| 11 | 人員・組織 | 積み上げ棒 + テーブル | 部門別人員、入退社実績、計画対比 |
-| 12 | 主要マイルストン | タイムライン + チェックリスト | 四半期の達成事項と遅延事項 |
-| 13 | 次四半期見通し | KPIカード + テーブル | 重点施策、KPIターゲット |
-| 14 | リスクと要議論事項 | 3列 + リスクカード | リスクマトリクス、意思決定事項 |
+**デフォルト構成（14枚の例）**:
+
+```yaml
+slides:
+  - pattern: cover
+  - pattern: executive-summary
+    variant: kpi-with-highlights
+  - pattern: quarterly-pl
+  - pattern: monthly-pl
+    params: { note: "四半期内3ヶ月" }
+  - pattern: revenue-breakdown
+  - pattern: booking-analysis
+  - pattern: pipeline
+  - pattern: saas-kpi
+  - pattern: deferred-revenue
+  - pattern: cashflow
+  - pattern: customer-cohort
+  - pattern: org-analysis
+  - pattern: milestones
+  - pattern: next-period-outlook
+  - pattern: risk-discussion
+```
+
+パターンの追加・削除・並べ替えは自由。NRR/GRR分析を追加したければ `nrr-grr` パターンを挿入する等。各パターンの詳細（レイアウト図、入力データ仕様）は `.claude/skills/pptx-slide-patterns/SKILL.md` を参照。
 
 ### Step 5: QA（必須 -- 省略不可）
 
@@ -143,6 +151,7 @@ libreoffice --headless --convert-to pdf <output.pptx>
 
 | ファイル | 内容 | 読むタイミング |
 |---------|------|--------------|
+| `.claude/skills/pptx-slide-patterns/SKILL.md` | スライドパターンカタログ（パターンID・レイアウト図・入力データ仕様） | Step 4 のスライド構成決定時 |
 | `.claude/skills/pptx-bcg-theme/SKILL.md` | デザインテーマ（カラー・フォント・座標管理・テーブル・グラフ・KPIカード） | Step 4 のコード記述前 |
 | `.claude/skills/pptx-bcg-theme/scripts/helpers.js` | ヘルパー関数テンプレート | Step 4 のコード記述時 |
 | `references/analysis-logic.md` | 四半期分析ロジック（累計集計・NRR/GRR・コホート分析） | Step 3 の分析前 |

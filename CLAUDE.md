@@ -34,6 +34,7 @@
 | `monthly-board-report` | 月次取締役会報告スライド（PPTX） |
 | `quarterly-board-report` | 四半期取締役会報告スライド（PPTX） |
 | `business-plan-report` | 中期事業計画スライド（PPTX） |
+| `pptx-slide-patterns` | 再利用可能なスライドパターンカタログ（報告書スキルから参照） |
 | `pptx-mckinsey-theme` | マッキンゼースタイルのスライドデザインテーマ |
 | `pptx-bcg-theme` | BCG スタイルのスライドデザインテーマ |
 

@@ -1,6 +1,8 @@
 ---
 name: purchase-request-audit
 description: "購買申請の取得・分析・支払依頼照合スキル。freeeの購買申請をPlaywright MCPでCSVエクスポートし、月次発注先別集計・支払スケジュール算出・支払依頼との照合Excelを生成する。使用トリガー: 購買申請、購買申請取得、購買申請エクスポート、支払依頼照合、購買分析、発注先集計"
+side_effects: "ブラウザ操作（freeeログイン・CSVエクスポート）、freee API読み取り"
+confirmation_required: true
 ---
 
 # 購買申請監査

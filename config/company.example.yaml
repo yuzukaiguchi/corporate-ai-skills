@@ -34,7 +34,7 @@ accounting:
 # --- 承認ワークフロー ---
 approval:
   has_purchase_requests: false      # true = 購買申請の仕組みがある
-  purchase_request_source: ""       # freee_csv / api / manual
+  purchase_request_source: ""       # freee_csv / manual（freee APIに購買申請エンドポイントはない）
   has_payment_requests: false       # true = 支払依頼の仕組みがある
   payment_methods:                  # 利用している支払方法の一覧
     - "請求書払い"
@@ -141,6 +141,16 @@ monthly_close:
     - "Zoom"
   # 未消込残高の検出閾値（この日数を超える未消込残高を検出）
   aging_threshold_days: 90
+  # 残高異常検知から除外する勘定科目（季節変動が大きい科目等）
+  exclude_accounts:
+    - "売上高"
+    - "仕入高"
+    - "受取利息"
+  # 銀行口座リスト（銀行残高照合チェック対象）
+  bank_accounts:
+    - name: ""                          # 例: "三菱UFJ銀行 本店"
+      freee_account: "普通預金"
+      freee_sub_account: ""             # 例: "三菱UFJ銀行"
 
 # --- 出力先 ---
 output:

@@ -1,6 +1,8 @@
 ---
 name: monthly-close-check
 description: "月次決算チェックスキル。freee会計データを使って月次締めの完了状況を自動検証する。未承認仕訳・勘定残高異常・費用計上漏れ・未消込残高・補助科目差異・前受収益按分・銀行残高照合・親子間取引照合の8項目をチェックし、結果Excelを出力する。使用トリガー: 月次締め、月次チェック、決算チェック、締め処理、monthly close、close check、計上漏れ、未承認仕訳。"
+side_effects: "freee API / QuickBooks API / Google Sheets 読み取り"
+confirmation_required: true
 ---
 
 # 月次決算チェックスキル

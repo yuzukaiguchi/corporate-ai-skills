@@ -84,7 +84,7 @@ freee_set_current_company(company_id={freee_company_id})
 
 ### 1.5 重要な注意点
 
-- **fiscal_yearオフセット**: freeeの`fiscal_year`パラメータは「会計年度の開始月が属する暦年」。FY2026（2025/12-2026/11）は `fiscal_year=2025` が正しい
+- **fiscal_yearオフセット**: freeeの`fiscal_year`パラメータは「会計年度の開始月が属する暦年」を指定する
 - **pagination**: `limit=100`が最大。100件超のデータは`offset`パラメータでページネーション
 - **approval_flow_status**: `all`を指定しないと未承認仕訳が取得できない
 - **内訳名「未選択」**: PL/BSの取引先別内訳で「未選択」行が勘定科目の合計値

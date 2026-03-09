@@ -152,10 +152,11 @@ const q = data.fy2026_quarterly;
 
   // Milestone bar at bottom
   const milestones = [
-    { yr:"FY2025", text:"SaaS基盤構築", x:0.5 },
-    { yr:"FY2026", text:"SaaS転換元年", x:2.9 },
-    { yr:"FY2027", text:"営業黒字化", x:5.3 },
-    { yr:"FY2028", text:"成長加速期", x:7.7 },
+    // TODO: データから動的生成 — extra.milestone_phases[] を使用
+    ...(extra.milestone_phases || [
+      { yr: priorYear, text:"（前期テーマ）", x:0.5 },
+      { yr: planYear, text:"（当期テーマ）", x:2.9 },
+    ]).map(p => ({ yr:p.yr, text:p.text, x:p.x })),
   ];
   s.addShape(pres.shapes.LINE, { x:0.5, y:4.65, w:9, h:0, line:{color:C.GREEN, width:1} });
   milestones.forEach(m => {
@@ -373,26 +374,22 @@ const q = data.fy2026_quarterly;
   const flowY = 3.3;
   // T/D box
   s.addShape(pres.shapes.RECTANGLE, { x:5.9, y:flowY, w:0.85, h:0.45, fill:{color:C.GREEN}, line:{color:C.GREEN, width:0.5} });
-  s.addText("T/D導入\n2 Pod", { x:5.9, y:flowY, w:0.85, h:0.45, fontFace:AF, fontSize:7, color:C.WHITE, align:"center", valign:"middle", margin:0 });
+  // TODO: データから動的生成 — ファネルフローの各ステージ名・数量・サイクル期間
+  const funnel = extra.funnel_flow || { trial_label:"T/D導入", trial_units:"2", prod_label:"本番導入", prod_units:"9", cycle1:"3ヶ月", cycle2:"1ヶ月" };
+  s.addText(funnel.trial_label+"\n"+funnel.trial_units+" "+extra.unit_name, { x:5.9, y:flowY, w:0.85, h:0.45, fontFace:AF, fontSize:7, color:C.WHITE, align:"center", valign:"middle", margin:0 });
   // Arrow 1
-  s.addText("→ 3ヶ月 →", { x:6.8, y:flowY+0.08, w:0.75, h:0.25, fontFace:AF, fontSize:7, color:C.MID, align:"center", margin:0 });
+  s.addText("→ "+funnel.cycle1+" →", { x:6.8, y:flowY+0.08, w:0.75, h:0.25, fontFace:AF, fontSize:7, color:C.MID, align:"center", margin:0 });
   // Prod box
   s.addShape(pres.shapes.RECTANGLE, { x:7.6, y:flowY, w:0.85, h:0.45, fill:{color:"FF6D00"}, line:{color:"FF6D00", width:0.5} });
-  s.addText("本番導入\n9 Pod", { x:7.6, y:flowY, w:0.85, h:0.45, fontFace:AF, fontSize:7, color:C.WHITE, align:"center", valign:"middle", margin:0 });
+  s.addText(funnel.prod_label+"\n"+funnel.prod_units+" "+extra.unit_name, { x:7.6, y:flowY, w:0.85, h:0.45, fontFace:AF, fontSize:7, color:C.WHITE, align:"center", valign:"middle", margin:0 });
   // Arrow 2
-  s.addText("→ 1ヶ月 →", { x:8.5, y:flowY+0.08, w:0.75, h:0.25, fontFace:AF, fontSize:7, color:C.MID, align:"center", margin:0 });
+  s.addText("→ "+funnel.cycle2+" →", { x:8.5, y:flowY+0.08, w:0.75, h:0.25, fontFace:AF, fontSize:7, color:C.MID, align:"center", margin:0 });
   // Next T/D box (dashed)
   s.addShape(pres.shapes.RECTANGLE, { x:9.3, y:flowY, w:0.4, h:0.45, fill:{color:C.WHITE}, line:{color:C.GREEN, width:1, dashType:"dash"} });
   s.addText("…", { x:9.3, y:flowY, w:0.4, h:0.45, fontFace:AF, fontSize:12, color:C.GREEN, align:"center", valign:"middle", margin:0 });
 
-  // Parameters
-  const params = [
-    "Pod単価: ¥216万/年",
-    "T/D契約額: 2 Pod × ¥216万 = ¥432万",
-    "本番契約額: 9 Pod × ¥216万 = ¥1,944万",
-    "導入率: 本番40%（FY26）→ 80%（FY27–）",
-    "T/D→本番: 3ヶ月（FY26）→ 2ヶ月（FY27–）",
-  ];
+  // Parameters — データから動的生成
+  const params = extra.funnel_params || [];
   params.forEach((p, i) => {
     s.addText("・ " + p, { x:5.85, y:3.88 + i*0.18, w:3.8, h:0.17, fontFace:AF, fontSize:7, color:C.MID, margin:0 });
   });
@@ -435,7 +432,7 @@ const q = data.fy2026_quarterly;
     [lC("労働分配率（人件費/粗利）"), dC(Pct(laborCost/gp*100))],
     [lC("売上原価率",{stripe:true}), dC(Pct(ce.cogs_ratio*100),{stripe:true})],
     [lC("一人当たり売上"), dC(M1(ce.revenue_per_employee))],
-    [lC("総人員",{stripe:true}), dC("36名",{stripe:true, align:"center"})],
+    [lC("総人員",{stripe:true}), dC(ce.total_headcount + "名",{stripe:true, align:"center"})],
   ];
   s.addTable(effRows, { x:5.5, y:1.0, w:4.2, colW:[2.2,2.0], rowH:Array(7).fill(0.25), border:bdr() });
 
@@ -599,7 +596,7 @@ const q = data.fy2026_quarterly;
   s.addTable(cfRows, { x:0.5, y:3.1, w:9, colW:[1.4,1.9,1.9,1.9,1.9], rowH:Array(5).fill(0.24), border:bdr() });
 
   // FY26 column highlight label
-  s.addText("◀ FY2026（計画年度）", { x:2.8, y:4.45, w:2, h:0.2, fontFace:AF, fontSize:7, bold:true, color:C.GREEN, margin:0, align:"center" });
+  s.addText("◀ " + planYear + "（計画年度）", { x:2.8, y:4.45, w:2, h:0.2, fontFace:AF, fontSize:7, bold:true, color:C.GREEN, margin:0, align:"center" });
 }
 
 // ============================================================
@@ -651,7 +648,7 @@ const q = data.fy2026_quarterly;
   s.addTable(summRows, { x:5.2, y:1.0, w:4.4, colW:[1.15,0.81,0.81,0.81,0.81], rowH:Array(7).fill(0.26), border:bdr() });
 
   // ---- Right bottom: FY2026 department plan ----
-  s.addText("FY2026 部門別計画", { x:5.2, y:3.0, w:4, h:0.25, fontFace:TF, fontSize:11, bold:true, color:C.DARK, margin:0 });
+  s.addText(planYear + " 部門別計画", { x:5.2, y:3.0, w:4, h:0.25, fontFace:TF, fontSize:11, bold:true, color:C.DARK, margin:0 });
 
   // TODO: 部門別計画テーブルは data.headcount.department_plan から動的生成
   const deptRows = [

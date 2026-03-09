@@ -27,7 +27,7 @@ accounting:
     company_id:                     # 数値ID
     tax_included: false             # true = 税込、false = 税抜
   quickbooks:
-    company_id: ""                  # 文字列ID（例: "9130355829649816"）
+    company_id: ""                  # 文字列ID（QuickBooksの会社ID）
   other:
     name: ""                        # 例: "マネーフォワード", "弥生会計"
 
@@ -51,13 +51,13 @@ data_sources:
     account: ""                     # 例: "user@company.com"
     doc_ids: {}                     # キー: 説明、値: doc_id
   # Freee連携Google Sheets ID（PL月次・BS月次等の会計データ）
-  freee_sheets_doc_id: ""           # 例: "1nOdwrj9B_9XmUSKWUhbxWfpVO5qufrqsBT_9xdxJCkA"
+  freee_sheets_doc_id: ""           # Google SheetsのドキュメントID（URLの /d/ と /edit の間の文字列）
   # Freee連携シート名の一覧
   freee_sheets:
     - "PL月次"                      # 損益計算書の月次推移
     - "BS月次"                      # 貸借対照表の月次推移
   # SFDC連携Google Sheets ID（商談・日割り売上・納入商品データ）
-  sfdc_sheets_doc_id: ""            # 例: "1u1RhMAb-T2MkYVLvUDv0DXiGOVVwDHKeyX90Tuzi2p8"
+  sfdc_sheets_doc_id: ""            # Google SheetsのドキュメントID
   # SFDC連携シート名の一覧
   sfdc_sheets:
     - "全商談"                      # Salesforce商談データ（Booking・パイプライン分析用）
@@ -79,7 +79,7 @@ data_sources:
 
 # --- 海外子会社設定 ---
 subsidiary:
-  name: ""                          # 例: "Scalar, Inc. (US)"
+  name: ""                          # 例: "Sample Corp. (US)"
   currency: "USD"                   # 子会社の報告通貨
   quickbooks_company_id: ""         # QuickBooks Online の会社ID（文字列）
   # 親子間取引の勘定科目（連結消去・照合用）

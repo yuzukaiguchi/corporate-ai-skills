@@ -29,7 +29,7 @@ B2B SaaS企業の月次取締役会報告用PowerPointを、戦略コンサル�
 
 ### Step 1: 対象月の確認
 
-ユーザーに対象月を確認する。Freeeデータが存在する最新月をデフォルトとして提案。FY2026の会計年度は12月-11月。
+ユーザーに対象月を確認する。Freeeデータが存在する最新月をデフォルトとして提案。会計年度の開始月は `config/company.yaml` の `fiscal_year.start_month` に従う。
 
 ### Step 2: config.json 生成
 
@@ -44,32 +44,30 @@ mkdir -p 03_月次報告/YYYY年M月/output
 ```json
 {
   "meta": {
-    "targetYear": 2026,
-    "targetMonth": 3,
-    "fyName": "FY2026",
+    "targetYear": 0,
+    "targetMonth": 0,
+    "fyName": "{fy_label}",
     "fyMonthNumber": 4,
     "totalSlides": 21
   },
   "labels": {
-    "currentMonth": { "ja": "2026年3月", "en": "March 2026", "short_en": "Mar 2026" },
-    "prevMonth": { "ja": "2026年2月", "en": "February 2026", "short_en": "Feb 2026" },
-    "prevYearMonth": { "ja": "2025年3月", "en": "March 2025", "short_en": "Mar 2025" },
+    "currentMonth": { "ja": "{YYYY}年{M}月", "en": "{Month YYYY}", "short_en": "{Mon YYYY}" },
+    "prevMonth": { "ja": "（前月）", "en": "（prev month）", "short_en": "..." },
+    "prevYearMonth": { "ja": "（前年同月）", "en": "（prev year same month）", "short_en": "..." },
     "ytdMonths": [
-      { "label": "M1", "ja": "2025年12月" },
-      { "label": "M2", "ja": "2026年1月" },
-      { "label": "M3", "ja": "2026年2月" },
-      { "label": "M4", "ja": "2026年3月" }
+      { "label": "M1", "ja": "（期首月）" },
+      { "label": "M2", "ja": "..." }
     ],
     "dividers": {
-      "plDetail": "FY2026 M4（2026年3月）",
+      "plDetail": "{fy_label} M{N}（{YYYY}年{M}月）",
       "usSubsidiary": "{us_subsidiary_name} — {fy_label} M{month_number} ({month_en})",
-      "trend": "FY2019–FY2026 累積売上推移"
+      "trend": "{start_fy}–{current_fy} 累積売上推移"
     },
-    "footer": "月次取締役会報告 2026年3月"
+    "footer": "月次取締役会報告 {YYYY}年{M}月"
   },
   "files": {
-    "suffix": "mar",
-    "outputName": "月次取締役会報告_2026年3月"
+    "suffix": "{mon}",
+    "outputName": "月次取締役会報告_{YYYY}年{M}月"
   },
   "historicalRange": {
     "startYear": 2019, "startMonth": 4,
@@ -193,7 +191,7 @@ Google Sheets ID: {sfdc_sheets_doc_id}
     ],
     "commentary": [
       "M1-M3実績は計画を上回るペース",
-      "下期の計画値はFY2026事業計画ベース"
+      "下期の計画値は当期事業計画ベース"
     ]
   }
 }

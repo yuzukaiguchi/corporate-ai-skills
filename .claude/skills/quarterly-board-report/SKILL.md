@@ -27,11 +27,11 @@ B2B SaaS企業の四半期取締役会報告をBCGスタイルのPowerPointで�
 
 ### Step 1: 対象四半期の確認
 
-FY2026の四半期定義:
-- Q1: 2025/12-2026/02
-- Q2: 2026/03-2026/05
-- Q3: 2026/06-2026/08
-- Q4: 2026/09-2026/11
+四半期定義は `fiscal_year.start_month` に基づく:
+- Q1: M1-M3（開始月〜開始月+2）
+- Q2: M4-M6
+- Q3: M7-M9
+- Q4: M10-M12
 
 ### Step 2: データ取得
 
@@ -141,7 +141,7 @@ libreoffice --headless --convert-to pdf <output.pptx>
 
 ## 重要な前提
 
-- **会計年度**: 12月始まり（FY2026 = 2025/12-2026/11）
+- **会計年度**: `config/company.yaml` の `fiscal_year.start_month` に従う
 - **通貨**: JPY、百万円表示（¥80.6M形式）
 - **データソース使い分け**: PL数値=Freee、売上内訳=SFDC、Booking=SFDC
 

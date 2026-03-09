@@ -203,7 +203,7 @@ pip install openpyxl python-dateutil pyyaml pandas pydantic
 ### 1. リポジトリのクローン
 
 ```bash
-git clone https://github.com/masatokaneko/corporate-ai-skills.git
+git clone https://github.com/<your-username>/corporate-ai-skills.git
 cd corporate-ai-skills
 ```
 
@@ -270,7 +270,7 @@ Google Drive 上のファイルを直接変換していないか確認する。`
 
 ### freee API でデータが返らない
 
-`fiscal_year` パラメータが正しいか確認する。freee の `fiscal_year` は会計年度の開始月が属する暦年を指定する（例: FY2026（2025年12月開始）→ `fiscal_year=2025`）。
+`fiscal_year` パラメータが正しいか確認する。freee の `fiscal_year` は会計年度の開始月が属する暦年を指定する（例: 2025年12月開始のFYなら `fiscal_year=2025`）。
 
 ### pptxgenjs で文字化け
 

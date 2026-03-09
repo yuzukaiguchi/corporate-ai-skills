@@ -13,7 +13,7 @@ const C = {
   DARK: "333333", MID: "666666", LIGHT: "999999",
   BORDER: "CCCCCC", HDR_BG: "E0E0E0", STRIPE: "F5F5F5",
   RED: "CC0000", GREEN_LIGHT: "E8F5E9",
-  // For gray reference values (FY2027-28 etc.)
+  // For gray reference values (future fiscal years with low confidence)
   GRAY_REF: "999999", GRAY_BG: "F0F0F0",
 };
 const TF = "Times New Roman";
@@ -100,7 +100,7 @@ function lC(text, options = {}) {
   return dC(text, { ...options, align: "left" });
 }
 
-/** Gray reference cell (for FY2027-28 low-confidence data) */
+/** Gray reference cell (for future fiscal years with low-confidence data) */
 function gC(text, options = {}) {
   return dC(text, { ...options, color: C.GRAY_REF, fill: C.GRAY_BG });
 }

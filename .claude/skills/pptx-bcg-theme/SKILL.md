@@ -74,7 +74,7 @@ function addHeader(slide, title, subtitle) {
 | データ階層（テーブル帯、ヘッダー背景） | `E0E0E0` -> `F5F5F5` |
 | 罫線 | `CCCCCC` |
 | 差異表示（控えめ） | マイナス `CC0000`、プラス `00A859` |
-| 参考値（FY2027-28等、確度の低いデータ） | テキスト `999999`、背景 `F0F0F0` |
+| 参考値（翌期以降等、確度の低いデータ） | テキスト `999999`、背景 `F0F0F0` |
 | Key Insightボックス背景 | `E8F5E9` |
 
 ```javascript
@@ -128,7 +128,7 @@ slide.addShape(pres.shapes.RECTANGLE, { x:0, y:0, w:10, h:0.04, fill:{color:"00A
 | `hC(text, options)` | ヘッダーセル（中央揃え、E0E0E0背景） |
 | `dC(text, options)` | データセル（右揃え、数値向け、マイナス値は赤） |
 | `lC(text, options)` | ラベルセル（左揃え） |
-| `gC(text, options)` | 参考値セル（グレーテキスト、F0F0F0背景）— FY2027-28等に使用 |
+| `gC(text, options)` | 参考値セル（グレーテキスト、F0F0F0背景）— 翌期以降の見通しに使用 |
 | `bdr()` | 罫線オブジェクト生成 |
 
 ### 5.2 テーブル行高さ・列幅
@@ -137,9 +137,9 @@ slide.addShape(pres.shapes.RECTANGLE, { x:0, y:0, w:10, h:0.04, fill:{color:"00A
 - データ行: 0.26-0.30"（内容量に応じて調整）
 - 行が多い場合（10行以上）: 0.22-0.24"に縮小、fontSize: 7
 
-### 5.3 FY2027-28の参考値表示
+### 5.3 翌期以降の参考値表示
 
-FY2027-28は確度が低い参考値。テーブルセルに専用スタイル（`gC`関数）を適用:
+翌期以降は確度が低い参考値。テーブルセルに専用スタイル（`gC`関数）を適用:
 
 ```javascript
 function gC(text, options={}) {
@@ -267,10 +267,10 @@ slide.addShape(pres.shapes.LINE, {
   line: { color: C.GREEN, width: 1 }
 });
 const milestones = [
-  { yr: "FY2025", text: "SaaS基盤構築", x: 0.5 },
-  { yr: "FY2026", text: "SaaS転換元年", x: 2.9 },
-  { yr: "FY2027", text: "営業黒字化", x: 5.3 },
-  { yr: "FY2028", text: "成長加速期", x: 7.7 },
+  { yr: "FY（前期）", text: "（前期テーマ）", x: 0.5 },
+  { yr: "FY（当期）", text: "（当期テーマ）", x: 2.9 },
+  { yr: "FY（翌期）", text: "（翌期テーマ）", x: 5.3 },
+  { yr: "FY（翌々期）", text: "（翌々期テーマ）", x: 7.7 },
 ];
 milestones.forEach(m => {
   slide.addShape(pres.shapes.OVAL, {
@@ -347,4 +347,4 @@ const BODY_Y = TITLE_Y + TITLE_H + GAP;
 - [ ] テキストボックス同士が座標的に重なっていないか
 - [ ] 全ての要素のx, y, w, hが変数チェーンで計算されているか
 - [ ] オプションオブジェクトを複数のaddXxx呼び出しで再利用していないか（PptxGenJSがオブジェクトを変異させるため）
-- [ ] FY2027-28の列がグレー（gC関数）で表示されているか
+- [ ] 翌期以降の列がグレー（gC関数）で表示されているか

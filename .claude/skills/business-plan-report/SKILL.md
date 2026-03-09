@@ -27,7 +27,7 @@ B2B SaaS企業の中期事業計画（3カ年）を、BCGスタイルのPowerPoi
 
 ### Step 1: 対象年度の確認
 
-ユーザーに対象年度を確認する。FY2026の会計年度は12月-11月。3カ年の場合はFY2026-FY2028。
+ユーザーに対象年度を確認する。会計年度の開始月は `config/company.yaml` の `fiscal_year.start_month` に従う。3カ年の場合は当期〜翌々期。
 
 ### Step 2: データ取得
 
@@ -37,7 +37,7 @@ B2B SaaS企業の中期事業計画（3カ年）を、BCGスタイルのPowerPoi
 |--------|--------|------|
 | 事業計画Excel (`01_データソース/business-planning/outputs/`) | PL_月次、Booking_月次、Cash_月次 | 3カ年計画数値（メインソース） |
 | 事業計画インプット (`01_データソース/business-planning/inputs/`) | パラメータ、費用計画、ファネルKPI | 前提条件・感応度分析 |
-| Freee（Google Sheets） | PL月次、BS月次 | FY2025実績（YTD比較用） |
+| Freee（Google Sheets） | PL月次、BS月次 | 前期実績（YTD比較用） |
 | SFDC（Google Sheets） | 商談、日割り売上 | Booking・売上内訳の参考値 |
 | 人員計画 (`04_分析レポート/3カ年人員計画_部門別.xlsx`) | 部門別人員推移 | 人員計画スライド |
 
@@ -47,8 +47,8 @@ Pythonスクリプトで全ソースから必要データを抽出し、2つのJ
 
 分析ロジックの詳細は **`references/analysis-logic.md`** を参照。主な算出項目:
 
-- **年度PL要約（fy_summary）**: FY2025-FY2028の売上・原価・販管費・営業利益・ライセンス比率
-- **四半期PL（fy2026_quarterly）**: Q1-Q4の詳細PL
+- **年度PL要約（fy_summary）**: 前期〜翌々期の売上・原価・販管費・営業利益・ライセンス比率
+- **四半期PL（{plan_fy}_quarterly）**: Q1-Q4の詳細PL
 - **Booking（booking_fy / booking_quarterly）**: 種別・区分別Booking（新規T/D・本番・更新）
 - **キャッシュ（cash_monthly / cash_summary）**: 月次現預金推移、最低残高、Runway
 - **純資産（net_assets）**: 四半期末推移、債務超過判定
@@ -61,28 +61,28 @@ Pythonスクリプトで全ソースから必要データを抽出し、2つのJ
 // slide_data.json
 {
   "fy_summary": {
-    "FY2025": { "revenue": 731000000, "license_revenue": ..., "service_revenue": ..., "cogs": ..., "gross_profit": ..., "opex": ..., "operating_profit": ..., "license_ratio": ... },
-    "FY2026": { ... },
-    "FY2027": { ... },
-    "FY2028": { ... }
+    "{prior_fy}": { "revenue": 0, "license_revenue": ..., "service_revenue": ..., "cogs": ..., "gross_profit": ..., "opex": ..., "operating_profit": ..., "license_ratio": ... },
+    "{plan_fy}": { ... },
+    "{next_fy}": { ... },
+    "{next2_fy}": { ... }
   },
-  "fy2026_quarterly": { "Q1": {...}, "Q2": {...}, "Q3": {...}, "Q4": {...} },
-  "booking_fy": { "FY2026": { "new_td_cnt": ..., "new_td_amt": ..., ... }},
-  "booking_quarterly": { "FY2026Q1": {...}, ... },
-  "cash_monthly": [ { "month": "2025-12", "balance": ... }, ... ],
+  "{plan_fy}_quarterly": { "Q1": {...}, "Q2": {...}, "Q3": {...}, "Q4": {...} },
+  "booking_fy": { "{plan_fy}": { "new_td_cnt": ..., "new_td_amt": ..., ... }},
+  "booking_quarterly": { "{plan_fy}Q1": {...}, ... },
+  "cash_monthly": [ { "month": "YYYY-MM", "balance": ... }, ... ],
   "cash_summary": { "start": ..., "min": ..., "min_month": ..., "end": ... },
-  "net_assets": { "FY2025": ..., "FY2026Q1": ..., ... },
-  "opex_detail_fy2026": [ { "item": "給料手当", "amount": ..., "ratio": ... }, ... ],
-  "sensitivity": [ { "param": "本番導入率", "base": ..., "pessimistic": ..., ... }, ... ],
-  "headcount": { "FY2025": 43, "FY2026": 48, "FY2027": 63, "FY2028": 88 }
+  "net_assets": { "{prior_fy}": ..., "{plan_fy}Q1": ..., ... },
+  "opex_detail": [ { "item": "給料手当", "amount": ..., "ratio": ... }, ... ],
+  "sensitivity": [ { "param": "（変動パラメータ名）", "base": ..., "pessimistic": ..., ... }, ... ],
+  "headcount": { "{prior_fy}": 0, "{plan_fy}": 0, "{next_fy}": 0, "{next2_fy}": 0 }
 }
 
 // additional_data.json
 {
-  "pod_unit_price": 2160000,
+  "unit_price": 0,    // 製品単価（年額・円）
   "booking_data": {
     "monthly": [ { "month": "2025-12", "new_td_amt": ..., "new_td_cnt": ..., ... }, ... ],
-    "annual_summary": { "FY2026": { "total_booking_amt": ... } }
+    "annual_summary": { "{plan_fy}": { "total_booking_amt": ... } }
   }
 }
 ```
@@ -102,7 +102,7 @@ slides:
     variant: 4-kpi-cards
   - pattern: multi-year-pl
   - pattern: yoy-comparison
-    params: { base_year: "FY2025", target_year: "FY2026" }
+    params: { base_year: "{prior_fy}", target_year: "{plan_fy}" }
   - pattern: quarterly-pl
   - pattern: revenue-mix
   - pattern: booking-plan
@@ -137,7 +137,7 @@ pdftoppm -jpeg -r 200 output.pdf slide
 4. テーブルセル内テキストの切れ
 5. 不自然に大きい空白エリア
 6. 要素間の不均一な余白
-7. FY2027-28のグレー参考値が正しく表示されているか
+7. 翌期以降のグレー参考値が正しく表示されているか
 
 **1回以上のfix-verifyサイクルを完了するまで納品しないこと。**
 

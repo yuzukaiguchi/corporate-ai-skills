@@ -39,7 +39,7 @@ pip install openpyxl python-dateutil pyyaml pandas pydantic
 ### セットアップ
 
 ```bash
-git clone https://github.com/masatokaneko/corporate-ai-skills.git
+git clone https://github.com/<your-username>/corporate-ai-skills.git
 cd corporate-ai-skills
 claude
 ```

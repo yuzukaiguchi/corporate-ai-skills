@@ -23,7 +23,7 @@ slides:
     variant: 4-kpi-cards
   - pattern: multi-year-pl
   - pattern: yoy-comparison
-    params: { base_year: "FY2025", target_year: "FY2026" }
+    params: { base_year: "{prior_fy}", target_year: "{plan_fy}" }
   - pattern: quarterly-pl
   - pattern: revenue-mix
   - pattern: booking-plan

@@ -33,7 +33,7 @@ description: "月次決算チェックスキル。freee会計データを使っ�
 **freee APIパラメータ**:
 - `company_id`: `{freee_company_id}`
 - `approval_flow_status=all`（未承認仕訳を含む）
-- `fiscal_year`: 会計年度に応じたオフセット値（FY2026→`fiscal_year=2025`）
+- `fiscal_year`: 会計年度に応じたオフセット値（freeeは開始月が属する暦年を指定）
 - pagination: `limit=100`, `offset` でページネーション
 
 ### Step 3: 8項目チェック実行
@@ -258,7 +258,7 @@ monthly_close:
 
 ## 既知の注意点
 
-- **freee APIのfiscal_yearオフセット**: FY2026のデータは`fiscal_year=2025`で取得（CLAUDE.md参照）
+- **freee APIのfiscal_yearオフセット**: freeeの`fiscal_year`は会計年度の開始月が属する暦年を指定する（CLAUDE.md参照）
 - **内訳名「未選択」**: freee PL/BSで`内訳名=未選択`が勘定科目の合計行。取引先別内訳はそれ以外の行
 - **pagination**: freee APIは`limit=100`が最大。仕訳一覧等で100件超の場合はoffsetでページネーション
 - **費用計上の月ズレ**: クラウドサービスは利用月と請求月が1ヶ月ズレることがある。概算計上（振替伝票）が入っている場合は正常

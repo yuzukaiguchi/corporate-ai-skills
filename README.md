@@ -23,8 +23,8 @@
 | 必須 | Node.js | 18+ | `brew install node` |
 | 必須 | Python | 3.10+ | `brew install python@3.12` |
 | 必須 | pptxgenjs | 最新 | `npm install pptxgenjs`（プロジェクトルートで） |
-| 任意 | [gog CLI](https://github.com/steipete/gogcli) | 最新 | `brew install steipete/tap/gogcli` |
-| 任意 | LibreOffice | 最新 | `brew install --cask libreoffice` |
+| 任意 | [gog CLI](https://github.com/steipete/gogcli) | 最新 | [公式 README 参照](https://github.com/steipete/gogcli#installation) |
+| 任意 | [LibreOffice](https://www.libreoffice.org/) | 最新 | `brew install --cask libreoffice` |
 | 任意 | pdftoppm (Poppler) | 最新 | `brew install poppler` |
 | 任意 | python-pptx | 最新 | `pip install python-pptx` |
 
@@ -54,98 +54,17 @@ claude
 
 ### MCP サーバー設定
 
-利用するスキルに応じて `~/.mcp.json` に MCP サーバーを設定してください。
+利用するスキルに応じて `~/.mcp.json` に MCP サーバーを設定してください。各サーバーのインストール・認証設定は公式リポジトリの README を参照。
 
-<details>
-<summary>freee 会計</summary>
+| サーバー | 公式リポジトリ | 用途 |
+|---------|--------------|------|
+| freee 会計 | [freee/freee-mcp](https://github.com/freee/freee-mcp) | freee 会計 API（PL/BS/仕訳/購買申請） |
+| Playwright | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | ブラウザ自動操作（CSV エクスポート等） |
+| QuickBooks Online | [intuit/quickbooks-online-mcp-server](https://github.com/intuit/quickbooks-online-mcp-server) | 海外子会社 PL/BS（USD） |
+| Salesforce | [salesforcecli/mcp](https://github.com/salesforcecli/mcp) | 商談・受注・パイプライン |
+| Box | [box-community/mcp-server-box](https://github.com/box-community/mcp-server-box) | 請求書 PDF アップロード・AI 抽出 |
 
-```json
-{
-  "mcpServers": {
-    "freee-mcp": {
-      "command": "node",
-      "args": ["/path/to/freee-mcp-server/dist/index.js"],
-      "env": {
-        "FREEE_CLIENT_ID": "your-client-id",
-        "FREEE_CLIENT_SECRET": "your-client-secret",
-        "FREEE_REDIRECT_URI": "urn:ietf:wg:oauth:2.0:oob"
-      }
-    }
-  }
-}
-```
-
-</details>
-
-<details>
-<summary>Playwright（ブラウザ自動操作）</summary>
-
-```json
-{
-  "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": ["@anthropic-ai/mcp-playwright"]
-    }
-  }
-}
-```
-
-</details>
-
-<details>
-<summary>QuickBooks Online（任意）</summary>
-
-```json
-{
-  "mcpServers": {
-    "quickbooks-online-mcp": {
-      "command": "node",
-      "args": ["/path/to/quickbooks-mcp/dist/index.js"],
-      "env": {
-        "QB_CLIENT_ID": "your-client-id",
-        "QB_CLIENT_SECRET": "your-client-secret"
-      }
-    }
-  }
-}
-```
-
-</details>
-
-<details>
-<summary>Salesforce Reports（任意）</summary>
-
-```json
-{
-  "mcpServers": {
-    "salesforce-reports-mcp": {
-      "command": "node",
-      "args": ["/path/to/salesforce-reports-mcp/dist/index.js"]
-    }
-  }
-}
-```
-
-</details>
-
-<details>
-<summary>Box（任意）</summary>
-
-```json
-{
-  "mcpServers": {
-    "box": {
-      "command": "npx",
-      "args": ["@anthropic-ai/mcp-box"]
-    }
-  }
-}
-```
-
-</details>
-
-> 認証方式・トークン管理の詳細は [docs/security.md](docs/security.md) を参照。
+> 認証方式・トークン管理の詳細は [docs/security.md](docs/security.md) を参照。詳細なセットアップ手順は [docs/setup.md](docs/setup.md) を参照。
 
 ## スキル一覧
 
@@ -199,8 +118,8 @@ MCP サーバーの認証状態を一括確認し、未認証・期限切れの�
 
 | 種別 | 説明 | 入手方法 |
 |------|------|---------|
-| MCP サーバー | freee, QuickBooks, Salesforce, Playwright, Box | 各プロジェクトを別途クローン・ビルド |
-| gog CLI | Google Sheets データ取得ツール | `brew install steipete/tap/gogcli` |
+| MCP サーバー | freee, QuickBooks, Salesforce, Playwright, Box | 上記「MCP サーバー設定」の公式リポジトリを参照 |
+| gog CLI | Google Sheets データ取得ツール | [github.com/steipete/gogcli](https://github.com/steipete/gogcli) |
 | LibreOffice | PPTX → PDF 変換 | `brew install --cask libreoffice` |
 | 事業計画スクリプト | シミュレーションエンジン（`run_plan.py` 等） | 別リポジトリまたはローカル管理 |
 | SaaS KPI スクリプト | RPO/NRR/GRR 計算（`calc_rpo.py` 等） | 別リポジトリまたはローカル管理 |

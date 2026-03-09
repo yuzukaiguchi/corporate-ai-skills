@@ -42,15 +42,15 @@
 
 ## MCP サーバー
 
-スキルに応じて以下の MCP サーバーが必要：
+スキルに応じて以下の MCP サーバーが必要。**インストール・認証設定は各公式リポジトリの README を参照。**
 
-| サーバー | 用途 | 使用スキル |
-|---------|------|-----------|
-| freee-mcp | freee 会計 API | purchase-request-audit, monthly-board-report, monthly-close-check |
-| playwright | ブラウザ自動操作 | purchase-request-audit（CSV エクスポート） |
-| quickbooks-online-mcp | QuickBooks API | monthly-board-report（海外子会社） |
-| salesforce-reports-mcp | Salesforce データ | monthly-board-report |
-| box | Box ファイル管理・AI 抽出 | purchase-request-audit（請求書 PDF 照合） |
+| サーバー | 公式リポジトリ | 使用スキル |
+|---------|--------------|-----------|
+| freee-mcp | [freee/freee-mcp](https://github.com/freee/freee-mcp) | purchase-request-audit, monthly-board-report, monthly-close-check |
+| playwright | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | purchase-request-audit（CSV エクスポート） |
+| quickbooks-online-mcp | [intuit/quickbooks-online-mcp-server](https://github.com/intuit/quickbooks-online-mcp-server) | monthly-board-report（海外子会社） |
+| salesforce | [salesforcecli/mcp](https://github.com/salesforcecli/mcp) | monthly-board-report |
+| box | [box-community/mcp-server-box](https://github.com/box-community/mcp-server-box) | purchase-request-audit（請求書 PDF 照合） |
 
 ## ドキュメント
 

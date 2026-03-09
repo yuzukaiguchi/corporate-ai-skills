@@ -1,55 +1,55 @@
 # ============================================================
-# Company Configuration
+# 会社設定ファイル
 # ============================================================
-# Copy this file to company.yaml and fill in your values.
-# This file is generated automatically by the onboarding skill.
-# Run: /onboarding
+# このファイルを company.yaml にコピーして値を入力してください。
+# オンボーディングスキルで自動生成することもできます。
+# 実行方法: /onboarding
 # ============================================================
 
-# --- Company Profile ---
+# --- 会社情報 ---
 company:
-  name: ""                          # e.g., "Acme Corp"
-  industry: ""                      # e.g., "B2B SaaS", "Manufacturing", "Retail"
+  name: ""                          # 例: "株式会社サンプル"
+  industry: ""                      # 例: "B2B SaaS", "製造業", "小売業"
   language: "ja"                    # ja / en
   currency: "JPY"                   # JPY / USD / EUR
 
-# --- Fiscal Year ---
+# --- 会計年度 ---
 fiscal_year:
-  start_month: 4                    # 1-12 (e.g., 4 = April start)
-  current_fy_label: ""              # e.g., "FY2026"
-  # For freee: fiscal_year API param = calendar year of start_month
-  # e.g., FY2026 starting Dec 2025 → freee fiscal_year = 2025
+  start_month: 4                    # 1-12（例: 4 = 4月開始）
+  current_fy_label: ""              # 例: "FY2026", "2025年度"
+  # freeeの場合: fiscal_year APIパラメータ = 開始月が属する暦年
+  # 例: FY2026（2025年12月開始）→ freee fiscal_year = 2025
 
-# --- Accounting Software ---
+# --- 会計ソフト ---
 accounting:
   provider: ""                      # freee / quickbooks / both / other
   freee:
-    company_id:                     # numeric ID
-    tax_included: false             # true if amounts include tax
+    company_id:                     # 数値ID
+    tax_included: false             # true = 税込、false = 税抜
   quickbooks:
-    company_id: ""                  # string ID (e.g., "9130355829649816")
+    company_id: ""                  # 文字列ID（例: "9130355829649816"）
   other:
-    name: ""                        # e.g., "MoneyForward", "Yayoi"
+    name: ""                        # 例: "マネーフォワード", "弥生会計"
 
-# --- Approval Workflow ---
+# --- 承認ワークフロー ---
 approval:
-  has_purchase_requests: false      # true if company uses 購買申請
+  has_purchase_requests: false      # true = 購買申請の仕組みがある
   purchase_request_source: ""       # freee_csv / api / manual
-  has_payment_requests: false       # true if company uses 支払依頼
-  payment_methods:                  # list of payment methods used
+  has_payment_requests: false       # true = 支払依頼の仕組みがある
+  payment_methods:                  # 利用している支払方法の一覧
     - "請求書払い"
     - "コーポレートカード"
     - "立替経費精算"
-  # Methods that require payment request (支払依頼)
+  # 支払依頼の起票が必要な支払方法
   methods_requiring_payment_request:
     - "請求書払い"
 
-# --- Data Sources ---
+# --- データソース ---
 data_sources:
   google_sheets:
     enabled: false
-    account: ""                     # e.g., "user@company.com"
-    doc_ids: {}                     # key: description, value: doc_id
+    account: ""                     # 例: "user@company.com"
+    doc_ids: {}                     # キー: 説明、値: doc_id
   salesforce:
     enabled: false
   box:
@@ -59,7 +59,7 @@ data_sources:
     enabled: false
     invoice_folder_url: ""
 
-# --- Output ---
+# --- 出力先 ---
 output:
   local_path: "./output"
-  google_drive_path: ""             # optional: shared drive path for outputs
+  google_drive_path: ""             # 任意: 共有ドライブのパス

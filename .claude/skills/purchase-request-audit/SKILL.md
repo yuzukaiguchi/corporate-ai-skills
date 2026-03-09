@@ -1,165 +1,165 @@
 ---
 name: purchase-request-audit
-description: "Purchase request export, vendor analysis, and payment reconciliation. Exports purchase requests from freee via Playwright CSV export, generates monthly vendor spending summaries with payment schedules, and reconciles against payment requests from freee API. Trigger: purchase request, payment reconciliation, vendor analysis, 購買申請, 支払依頼照合, 発注先集計"
+description: "購買申請の取得・分析・支払依頼照合スキル。freeeの購買申請をPlaywright MCPでCSVエクスポートし、月次発注先別集計・支払スケジュール算出・支払依頼との照合Excelを生成する。使用トリガー: 購買申請、購買申請取得、購買申請エクスポート、支払依頼照合、購買分析、発注先集計"
 ---
 
-# Purchase Request Audit
+# 購買申請監査
 
-Export purchase requests, analyze vendor spending, and reconcile with payment requests.
+購買申請のCSVエクスポート、発注先分析、支払依頼との照合を行う。
 
-**Prerequisites**: Read `config/company.yaml` first to get company-specific settings (company ID, fiscal year, payment methods, output paths).
-
----
-
-## Background
-
-- freee has no API endpoint for purchase requests (`/purchase_requests/`). The `approval_requests` endpoint is a separate entity.
-- Purchase request data can only be obtained via **CSV export** from the freee management console.
-- The export is async — freee prepares the file and makes it available in export history.
-- CSVs are split by form type x approval route (can result in 30+ files).
-- Payment requests (`/api/1/payment_requests`) are available via API.
+**前提**: 最初に `config/company.yaml` を読み込み、会社ID・会計年度・支払方法・出力先等の設定を取得する。
 
 ---
 
-## Workflow
+## 背景
+
+- freee会計APIに購買申請のエンドポイント（`/purchase_requests/`）は**存在しない**。`approval_requests` は承認申請であり、購買申請とは別物。
+- 購買申請データの取得にはfreee管理画面からの **CSVエクスポート** が唯一の手段。
+- エクスポートは非同期処理（freee側で準備→エクスポート履歴からダウンロード）。
+- CSVはフォーム種別×承認経路の組み合わせで**複数ファイル**に分割される（30+ファイルになる場合あり）。
+- 支払依頼（`/api/1/payment_requests`）はAPI取得可能。
+
+---
+
+## ワークフロー
 
 ```
-Step 1: CSV Export (Playwright MCP)
-  → Login to freee → Request export → Download ZIP from history → Extract CSVs
+Step 1: CSVエクスポート（Playwright MCP）
+  → freeeログイン → エクスポートリクエスト → 履歴からZIPダウンロード → CSV展開
 
-Step 2: Data Analysis (Python)
-  → Load all CSVs → Generate monthly vendor summary Excel
+Step 2: データ分析（Python）
+  → 全CSV読込 → 月次発注先別集計Excel生成
 
-Step 3: Payment Reconciliation (Python + freee API)
-  → Fetch all payment requests via API → Match against purchase requests (invoice-pay only) → Generate reconciliation Excel
+Step 3: 支払依頼照合（Python + freee API）
+  → 支払依頼API全件取得 → 購買申請（請求書払い）と突合 → 照合Excel生成
 ```
 
 ---
 
-## Step 1: Purchase Request CSV Export (Playwright MCP)
+## Step 1: 購買申請CSVエクスポート（Playwright MCP）
 
-### 1-1. Login to freee
+### 1-1. freeeにログイン
 
-Navigate to freee purchase requests page using Playwright MCP `browser_navigate`:
+Playwright MCPの `browser_navigate` でfreeeの購買申請ページにアクセスする。
 
 ```
 URL: https://secure.freee.co.jp/purchase_requests
 ```
 
-If not logged in, the user will be redirected to login. Ask the user to log in manually in the browser.
+未ログインの場合はリダイレクトされるので、ユーザーにブラウザ上でログインしてもらう。
 
-### 1-2. Request Export
+### 1-2. エクスポートリクエスト
 
-1. `browser_snapshot` to check page state
-2. Click the "Export" button (or find it in a menu)
-3. Set date range in the export dialog (default: all)
-4. Execute export
+1. `browser_snapshot` でページ状態を確認
+2. 「エクスポート」ボタンをクリック
+3. エクスポートダイアログで期間を指定（デフォルト: 全期間）
+4. 「エクスポート」を実行
 
-**Note**: Export is async. freee prepares the CSV and notifies via email. Wait a few minutes.
+**注意**: エクスポートは非同期。freeeがCSVを準備するまで数分かかる。
 
-### 1-3. Download from Export History
+### 1-3. エクスポート履歴からダウンロード
 
 ```
 URL: https://secure.freee.co.jp/export_histories
 ```
 
-1. `browser_navigate` to export history page
-2. `browser_snapshot` to find the latest completed export
-3. Click "Download" link (ZIP file)
-4. Wait for download
+1. `browser_navigate` でエクスポート履歴ページに移動
+2. `browser_snapshot` で最新のエクスポート完了を確認
+3. 「ダウンロード」リンクをクリック（ZIPファイル）
+4. ダウンロード完了を待機
 
-### 1-4. Extract and Place CSVs
+### 1-4. ZIP展開・CSV配置
 
 ```bash
 PLAYWRIGHT_DIR=".playwright-mcp"
 unzip -o "$PLAYWRIGHT_DIR/購買申請-*.zip" -d "$PLAYWRIGHT_DIR/purchase_requests_csv/"
 ```
 
-Copy to configured output path from `config/company.yaml` → `output.google_drive_path` or `output.local_path`.
+`config/company.yaml` の `output.google_drive_path` または `output.local_path` にコピーする。
 
 ---
 
-## Step 2: Monthly Vendor Summary
+## Step 2: 月次発注先別集計
 
-### 2-1. CSV Structure
+### 2-1. CSVファイル構造
 
-CSVs have varying headers by form type (11+ patterns observed). Common columns:
+CSVはフォーム種別ごとにヘッダーが異なる（11パターン以上確認済み）。共通カラム:
 
-| Column | Content | Notes |
-|--------|---------|-------|
-| 申請番号 | Unique ID | |
-| 申請フォーム | Form type | 購買申請, 物品購買申請, 購買稟議, etc. |
-| 合計金額 | Amount (tax-inclusive) | |
-| 支払方法 | Payment method | **Key for reconciliation filtering** |
-| 取引先 | Vendor name | |
-| 支払頻度 | Payment frequency | 月次/1回のみ/年次 — not all forms have this |
-| 支払予定日（開始/終了） | Payment due date | |
-| 発生予定日（開始/終了） | Expense accrual period | Used for pro-rata allocation |
+| カラム | 内容 | 備考 |
+|--------|------|------|
+| 申請番号 | 一意識別子 | |
+| 申請フォーム | フォーム種別 | 購買申請、物品購買申請、購買稟議 等 |
+| 合計金額 | 金額（税込） | |
+| 支払方法 | 支払手段 | **照合フィルタリングのキー** |
+| 取引先 | 発注先名 | |
+| 支払頻度 | 支払い頻度 | 月次/1回のみ/年次 — 一部フォームのみ |
+| 支払予定日（開始/終了） | 支払期日 | |
+| 発生予定日（開始/終了） | 費用発生期間 | 按分計算に使用 |
 
-### 2-2. Payment Method Classification
+### 2-2. 支払方法の分類
 
-Read `config/company.yaml` → `approval.methods_requiring_payment_request` to determine which methods need reconciliation.
+`config/company.yaml` → `approval.methods_requiring_payment_request` で照合対象を判定する。
 
-Typical classification:
+一般的な分類:
 
-| Method | Needs Payment Request | Reconciliation |
-|--------|----------------------|----------------|
-| 請求書払い (Invoice) | Yes (bank transfer) | **Include** |
-| コーポレートカード (Corp card) | No | Exclude |
-| 立替経費精算 (Expense reimbursement) | No | Exclude |
-| (blank) — budget reservation, travel | N/A | Exclude |
+| 支払方法 | 支払依頼が必要か | 照合対象 |
+|---------|----------------|---------|
+| 請求書払い | はい（振込） | **対象** |
+| コーポレートカード | いいえ | 除外 |
+| 立替経費精算 | いいえ | 除外 |
+| （空白）— 予算枠確保・出張等 | 対象外 | 除外 |
 
-### 2-3. Pro-rata Allocation Logic
+### 2-3. 月次按分ロジック
 
-Distribute amount evenly across the accrual period (発生予定日):
+発生予定日の開始〜終了期間で均等按分する:
 
 ```python
 span_months = (end.year - start.year) * 12 + (end.month - start.month) + 1
 monthly_amount = total_amount // span_months
-remainder = total_amount - monthly_amount * span_months  # add to first month
+remainder = total_amount - monthly_amount * span_months  # 初月に加算
 ```
 
-### 2-4. Payment Schedule Logic
+### 2-4. 支払スケジュールロジック
 
-Based on 支払頻度 (payment frequency):
+支払頻度に基づいて支払タイミングを算出:
 
-| Frequency | Logic |
-|-----------|-------|
-| 月次 (Monthly) | initial_payment_date + relativedelta(months=i) for each span month |
-| 1回のみ (One-time) | Full amount on payment date |
-| 年次 (Annual) | Full amount on payment date |
-| Other/blank | Fallback to accrual-period pro-rata |
+| 支払頻度 | ロジック |
+|---------|---------|
+| 月次 | 初回支払予定日 + relativedelta(months=i) で各月に按分額 |
+| 1回のみ | 支払予定日に全額 |
+| 年次 | 支払予定日に全額 |
+| その他/空白 | 発生予定日ベースで按分（フォールバック） |
 
-### 2-5. Excel Output
+### 2-5. Excel出力
 
-**Filename**: `購買申請_月次発注先別集計_{startYYYYMM}-{endYYYYMM}.xlsx`
+**ファイル名**: `購買申請_月次発注先別集計_{開始YYYYMM}-{終了YYYYMM}.xlsx`
 
-| Sheet | Content |
-|-------|---------|
-| Accrual-based monthly summary | Vendor x Month matrix (発生予定日 pro-rata) |
-| Payment-based monthly summary | Vendor x Month matrix (payment schedule) |
-| Detail list | All records with allocation details |
+| シート | 内容 |
+|--------|------|
+| 発生ベース月次サマリー | 取引先×月マトリクス（発生予定日按分） |
+| 支払ベース月次サマリー | 取引先×月マトリクス（支払スケジュール按分） |
+| 明細一覧 | 全レコード詳細（按分計算結果含む） |
 
 ---
 
-## Step 3: Payment Reconciliation
+## Step 3: 支払依頼との照合
 
-### 3-1. Fetch Payment Requests (freee API)
+### 3-1. 支払依頼データ取得（freee API）
 
-Read company ID from `config/company.yaml` → `accounting.freee.company_id`.
+`config/company.yaml` → `accounting.freee.company_id` から会社IDを読み込む。
 
 ```
 GET /api/1/payment_requests
-  company_id={from config}
+  company_id={設定ファイルから}
   start_application_date=YYYY-MM-DD
   end_application_date=YYYY-MM-DD
   limit=100
-  offset=0, 100, 200, ... (paginate until all fetched)
+  offset=0, 100, 200, ...（全件取得するまでページネーション）
 ```
 
-**Important**: `limit=100` is the max. Paginate with offset and **deduplicate by ID**.
+**重要**: `limit=100` が上限。offsetを使って全件取得し、**IDベースで重複排除**を必ず行う。
 
-### 3-2. Vendor Name Normalization
+### 3-2. 取引先名の正規化
 
 ```python
 def normalize_vendor(name):
@@ -169,48 +169,48 @@ def normalize_vendor(name):
     return s.lower()
 ```
 
-### 3-3. Reconciliation Logic
+### 3-3. 照合ロジック
 
-1. Filter purchase requests to **invoice-pay only** (per config)
-2. Fetch payment requests for target period (`payment_date` based)
-3. Match by normalized vendor name
-4. Compare monthly purchase amount vs payment amount per vendor
+1. 購買申請から**「請求書払い」のみ**を抽出（設定ファイルに従う）
+2. 対象期間の支払依頼を取得（`payment_date` ベース）
+3. 正規化した取引先名でマッチング
+4. 取引先ごとに月別の購買金額 vs 支払金額を比較
 
-### 3-4. Reconciliation Excel Output
+### 3-4. 照合Excel出力
 
-**Filename**: `購買申請×支払依頼_照合_{startYYYYMM}-{endYYYYMM}.xlsx`
+**ファイル名**: `購買申請×支払依頼_照合_{開始YYYYMM}-{終了YYYYMM}.xlsx`
 
-| Sheet | Content |
-|-------|---------|
-| Reconciliation Summary | Vendor x Month: purchase/payment/difference (color-coded) |
-| Purchase Request Detail (invoice-pay) | All invoice-pay purchase requests |
-| Payment Request Detail | All payment requests from API |
-| Excluded (card/expense) | Payment method breakdown with exclusion reasons |
+| シート | 内容 |
+|--------|------|
+| 照合サマリー | 取引先×月の購買/支払/差異マトリクス（色分け） |
+| 購買申請明細（請求書払い） | 対象購買申請の全項目 |
+| 支払依頼明細 | freee APIから取得した支払依頼全件 |
+| 除外分（クレカ・立替等） | 支払方法別の件数と除外理由 |
 
-**Color coding**:
-- Green: Match (both exist)
-- Pink: Purchase only (missing payment request — **potential gap**)
-- Blue: Payment only (no purchase request — recurring payments like rent, legal)
-- Yellow: Amount difference
-
----
-
-## Known Issues
-
-- **CSV encoding**: Read with `utf-8-sig`
-- **Multi-line purchase requests**: One request can have multiple lines (items). Group by 申請番号 + vendor and sum amounts.
-- **API pagination**: freee returns max 100 per page. Always paginate and deduplicate by ID.
-- **Vendor name variations**: Prefixes like "（使用不可）", old company names, full-width/half-width differences. Normalization helps but isn't perfect.
-- **Payment frequency field**: Not present in all form types. Fallback to accrual-period pro-rata.
-- **Purchase-only vs Payment-only patterns**:
-  - Purchase-only: Payment request submission delayed, or budget-reservation-only requests
-  - Payment-only: Recurring payments without purchase requests (rent, patents, legal, utilities)
+**色分けルール**:
+- 緑: マッチ（両方に存在）
+- ピンク: 購買のみ（支払依頼なし → **漏れの可能性**）
+- 青: 支払のみ（購買申請なし → 家賃・士業等の定常支払が多い）
+- 黄: 差異あり（金額不一致）
 
 ---
 
-## Dependencies
+## 既知の注意点
 
-- **Playwright MCP**: Browser automation for CSV export
-- **freee API MCP**: Payment request data (`freee_api_get`)
+- **CSVエンコーディング**: `utf-8-sig` で読み込むこと
+- **申請行番号**: 1つの購買申請に複数行（品目）がある。申請番号+取引先でグルーピングして金額を合算する
+- **APIページネーション**: freeeは1ページ最大100件。offsetで全件取得し、IDベースで重複排除を必ず実施
+- **取引先名の表記ゆれ**: 「（使用不可）」プレフィックス、旧社名併記、全角半角の違いがある。正規化関数で吸収するが完全ではない
+- **支払頻度フィールド**: 全フォームにあるわけではない。空の場合は発生予定日ベースの按分にフォールバック
+- **購買のみ vs 支払のみの典型パターン**:
+  - 購買のみ: 支払依頼の提出遅延、予算枠確保のみの申請
+  - 支払のみ: 購買申請を経ない定常支払（家賃、特許、士業、光熱費等）
+
+---
+
+## 依存関係
+
+- **Playwright MCP**: freeeへのブラウザ操作（CSVエクスポート）
+- **freee API MCP**: 支払依頼データ取得（`freee_api_get`）
 - **Python**: csv, openpyxl, dateutil.relativedelta
-- **Authentication**: Browser session (Playwright), API token (MCP)
+- **認証**: ブラウザセッション（Playwright）、APIトークン（MCP）

@@ -1,12 +1,12 @@
 ---
 name: quarterly-board-report
-description: "Quarterly board report slide generation (PPTX). Generates BCG-style PowerPoint consolidating 3 months of financial data. Trigger: quarterly report, Q1/Q2/Q3/Q4, 四半期報告"
+description: "四半期取締役会報告スライド（PPTX）生成スキル。3ヶ月分の財務データを統合し、BCGスタイルのPowerPointを自動生成する。使用トリガー: 四半期報告、Q1/Q2/Q3/Q4報告、四半期レビュー"
 ---
 
-# Quarterly Board Report
+# 四半期取締役会報告
 
-TODO: Migrate from local 会計分析 project. See pptx-bcg-theme for design specifications.
+BCGスタイルの四半期取締役会報告スライド（PPTX）を自動生成する。3ヶ月分のデータを統合し、四半期ベースの分析・計画対比を追加。
 
-**Prerequisites**: Read `config/company.yaml` for company-specific settings.
+**前提**: `config/company.yaml` から会社固有の設定を読み込む。デザインは `pptx-bcg-theme` を参照。
 
-Refer to the original skill at the source project for full implementation details.
+TODO: 元プロジェクトから移植予定。詳細な実装は元のスキルを参照。

@@ -1,10 +1,12 @@
 ---
 name: pptx-mckinsey-theme
-description: "McKinsey-style PPTX design theme. Dark navy + grey professional slide design rules. Referenced by monthly-board-report. Trigger: (internal, not directly invoked)"
+description: "マッキンゼースタイルのPPTXデザインテーマ。濃紺+グレー階調のプロフェッショナルなスライドデザインルール。月次報告スキルから参照される。（内部スキル・直接呼び出し不要）"
 ---
 
-# McKinsey-Style PPTX Theme
+# マッキンゼースタイル PPTXテーマ
 
-TODO: Migrate from local 会計分析 project.
+濃紺+グレー階調のプロフェッショナルなスライドデザインルール。カラーパレット、フォント規則、座標管理、テーブル・グラフ・KPIカードのスタイル定義を提供する。
 
-Provides color palettes, font rules, coordinate management, and component styles (tables, charts, KPI cards) for McKinsey-style slides.
+月次報告スキル（`monthly-board-report`）から参照される。
+
+TODO: 元プロジェクトから移植予定。

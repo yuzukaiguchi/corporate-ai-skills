@@ -1,12 +1,12 @@
 ---
 name: business-plan-report
-description: "Multi-year business plan slide generation (PPTX). Generates BCG-style presentations from simulation data. Trigger: business plan, 事業計画, 中期計画, 3カ年計画"
+description: "中期事業計画スライド（PPTX）生成スキル。シミュレーションデータからBCGスタイルの3カ年計画プレゼンテーションを自動生成する。使用トリガー: 事業計画、中期計画、3カ年計画、事業計画スライド"
 ---
 
-# Business Plan Report
+# 中期事業計画報告
 
-TODO: Migrate from local 会計分析 project. See pptx-bcg-theme for design specifications.
+BCGスタイルの中期事業計画スライド（PPTX）を自動生成する。シミュレーション結果から3カ年計画を作成。
 
-**Prerequisites**: Read `config/company.yaml` for company-specific settings.
+**前提**: `config/company.yaml` から会社固有の設定を読み込む。デザインは `pptx-bcg-theme` を参照。
 
-Refer to the original skill at the source project for full implementation details.
+TODO: 元プロジェクトから移植予定。詳細な実装は元のスキルを参照。

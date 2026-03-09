@@ -1,10 +1,12 @@
 ---
 name: pptx-bcg-theme
-description: "BCG-style PPTX design theme. Green accent + grey professional slide design rules. Referenced by business-plan-report, quarterly-board-report. Trigger: (internal, not directly invoked)"
+description: "BCGスタイルのPPTXデザインテーマ。グリーンアクセント+グレー階調のプロフェッショナルなスライドデザインルール。事業計画・四半期報告スキルから参照される。（内部スキル・直接呼び出し不要）"
 ---
 
-# BCG-Style PPTX Theme
+# BCGスタイル PPTXテーマ
 
-TODO: Migrate from local 会計分析 project.
+グリーンアクセント+グレー階調のプロフェッショナルなスライドデザインルール。カラーパレット、フォント規則、座標管理、テーブル・グラフ・KPIカード・Key Insightボックス・マイルストーンバーのスタイル定義を提供する。
 
-Provides color palettes, font rules, coordinate management, and component styles (tables, charts, KPI cards, Key Insight boxes, milestone bars) for BCG-style slides.
+事業計画スキル（`business-plan-report`）、四半期報告スキル（`quarterly-board-report`）から参照される。
+
+TODO: 元プロジェクトから移植予定。

@@ -56,15 +56,17 @@ claude
 
 利用するスキルに応じて `~/.mcp.json` に MCP サーバーを設定してください。各サーバーのインストール・認証設定は公式リポジトリの README を参照。
 
-| サーバー | 公式リポジトリ | 用途 |
-|---------|--------------|------|
-| freee 会計 | [freee/freee-mcp](https://github.com/freee/freee-mcp) | freee 会計 API（PL/BS/仕訳/購買申請） |
-| Playwright | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | ブラウザ自動操作（CSV エクスポート等） |
-| QuickBooks Online | [intuit/quickbooks-online-mcp-server](https://github.com/intuit/quickbooks-online-mcp-server) | 海外子会社 PL/BS（USD） |
-| Salesforce | [salesforcecli/mcp](https://github.com/salesforcecli/mcp) | 商談・受注・パイプライン |
-| Box | [box-community/mcp-server-box](https://github.com/box-community/mcp-server-box) | 請求書 PDF アップロード・AI 抽出 |
+| サーバー | 公式リポジトリ | 用途 | セットアップ担当 |
+|---------|--------------|------|----------------|
+| freee 会計 | [freee/freee-mcp](https://github.com/freee/freee-mcp) | freee 会計 API（PL/BS/仕訳/購買申請） | freee 管理者 + エンジニア |
+| Playwright | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | ブラウザ自動操作（CSV エクスポート等） | 自分でできる |
+| QuickBooks Online | [intuit/quickbooks-online-mcp-server](https://github.com/intuit/quickbooks-online-mcp-server) | 海外子会社 PL/BS（USD） | QB 管理者 + エンジニア |
+| Salesforce | [salesforcecli/mcp](https://github.com/salesforcecli/mcp) | 商談・受注・パイプライン | SF 管理者 + エンジニア |
+| Box | [box-community/mcp-server-box](https://github.com/box-community/mcp-server-box) | 請求書 PDF アップロード・AI 抽出 | Box 管理者 + エンジニア |
 
-> 認証方式・トークン管理の詳細は [docs/security.md](docs/security.md) を参照。詳細なセットアップ手順は [docs/setup.md](docs/setup.md) を参照。
+すべてを一度にセットアップする必要はありません。段階的な導入ロードマップは [docs/setup.md](docs/setup.md) を参照してください。
+
+> 認証方式・トークン管理の詳細は [docs/security.md](docs/security.md) を参照。
 
 ## スキル一覧
 

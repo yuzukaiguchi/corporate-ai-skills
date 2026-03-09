@@ -10,14 +10,31 @@
 - **月次取締役会報告** — 会計データから月次報告スライド（PPTX）を自動生成
 - **四半期報告** — 3ヶ月分を統合した四半期報告スライドを自動生成
 - **事業計画** — シミュレーションデータから中期事業計画スライドを自動生成
+- **月次締めチェック** — 月次締め処理の完了状況・計上漏れを自動検出
+- **認証セットアップ** — MCP サーバーの認証状態を一括確認・再認証
 
 ## クイックスタート
 
 ### 前提条件
 
-- [Claude Code](https://claude.ai/code) CLI インストール済み
-- Node.js 18+
-- Python 3.10+（`pip install openpyxl python-dateutil pyyaml`）
+| 種別 | ツール | バージョン | インストール |
+|------|--------|-----------|-------------|
+| 必須 | [Claude Code](https://claude.ai/code) | 最新 | `npm install -g @anthropic-ai/claude-code` |
+| 必須 | Node.js | 18+ | `brew install node` |
+| 必須 | Python | 3.10+ | `brew install python@3.12` |
+| 必須 | pptxgenjs | 最新 | `npm install pptxgenjs`（プロジェクトルートで） |
+| 任意 | [gog CLI](https://github.com/steipete/gogcli) | 最新 | `brew install steipete/tap/gogcli` |
+| 任意 | LibreOffice | 最新 | `brew install --cask libreoffice` |
+| 任意 | pdftoppm (Poppler) | 最新 | `brew install poppler` |
+| 任意 | python-pptx | 最新 | `pip install python-pptx` |
+
+Python パッケージ:
+
+```bash
+pip install openpyxl python-dateutil pyyaml pandas pydantic
+```
+
+> 詳細なセットアップ手順は [docs/setup.md](docs/setup.md) を参照。
 
 ### セットアップ
 
@@ -96,6 +113,40 @@ claude
 
 </details>
 
+<details>
+<summary>Salesforce Reports（任意）</summary>
+
+```json
+{
+  "mcpServers": {
+    "salesforce-reports-mcp": {
+      "command": "node",
+      "args": ["/path/to/salesforce-reports-mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Box（任意）</summary>
+
+```json
+{
+  "mcpServers": {
+    "box": {
+      "command": "npx",
+      "args": ["@anthropic-ai/mcp-box"]
+    }
+  }
+}
+```
+
+</details>
+
+> 認証方式・トークン管理の詳細は [docs/security.md](docs/security.md) を参照。
+
 ## スキル一覧
 
 ### `/onboarding`
@@ -120,6 +171,49 @@ BCG スタイルの四半期取締役会報告スライドを自動生成。3ヶ
 
 BCG スタイルの中期事業計画スライドを自動生成。シミュレーション結果から3カ年計画を作成。
 
+### `/pptx-slide-patterns`
+
+再利用可能なスライドパターンカタログ。報告書スキルから参照される共通スライドコンポーネント。
+
+### `/auth-setup`
+
+MCP サーバーの認証状態を一括確認し、未認証・期限切れのサーバーがあれば再認証フローを案内する。
+
+### `/monthly-close-check`
+
+月次締め処理の完了状況チェック。freee の仕訳データを分析し、計上漏れの可能性がある取引先・費目を検出する。
+
+## 同梱物 / 非同梱物
+
+### 同梱物（このリポジトリに含まれるもの）
+
+| 種別 | パス | 説明 |
+|------|------|------|
+| スキル定義 | `.claude/skills/*/SKILL.md` | Claude Code のスキルファイル |
+| スライド生成スクリプト | `.claude/skills/*/scripts/*.js` | pptxgenjs によるスライド生成 |
+| 分析ロジック定義 | `.claude/skills/*/references/*.md` | 各報告書の分析手順定義 |
+| 設定テンプレート | `config/company.example.yaml`, `.env.example` | 初期設定のテンプレート |
+| ドキュメント | `docs/` | セットアップ・運用ガイド |
+
+### 非同梱物（外部依存）
+
+| 種別 | 説明 | 入手方法 |
+|------|------|---------|
+| MCP サーバー | freee, QuickBooks, Salesforce, Playwright, Box | 各プロジェクトを別途クローン・ビルド |
+| gog CLI | Google Sheets データ取得ツール | `brew install steipete/tap/gogcli` |
+| LibreOffice | PPTX → PDF 変換 | `brew install --cask libreoffice` |
+| 事業計画スクリプト | シミュレーションエンジン（`run_plan.py` 等） | 別リポジトリまたはローカル管理 |
+| SaaS KPI スクリプト | RPO/NRR/GRR 計算（`calc_rpo.py` 等） | 別リポジトリまたはローカル管理 |
+| Google Sheets データ | freee/SFDC のエクスポートシート | 各社で用意 |
+
+## ドキュメント
+
+| ファイル | 内容 |
+|---------|------|
+| [docs/setup.md](docs/setup.md) | 詳細セットアップガイド |
+| [docs/provider-matrix.md](docs/provider-matrix.md) | データソース × 取得方法マトリクス |
+| [docs/security.md](docs/security.md) | 認証・セキュリティガイド |
+
 ## ディレクトリ構成
 
 ```
@@ -129,14 +223,28 @@ corporate-ai-skills/
 ├── .claude/skills/                   # スキル定義
 │   ├── onboarding/SKILL.md           #   初回セットアップ
 │   ├── purchase-request-audit/SKILL.md #   購買申請監査
-│   ├── monthly-board-report/SKILL.md #   月次報告
-│   ├── quarterly-board-report/SKILL.md # 四半期報告
-│   ├── business-plan-report/SKILL.md #   事業計画
+│   ├── monthly-board-report/         #   月次報告
+│   │   ├── SKILL.md
+│   │   └── references/analysis-logic.md
+│   ├── quarterly-board-report/       #   四半期報告
+│   │   ├── SKILL.md
+│   │   └── references/analysis-logic.md
+│   ├── business-plan-report/         #   事業計画
+│   │   ├── SKILL.md
+│   │   ├── references/analysis-logic.md
+│   │   └── scripts/create_slides_template.js
+│   ├── pptx-slide-patterns/SKILL.md  #   スライドパターンカタログ
 │   ├── pptx-mckinsey-theme/SKILL.md  #   マッキンゼーテーマ
-│   └── pptx-bcg-theme/SKILL.md       #   BCG テーマ
+│   └── pptx-bcg-theme/              #   BCG テーマ
+│       ├── SKILL.md
+│       └── scripts/helpers.js
 ├── config/
 │   ├── company.example.yaml          # 設定テンプレート（コミット済み）
 │   └── company.yaml                  # 自社設定（gitignore）
+├── docs/                             # ドキュメント
+│   ├── setup.md                      #   セットアップガイド
+│   ├── provider-matrix.md            #   データソースマトリクス
+│   └── security.md                   #   認証・セキュリティ
 ├── scripts/                          # 共通スクリプト
 ├── .env.example                      # 認証情報テンプレート
 └── .gitignore

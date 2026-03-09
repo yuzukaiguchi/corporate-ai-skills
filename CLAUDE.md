@@ -37,6 +37,8 @@
 | `pptx-slide-patterns` | 再利用可能なスライドパターンカタログ（報告書スキルから参照） |
 | `pptx-mckinsey-theme` | マッキンゼースタイルのスライドデザインテーマ |
 | `pptx-bcg-theme` | BCG スタイルのスライドデザインテーマ |
+| `auth-setup` | MCP サーバーの認証状態一括確認・再認証案内 |
+| `monthly-close-check` | 月次締めチェック — 計上漏れ検出・締め処理状況確認 |
 
 ## MCP サーバー
 
@@ -44,10 +46,19 @@
 
 | サーバー | 用途 | 使用スキル |
 |---------|------|-----------|
-| freee-mcp | freee 会計 API | purchase-request-audit, monthly-board-report |
+| freee-mcp | freee 会計 API | purchase-request-audit, monthly-board-report, monthly-close-check |
 | playwright | ブラウザ自動操作 | purchase-request-audit（CSV エクスポート） |
 | quickbooks-online-mcp | QuickBooks API | monthly-board-report（海外子会社） |
 | salesforce-reports-mcp | Salesforce データ | monthly-board-report |
+| box | Box ファイル管理・AI 抽出 | purchase-request-audit（請求書 PDF 照合） |
+
+## ドキュメント
+
+| ファイル | 内容 |
+|---------|------|
+| `docs/setup.md` | 詳細セットアップガイド（前提条件・MCP 設定・CLI ツール導入） |
+| `docs/provider-matrix.md` | データソース × 取得方法マトリクス |
+| `docs/security.md` | 認証方式・トークン管理・セキュリティ注意事項 |
 
 ## 言語
 

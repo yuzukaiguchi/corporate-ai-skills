@@ -50,14 +50,97 @@ data_sources:
     enabled: false
     account: ""                     # 例: "user@company.com"
     doc_ids: {}                     # キー: 説明、値: doc_id
+  # Freee連携Google Sheets ID（PL月次・BS月次等の会計データ）
+  freee_sheets_doc_id: ""           # 例: "1nOdwrj9B_9XmUSKWUhbxWfpVO5qufrqsBT_9xdxJCkA"
+  # Freee連携シート名の一覧
+  freee_sheets:
+    - "PL月次"                      # 損益計算書の月次推移
+    - "BS月次"                      # 貸借対照表の月次推移
+  # SFDC連携Google Sheets ID（商談・日割り売上・納入商品データ）
+  sfdc_sheets_doc_id: ""            # 例: "1u1RhMAb-T2MkYVLvUDv0DXiGOVVwDHKeyX90Tuzi2p8"
+  # SFDC連携シート名の一覧
+  sfdc_sheets:
+    - "全商談"                      # Salesforce商談データ（Booking・パイプライン分析用）
+    - "日割売上計算"                 # 契約の日割り按分による月次認識収益
+    - "納入商品の契約期間"            # Asset（納入商品）のサービス期間・金額（RPO・Revenue Trend算出用）
   salesforce:
     enabled: false
   box:
     enabled: false
     folder_url: ""
+    # Box フォルダID（用途別）
+    folder_ids:
+      invoices: ""                  # 請求書保管フォルダ
+      contracts: ""                 # 契約書保管フォルダ
+      receipts: ""                  # 領収書保管フォルダ
   google_drive:
     enabled: false
     invoice_folder_url: ""
+
+# --- 海外子会社設定 ---
+subsidiary:
+  name: ""                          # 例: "Scalar, Inc. (US)"
+  currency: "USD"                   # 子会社の報告通貨
+  quickbooks_company_id: ""         # QuickBooks Online の会社ID（文字列）
+  # 親子間取引の勘定科目（連結消去・照合用）
+  intercompany_accounts:
+    freee: ""                       # freee側の関係会社勘定名（例: "関係会社勘定"）
+    quickbooks: ""                  # QuickBooks側のIntercompany勘定名（例: "Intercompany Payable"）
+
+# --- 報告書出力先 ---
+report_paths:
+  # 月次取締役会報告の作業ディレクトリ（PPTX・データJSON・config.json）
+  monthly_report_dir: "03_月次報告"
+  # 四半期取締役会報告の作業ディレクトリ
+  quarterly_report_dir: "03_月次報告"        # 四半期も同じ親ディレクトリ内に YYYY年QX/ として格納
+  # 中期事業計画の作業ディレクトリ
+  business_plan_dir: "04_分析レポート"
+  # PDF最終版の格納先（00_報告用資料/ 配下）
+  pdf_output_dir:
+    monthly: "00_報告用資料/月次報告書"       # 月次取締役会報告PDF
+    quarterly: "00_報告用資料/四半期報告書"    # 四半期取締役会報告PDF
+    business_plan: "00_報告用資料/事業計画"    # 中期事業計画PDF
+  # データソース格納ディレクトリ
+  data_source_dir: "01_データソース"
+  # 分析結果格納ディレクトリ（Excel・グラフ等）
+  analysis_dir: "04_分析レポート"
+
+# --- ローカルファイル連携 ---
+local_storage:
+  # Google Drive同期フォルダのローカルパス（LibreOffice変換時等に使用）
+  google_drive_path: ""             # 例: "~/Library/CloudStorage/GoogleDrive-user@company.com/共有ドライブ/経理"
+  # Box同期フォルダのローカルパス（請求書ファイル参照等に使用）
+  box_local_path: ""                # 例: "~/Library/CloudStorage/Box-user@company.com"
+  # LibreOffice PDF変換用の一時ディレクトリ（Google Driveパス問題の回避用）
+  temp_dir: "/tmp/board_report_qa"
+
+# --- ツールパス設定 ---
+tools:
+  # LibreOffice（PPTX→PDF変換用）
+  libreoffice_path: "/Applications/LibreOffice.app/Contents/MacOS/soffice"
+  # pdftoppm（PDF→画像変換、QAスライド検査用）
+  pdftoppm_path: "pdftoppm"
+  # Node.js（pptxgenjsによるスライド生成用）
+  node_path: "node"
+  # Python（データ分析・Excel生成・スライドマージ用）
+  python_path: "python3"
+
+# --- 月次決算チェック設定 ---
+monthly_close:
+  # 残高変動閾値（前月比でこの割合を超える変動を検出。0.3 = 30%）
+  balance_change_threshold: 0.3
+  # 計上漏れチェック対象のクラウドベンダー一覧
+  # 前月計上ありかつ当月ゼロの場合に計上漏れの可能性を警告する
+  cloud_vendors:
+    - "Amazon Web Services"
+    - "Google Cloud"
+    - "Microsoft Azure"
+    - "Datadog"
+    - "PagerDuty"
+    - "Slack"
+    - "Zoom"
+  # 未消込残高の検出閾値（この日数を超える未消込残高を検出）
+  aging_threshold_days: 90
 
 # --- 出力先 ---
 output:

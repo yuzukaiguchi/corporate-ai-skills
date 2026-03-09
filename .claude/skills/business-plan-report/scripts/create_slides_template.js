@@ -1,13 +1,16 @@
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
 
-const data = JSON.parse(fs.readFileSync("/sessions/sleepy-intelligent-gauss/slide_data.json", "utf8"));
-const extra = JSON.parse(fs.readFileSync("/sessions/sleepy-intelligent-gauss/additional_data.json", "utf8"));
+// TODO: パスは実行時に指定。例: node create_slides_template.js ./data/slide_data.json ./data/additional_data.json
+const dataPath = process.argv[2] || "./slide_data.json";
+const extraPath = process.argv[3] || "./additional_data.json";
+const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
+const extra = JSON.parse(fs.readFileSync(extraPath, "utf8"));
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
-pres.author = ""; // Set from config/company.yaml
-pres.title = "FY2026 中期事業計画";
+pres.author = ""; // config/company.yaml の company.name を設定
+pres.title = "{fy_label} 中期事業計画"; // 実行時に置換
 
 // ============================================================
 // BCG Style Constants
@@ -56,11 +59,12 @@ const q = data.fy2026_quarterly;
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
   s.addShape(pres.shapes.RECTANGLE, { x:0, y:0, w:10, h:0.06, fill:{color:C.GREEN} });
+  // TODO: 以下のプレースホルダーを実データで置換
   s.addText("{company.name}", { x:0.7, y:1.1, w:8, h:0.4, fontFace:AF, fontSize:14, color:C.MID, margin:0 });
-  s.addText("FY2026 中期事業計画", { x:0.7, y:1.6, w:8.5, h:0.9, fontFace:TF, fontSize:40, bold:true, color:C.DARK, margin:0 });
-  s.addText("FY2025–FY2028 財務ロードマップ", { x:0.7, y:2.6, w:8, h:0.4, fontFace:AF, fontSize:16, color:C.MID, margin:0 });
+  s.addText("{fy_label} 中期事業計画", { x:0.7, y:1.6, w:8.5, h:0.9, fontFace:TF, fontSize:40, bold:true, color:C.DARK, margin:0 });
+  s.addText("{fy_range} 財務ロードマップ", { x:0.7, y:2.6, w:8, h:0.4, fontFace:AF, fontSize:16, color:C.MID, margin:0 });
   s.addShape(pres.shapes.RECTANGLE, { x:0.7, y:3.2, w:1.5, h:0.04, fill:{color:C.GREEN} });
-  s.addText("2026年2月", { x:0.7, y:3.8, w:3, h:0.3, fontFace:AF, fontSize:12, color:C.LIGHT, margin:0 });
+  s.addText("{report_date}", { x:0.7, y:3.8, w:3, h:0.3, fontFace:AF, fontSize:12, color:C.LIGHT, margin:0 });
   s.addText("CONFIDENTIAL", { x:7, y:5.1, w:2.5, h:0.3, fontFace:AF, fontSize:9, color:C.LIGHT, align:"right", margin:0 });
 }
 
@@ -70,14 +74,17 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "エグゼクティブサマリー", "FY2026はSaaS転換元年 — 売上+39%、赤字幅改善、ライセンスが過半へ");
+  // TODO: サブタイトルはデータから動的生成。以下はテンプレート例
+  addHeader(s, "エグゼクティブサマリー", "// data.executive_summary.subtitle から取得");
 
-  // 4 KPI cards
+  // 4 KPI cards — 値は slide_data.json から取得
+  const planYear = "FY2026"; // TODO: config から取得
+  const priorYear = "FY2025";
   const kpis = [
-    { label:"売上高", value: M(fy.FY2026.revenue), sub:"YoY +39%" },
-    { label:"営業利益", value: M(fy.FY2026.operating_profit), sub:"赤字幅 ¥50M改善" },
-    { label:"ライセンス比率", value: Pct(fy.FY2026.license_ratio), sub:"前年35.8% →" },
-    { label:"Booking", value: M(extra.booking_data.annual_summary.FY2026.total_booking_amt), sub:"新規T/D+本番+更新" },
+    { label:"売上高", value: M(fy[planYear].revenue), sub:"YoY " + ((fy[planYear].revenue/fy[priorYear].revenue-1)*100).toFixed(0) + "%" },
+    { label:"営業利益", value: M(fy[planYear].operating_profit), sub:"// 前年差をデータから算出" },
+    { label:"ライセンス比率", value: Pct(fy[planYear].license_ratio), sub:"前年" + Pct(fy[priorYear].license_ratio) + " →" },
+    { label:"Booking", value: M(extra.booking_data.annual_summary[planYear].total_booking_amt), sub:"新規T/D+本番+更新" },
   ];
   const cw = 2.05, gap = 0.2, startX = 0.5;
   kpis.forEach((k, i) => {
@@ -90,10 +97,11 @@ const q = data.fy2026_quarterly;
   });
 
   // 3-column themes
+  // TODO: テーマ・ポイントは data.executive_summary.themes から取得するか、データに基づいて動的生成
   const themes = [
-    { title:"成長ドライバー", points:["ライセンス売上 +86% YoY（¥257M→¥480M）", "新規T/D Booking ¥130M（30件）", "T/D→本番転換率 80%→段階改善"] },
-    { title:"収益性改善", points:["営業赤字幅 ¥50M縮小", "粗利率 47%→49%へ改善", "販管費/売上比率 92%→76%"] },
-    { title:"キャッシュポジション", points:["期末現預金 ¥332M（純増¥62M）", "最低残高 ¥138M（6月）", "FY2028に債務超過解消見通し"] },
+    { title:"成長ドライバー", points:["// slide_data.json のKPIから動的生成", "// Booking計画から算出", "// 導入率改善の見通し"] },
+    { title:"収益性改善", points:["// 営業利益改善幅をデータから算出", "// 粗利率推移をデータから算出", "// 販管費比率をデータから算出"] },
+    { title:"キャッシュポジション", points:["// cash_summary から取得", "// 最低残高月をデータから特定", "// 純資産推移から判定"] },
   ];
   const tw = 2.8, tgap = 0.2;
   themes.forEach((t, i) => {
@@ -112,7 +120,8 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "中期財務ロードマップ（FY2025–FY2028）", "3年で売上6.9倍、FY2027に黒字化 — SaaS型収益モデルへの転換");
+  // TODO: サブタイトルはデータから動的生成
+  addHeader(s, "中期財務ロードマップ", "// 売上成長率・黒字化年度をデータから算出して記載");
 
   const yrs = ["FY2025","FY2026","FY2027","FY2028"];
   // Stacked bar
@@ -162,7 +171,7 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "FY2025実績 → FY2026計画 対比", "ライセンス+¥223Mが成長ドライバー、収益構造が転換");
+  addHeader(s, priorYear + "実績 → " + planYear + "計画 対比", "// 主要増減要因をデータから動的生成");
 
   const f25 = fy.FY2025, f26 = fy.FY2026;
   const yoy = (a,b) => { const r = (b/a-1)*100; return (r>0?"+":"") + r.toFixed(1) + "%"; };
@@ -222,7 +231,7 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "FY2026 四半期PL詳細", "Q3に本番導入が本格化し、ライセンス売上が急伸");
+  addHeader(s, planYear + " 四半期PL詳細", "// 四半期のハイライトをデータから動的生成");
 
   const qtrs = ["Q1","Q2","Q3","Q4"];
   // Left: stacked bar chart
@@ -256,7 +265,7 @@ const q = data.fy2026_quarterly;
   s.addShape(pres.shapes.RECTANGLE, { x:4.7, y:4.0, w:5.0, h:0.7, fill:{color:C.GREEN_LIGHT}, line:{color:C.GREEN, width:0.5} });
   s.addText([
     { text:"Key Insight: ", options:{bold:true, fontSize:9} },
-    { text:"Q3が売上ピーク（¥317M）。大型本番導入の集中によりQ3のライセンス比率が59.5%に到達。Q4は更新案件中心で安定。", options:{fontSize:8} }
+    { text:"// 四半期PL分析のインサイトをデータから動的生成", options:{fontSize:8} }
   ], { x:4.85, y:4.05, w:4.7, h:0.6, fontFace:AF, color:C.DARK, margin:0 });
 }
 
@@ -266,12 +275,13 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "収益構成の転換（中期推移）", "ライセンス比率が36%→48%→73%→90%へ段階的にシフト");
+  addHeader(s, "収益構成の転換（中期推移）", "// ライセンス比率推移をデータから動的生成");
 
   const yrs = ["FY2025","FY2026","FY2027","FY2028"];
+  // 比率はデータから算出
   s.addChart(pres.charts.BAR, [
-    { name:"ライセンス", labels:yrs, values:[35.8, 47.9, 73.0, 89.9] },
-    { name:"サービス", labels:yrs, values:[64.2, 52.1, 27.0, 10.1] }
+    { name:"ライセンス", labels:yrs, values:yrs.map(y => fy[y].license_ratio) },
+    { name:"サービス", labels:yrs, values:yrs.map(y => 100 - fy[y].license_ratio) }
   ], {
     x:0.3, y:1.0, w:4.5, h:3.2, barDir:"col", barGrouping:"percentStacked",
     chartColors:[C.GREEN, C.BORDER],
@@ -291,7 +301,7 @@ const q = data.fy2026_quarterly;
   ];
   s.addTable(rcRows, { x:5.1, y:1.2, w:4.6, colW:[1.1,0.88,0.88,0.88,0.88], rowH:Array(5).fill(0.3), border:bdr() });
 
-  s.addText("サービス売上は¥500M前後で横ばい推移。ライセンス売上が¥257M→¥4,441Mへ17x成長し、収益構造をSaaS型に転換。", {
+  s.addText("// 収益構成転換のコメントをデータから動的生成", {
     x:5.1, y:3.0, w:4.6, h:0.5, fontFace:AF, fontSize:9, color:C.MID, margin:0
   });
 }
@@ -394,7 +404,7 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "費用構造と組織計画", "売上+39%成長に対し販管費は+15%に抑制 — 人員36名体制で営業効率を追求");
+  addHeader(s, "費用構造と組織計画", "// 売上成長率・販管費成長率・人員数をデータから動的生成");
 
   const opex = data.opex_detail_fy2026;
   const total = opex["販管費合計"];
@@ -432,12 +442,13 @@ const q = data.fy2026_quarterly;
   // Right bottom: Strategy comment box
   s.addText("費用戦略のポイント", { x:5.5, y:3.0, w:4.2, h:0.3, fontFace:TF, fontSize:12, bold:true, color:C.DARK, margin:0 });
   s.addShape(pres.shapes.RECTANGLE, { x:5.5, y:3.3, w:4.2, h:1.4, fill:{color:C.STRIPE}, line:{color:C.BORDER, width:0.5} });
+  // TODO: 費用戦略コメントはデータ分析結果に基づいて動的生成
   const strategyPoints = [
-    "人件費が全体の44% — 人員増に伴う固定費増をライセンス売上成長でカバー",
-    "インセンティブ（Booking×10%）で営業生産性を変動費化",
-    "米国事業¥70M/年の投資継続 — グローバル展開の布石",
-    "広告宣伝¥40M — マーケティング強化でリード獲得を加速",
-    "FY2027以降、売上成長に対し販管費増を抑制し営業レバレッジを実現",
+    "// 人件費比率をデータから算出",
+    "// インセンティブ構造の説明",
+    "// 主要費用項目の戦略コメント",
+    "// マーケティング投資の説明",
+    "// 中長期の営業レバレッジ見通し",
   ];
   strategyPoints.forEach((p, i) => {
     s.addText("・ " + p, { x:5.65, y:3.38 + i*0.26, w:3.9, h:0.24, fontFace:AF, fontSize:7.5, color:C.MID, margin:0 });
@@ -450,7 +461,7 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "キャッシュフロー計画", "キャッシュは上期に¥138Mまで低下後、下期に回復 — 期末¥332Mで純増着地");
+  addHeader(s, "キャッシュフロー計画", "// キャッシュ推移サマリーをデータから動的生成");
 
   // FY2026 monthly cash only (12 months)
   const cashFy26 = extra.cash_flow.monthly.slice(0, 12);
@@ -468,10 +479,12 @@ const q = data.fy2026_quarterly;
   });
 
   // 3 Callout boxes
+  // Callout値はcash_summaryデータから取得
+  const cs = data.cash_summary;
   const callouts = [
-    { label:"期首残高", value:"¥271M", sub:"2025年12月", color:C.DARK },
-    { label:"最低残高", value:"¥138M", sub:"2026年6月", color:C.RED },
-    { label:"期末残高", value:"¥332M", sub:"2026年11月", color:C.GREEN },
+    { label:"期首残高", value: M(cs.start), sub:"// 期首月", color:C.DARK },
+    { label:"最低残高", value: M(cs.min), sub: cs.min_month, color:C.RED },
+    { label:"期末残高", value: M(cs.end), sub:"// 期末月", color:C.GREEN },
   ];
   callouts.forEach((c, i) => {
     const x = 0.5 + i * 3.2;
@@ -488,7 +501,7 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "純資産推移と財務健全性", "FY2025期末に債務超過へ — FY2028の黒字化で解消見通し");
+  addHeader(s, "純資産推移と財務健全性", "// 純資産推移サマリーをデータから動的生成");
 
   const na = data.net_assets;
   // Chart: net asset trajectory line
@@ -526,7 +539,7 @@ const q = data.fy2026_quarterly;
   s.addShape(pres.shapes.RECTANGLE, { x:5.6, y:2.8, w:4.1, h:0.7, fill:{color:"FFF3E0"}, line:{color:"FF9800", width:0.5} });
   s.addText([
     { text:"要注意: ", options:{bold:true, fontSize:9, color:C.RED} },
-    { text:"FY2025末〜FY2027末まで債務超過が継続。FY2028の営業黒字¥1,520Mにより解消見込み。増資等の資本施策も検討要。", options:{fontSize:8, color:C.DARK} }
+    { text:"// 純資産データに基づく警告メッセージを動的生成", options:{fontSize:8, color:C.DARK} }
   ], { x:5.75, y:2.85, w:3.8, h:0.6, fontFace:AF, margin:0 });
 
   // Assumptions note
@@ -563,13 +576,14 @@ const q = data.fy2026_quarterly;
   const eqFY26 = eq["純資産合計"] + fy.FY2026.operating_profit;
   const eqFY27 = eqFY26 + fy.FY2027.operating_profit;
   const eqFY28 = eqFY27 + fy.FY2028.operating_profit;
-  const cashFY26end = 332434367; // from cash data
-  const cashFY27end = 1073710654;
-  const cashFY28end = 1980508873;
+  // TODO: キャッシュ期末残高は cash_flow データから取得
+  const cashFY26end = extra.cash_flow.annual_summary.FY2026.ending_cash || 0;
+  const cashFY27end = extra.cash_flow.annual_summary.FY2027.ending_cash || 0;
+  const cashFY28end = extra.cash_flow.annual_summary.FY2028.ending_cash || 0;
 
   const bsRows = [
     [hC("BS",{align:"left"}), hC("FY25末"), hC("FY26末"), hC("FY27末"), hC("FY28末")],
-    [lC("現預金"), dC(M(270685255)), dC(M(cashFY26end),{fill:HL}), gC(M(cashFY27end)), gC(M(cashFY28end))],
+    [lC("現預金"), dC(M(cs.start)), dC(M(cashFY26end),{fill:HL}), gC(M(cashFY27end)), gC(M(cashFY28end))],
     [lC("純資産",{stripe:true}), dC(M(eq["純資産合計"]),{stripe:true}), dC(M(eqFY26),{fill:HL}), gC(M(eqFY27)), gC(M(eqFY28))],
   ];
   s.addTable(bsRows, { x:0.5, y:2.35, w:9, colW:[1.4,1.9,1.9,1.9,1.9], rowH:Array(3).fill(0.24), border:bdr() });
@@ -593,15 +607,16 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "人員計画（3カ年）", "FY2026は現行維持、FY2027以降は事業拡大に向けた組織拡大フェーズ");
+  addHeader(s, "人員計画（3カ年）", "// 人員計画サマリーをデータから動的生成");
 
   // ---- Left: 3-year headcount stacked bar chart ----
-  const deptNames = ["PD","PS","BS","EA","Corp"];
-  const deptFull = ["Product Dev.","Product Spt.","Business Sol.","Enterprise Acct.","Corporate"];
-  const fy25vals = [10,4,10,8,3];
-  const fy26vals = [12,4,10,10,4];
-  const fy27vals = [18,7,14,14,6];
-  const fy28vals = [28,10,18,20,8];
+  // TODO: 部門名・人員数は data.headcount.departments から取得
+  const deptNames = ["Dept1","Dept2","Dept3","Dept4","Dept5"]; // config から取得
+  const deptFull = ["Department 1","Department 2","Department 3","Department 4","Department 5"];
+  const fy25vals = [0,0,0,0,0]; // data.headcount.FY2025.departments から取得
+  const fy26vals = [0,0,0,0,0];
+  const fy27vals = [0,0,0,0,0];
+  const fy28vals = [0,0,0,0,0];
   const years = ["FY2025末\n(実績)","FY2026末","FY2027末","FY2028末"];
   const deptColors = ["4472C4","70AD47","ED7D31","CC0000","7030A0"];
 
@@ -625,26 +640,23 @@ const q = data.fy2026_quarterly;
   // ---- Right top: Summary table ----
   const summRows = [
     [hC("",{align:"left"}), hC("FY2025末\n実績"), hC("FY2026末"), hC("FY2027末"), hC("FY2028末")],
-    [lC("従業員"),             dC("35",{align:"center"}), dC("36",{align:"center",fill:"E8F5E9"}), gC("55",{align:"center"}), gC("80",{align:"center"})],
-    [lC("役員",{stripe:true}), dC("8",{stripe:true,align:"center"}), dC("8",{stripe:true,align:"center",fill:"E8F5E9"}), gC("8",{stripe:true,align:"center"}), gC("8",{stripe:true,align:"center"})],
-    [lC("合計",{bold:true}),   dC("43",{bold:true,align:"center"}), dC("44",{bold:true,align:"center",fill:"E8F5E9"}), gC("63",{bold:true,align:"center"}), gC("88",{bold:true,align:"center"})],
-    [lC("純増減"),             dC("—",{align:"center"}), dC("+1",{align:"center",color:C.GREEN}), gC("+19",{align:"center"}), gC("+25",{align:"center"})],
-    [lC("給料手当",{stripe:true}), dC("—",{stripe:true,align:"center"}), dC("¥222M",{stripe:true,align:"center",fill:"E8F5E9"}), gC("¥353M",{align:"center"}), gC("¥540M",{align:"center"})],
-    [lC("1人あたり売上"), dC("—",{align:"center"}), dC("¥23M",{align:"center",fill:"E8F5E9"}), gC("¥30M",{align:"center"}), gC("¥56M",{align:"center"})],
+    // TODO: 人員テーブルの値はすべて data.headcount から取得
+    [lC("従業員"),             dC("--",{align:"center"}), dC("--",{align:"center",fill:"E8F5E9"}), gC("--",{align:"center"}), gC("--",{align:"center"})],
+    [lC("役員",{stripe:true}), dC("--",{stripe:true,align:"center"}), dC("--",{stripe:true,align:"center",fill:"E8F5E9"}), gC("--",{stripe:true,align:"center"}), gC("--",{stripe:true,align:"center"})],
+    [lC("合計",{bold:true}),   dC("--",{bold:true,align:"center"}), dC("--",{bold:true,align:"center",fill:"E8F5E9"}), gC("--",{bold:true,align:"center"}), gC("--",{bold:true,align:"center"})],
+    [lC("純増減"),             dC("—",{align:"center"}), dC("--",{align:"center",color:C.GREEN}), gC("--",{align:"center"}), gC("--",{align:"center"})],
+    [lC("給料手当",{stripe:true}), dC("—",{stripe:true,align:"center"}), dC("--",{stripe:true,align:"center",fill:"E8F5E9"}), gC("--",{align:"center"}), gC("--",{align:"center"})],
+    [lC("1人あたり売上"), dC("—",{align:"center"}), dC("--",{align:"center",fill:"E8F5E9"}), gC("--",{align:"center"}), gC("--",{align:"center"})],
   ];
   s.addTable(summRows, { x:5.2, y:1.0, w:4.4, colW:[1.15,0.81,0.81,0.81,0.81], rowH:Array(7).fill(0.26), border:bdr() });
 
   // ---- Right bottom: FY2026 department plan ----
   s.addText("FY2026 部門別計画", { x:5.2, y:3.0, w:4, h:0.25, fontFace:TF, fontSize:11, bold:true, color:C.DARK, margin:0 });
 
+  // TODO: 部門別計画テーブルは data.headcount.department_plan から動的生成
   const deptRows = [
-    [hC("部門",{align:"left"}), hC("現行\n2026/01"), hC("計画\n2026/11"), hC("増減"), hC("採用\n重点")],
-    [lC("Product Dev."),       dC("10",{align:"center"}), dC("12",{align:"center"}), dC("+2",{align:"center",color:C.GREEN}), dC("●",{align:"center",color:C.GREEN})],
-    [lC("Product Spt.",{stripe:true}), dC("4",{stripe:true,align:"center"}), dC("4",{stripe:true,align:"center"}), dC("—",{stripe:true,align:"center"}), dC("",{stripe:true,align:"center"})],
-    [lC("Business Sol."),      dC("10",{align:"center"}), dC("10",{align:"center"}), dC("—",{align:"center"}), dC("",{align:"center"})],
-    [lC("Enterprise Acct.",{stripe:true}), dC("8",{stripe:true,align:"center"}), dC("10",{stripe:true,align:"center"}), dC("+2",{stripe:true,align:"center",color:C.GREEN}), dC("●●",{stripe:true,align:"center",color:"CC0000"})],
-    [lC("Corporate"),          dC("3",{align:"center"}), dC("4",{align:"center"}), dC("+1",{align:"center",color:C.GREEN}), dC("",{align:"center"})],
-    [lC("従業員計",{bold:true}), dC("35",{bold:true,align:"center"}), dC("40",{bold:true,align:"center"}), dC("+5",{bold:true,align:"center",color:C.GREEN}), dC("",{align:"center"})],
+    [hC("部門",{align:"left"}), hC("現行"), hC("計画"), hC("増減"), hC("採用\n重点")],
+    // data.headcount.department_plan をループして行を生成
   ];
   s.addTable(deptRows, { x:5.2, y:3.2, w:4.4, colW:[1.15,0.81,0.81,0.81,0.81], rowH:Array(7).fill(0.2), border:bdr() });
 
@@ -652,7 +664,7 @@ const q = data.fy2026_quarterly;
   s.addShape(pres.shapes.RECTANGLE, { x:0.5, y:4.7, w:9, h:0.55, fill:{color:C.GREEN_LIGHT}, line:{color:C.GREEN, width:0.5} });
   s.addText([
     { text:"課題: ", options:{bold:true, fontSize:8, color:C.RED} },
-    { text:"Enterprise Account Div.が12→8名（▲33%）に減少。営業力回復が最優先。FY2026はグロス採用8名必要。FY2027以降はグロス年26名以上の採用体制構築が成長のボトルネック。", options:{fontSize:8} }
+    { text: extra.headcount?.challenge_text || "// TODO: データから動的生成", options:{fontSize:8} }
   ], { x:0.65, y:4.72, w:8.7, h:0.5, fontFace:AF, color:C.DARK, margin:0 });
 }
 
@@ -662,53 +674,29 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "計画前提条件", "Pod単価¥216万、本番導入率40%、更新率90-95%を基礎に策定");
+  addHeader(s, "計画前提条件", extra.fixed_parameters.subtitle || "主要パラメータに基づき策定");
 
   const fp = extra.fixed_parameters;
   const colW_each = 2.9;
 
   // Column 1: 収益前提
   s.addText("収益前提", { x:0.5, y:1.0, w:colW_each, h:0.25, fontFace:TF, fontSize:12, bold:true, color:C.DARK, margin:0 });
-  const rev_items = [
-    ["Pod単価", "¥" + (fp.pod_price_annual_jpy/10000) + "万/年"],
-    ["T/D Pod数", fp.td_pods + " Pod"],
-    ["本番 Pod数", fp.production_pods_initial + " Pod"],
-    ["アップセル", "+" + fp.upsell_pods + " Pod"],
-    ["T/D年間金額", "¥" + Math.round(fp.pod_price_annual_jpy * fp.td_pods / 10000) + "万"],
-    ["本番年間金額", "¥" + Math.round(fp.pod_price_annual_jpy * fp.production_pods_initial / 10000) + "万"],
-    ["T/D→本番サイクル", "3ヶ月（FY26）"],
-    ["入金ラグ", fp.cash_lag_months + "ヶ月"],
-  ];
+  // TODO: データから動的生成 — fp (extra.fixed_parameters) の収益前提を表示
+  const rev_items = (fp.revenue_assumptions || []).map(a => [a.label, a.value]);
   const r1 = [[hC("項目",{align:"left"}), hC("値")], ...rev_items.map((r,i) => [lC(r[0],{stripe:i%2===1}), dC(r[1],{stripe:i%2===1, align:"center"})])];
   s.addTable(r1, { x:0.5, y:1.3, w:colW_each, colW:[1.5,1.4], rowH:Array(rev_items.length+1).fill(0.25), border:bdr() });
 
   // Column 2: 展開前提（年度別パラメータ）
   s.addText("展開・導入前提", { x:3.55, y:1.0, w:colW_each, h:0.25, fontFace:TF, fontSize:12, bold:true, color:C.DARK, margin:0 });
-  const expand_items = [
-    ["本番導入率（FY26）", "40%"],
-    ["本番導入率（FY27–）", "80%"],
-    ["追加T/D導入率", "40%→80%"],
-    ["追加本番導入率", "40%→80%"],
-    ["T/D→本番サイクル（FY26）", "3ヶ月"],
-    ["T/D→本番サイクル（FY27–）", "2ヶ月"],
-    ["本番→次T/Dサイクル", "1ヶ月"],
-    ["導入件数（FY26上期）", "1→2→3件/月"],
-  ];
+  // TODO: データから動的生成 — fp の展開・導入前提を表示
+  const expand_items = (fp.deployment_assumptions || []).map(a => [a.label, a.value]);
   const r2 = [[hC("パラメータ",{align:"left"}), hC("値")], ...expand_items.map((r,i) => [lC(r[0],{stripe:i%2===1}), dC(r[1],{stripe:i%2===1, align:"center"})])];
   s.addTable(r2, { x:3.55, y:1.3, w:colW_each, colW:[1.5,1.4], rowH:Array(expand_items.length+1).fill(0.25), border:bdr() });
 
   // Column 3: 費用・組織前提
   s.addText("費用・組織前提", { x:6.6, y:1.0, w:colW_each, h:0.25, fontFace:TF, fontSize:12, bold:true, color:C.DARK, margin:0 });
-  const cost_items = [
-    ["従業員（FY26末）", "36名→40名"],
-    ["役員", "8名（社内4+社外4）"],
-    ["離職率前提", "年率20%"],
-    ["インセンティブ率", "Booking×10%"],
-    ["米国販管費", "¥70M/年"],
-    ["期首現預金", "¥271M"],
-    ["サービス売上", "月額¥40-50M"],
-    ["会計期間", "12月-11月"],
-  ];
+  // TODO: データから動的生成 — fp の費用・組織前提を表示
+  const cost_items = (fp.cost_assumptions || []).map(a => [a.label, a.value]);
   const r3 = [[hC("項目",{align:"left"}), hC("値")], ...cost_items.map((r,i) => [lC(r[0],{stripe:i%2===1}), dC(r[1],{stripe:i%2===1, align:"center"})])];
   s.addTable(r3, { x:6.6, y:1.3, w:colW_each, colW:[1.5,1.4], rowH:Array(cost_items.length+1).fill(0.25), border:bdr() });
 }
@@ -754,7 +742,7 @@ const q = data.fy2026_quarterly;
   s.addShape(pres.shapes.RECTANGLE, { x:0.5, y:4.0, w:9, h:0.65, fill:{color:C.GREEN_LIGHT}, line:{color:C.GREEN, width:0.5} });
   s.addText([
     { text:"Key Insight: ", options:{bold:true, fontSize:9} },
-    { text:"Pod単価の変動が最大のインパクト（±¥96M）。本番導入率±10ptは±¥29Mの影響。更新率は安定的だが長期的にはARRの基盤を左右する重要指標。悲観シナリオでも営業損失¥424Mに留まり、キャッシュ枯渇リスクは限定的。", options:{fontSize:8} }
+    { text: sens.key_insight || "// TODO: データから動的生成", options:{fontSize:8} }
   ], { x:0.65, y:4.05, w:8.7, h:0.55, fontFace:AF, color:C.DARK, margin:0 });
 }
 
@@ -764,24 +752,28 @@ const q = data.fy2026_quarterly;
 // ============================================================
 {
   const s = pres.addSlide(); s.background = { color: C.WHITE };
-  addHeader(s, "中期見通しと議論のポイント", "FY2027黒字化に向けた論点整理");
+  addHeader(s, "中期見通しと議論のポイント", data.outlook?.subtitle || "中期的な論点整理");
 
-  // Top: financial outlook table
-  const yrs = ["FY2025\n実績","FY2026\n計画","FY2027\n見通し","FY2028\n見通し"];
+  // Top: financial outlook table — data.outlook.years[] から動的生成
+  const outlook = data.outlook || {};
+  const olYears = outlook.years || []; // [{label, revenue, operating_profit, license_ratio, headcount, highlight}]
   const olRows = [
-    [hC("",{align:"left"}), ...yrs.map(y=>hC(y))],
-    [lC("売上高"), dC(M(fy.FY2025.revenue)), dC(M(fy.FY2026.revenue),{bold:true,fill:"E8F5E9"}), gC(M(fy.FY2027.revenue)), gC(M(fy.FY2028.revenue))],
-    [lC("営業利益",{stripe:true}), dC(M(fy.FY2025.operating_profit),{stripe:true}), dC(M(fy.FY2026.operating_profit),{fill:"E8F5E9"}), gC(M(fy.FY2027.operating_profit)), gC(M(fy.FY2028.operating_profit))],
-    [lC("ライセンス比率"), dC("35.8%"), dC("47.9%",{fill:"E8F5E9"}), gC("73.0%"), gC("89.9%")],
-    [lC("人員（従+役）",{stripe:true}), dC("43名",{stripe:true,align:"center"}), dC("48名",{stripe:true,fill:"E8F5E9",align:"center"}), gC("63名",{stripe:true,align:"center"}), gC("88名",{stripe:true,align:"center"})],
+    [hC("",{align:"left"}), ...olYears.map(y => hC(y.label))],
+    [lC("売上高"), ...olYears.map(y => y.highlight ? dC(M(y.revenue),{bold:true,fill:"E8F5E9"}) : y.is_forecast ? gC(M(y.revenue)) : dC(M(y.revenue)))],
+    [lC("営業利益",{stripe:true}), ...olYears.map(y => y.highlight ? dC(M(y.operating_profit),{fill:"E8F5E9"}) : y.is_forecast ? gC(M(y.operating_profit)) : dC(M(y.operating_profit),{stripe:true}))],
+    [lC("ライセンス比率"), ...olYears.map(y => y.highlight ? dC(y.license_ratio,{fill:"E8F5E9"}) : y.is_forecast ? gC(y.license_ratio) : dC(y.license_ratio))],
+    [lC("人員（従+役）",{stripe:true}), ...olYears.map(y => y.highlight ? dC(y.headcount,{stripe:true,fill:"E8F5E9",align:"center"}) : y.is_forecast ? gC(y.headcount,{stripe:true,align:"center"}) : dC(y.headcount,{stripe:true,align:"center"}))],
   ];
-  s.addTable(olRows, { x:0.5, y:0.95, w:9, colW:[1.3,1.93,1.93,1.93,1.93], rowH:Array(5).fill(0.26), border:bdr() });
+  const colCount = olYears.length + 1;
+  const olColW = [1.3, ...Array(olYears.length).fill((9-1.3)/olYears.length)];
+  s.addTable(olRows, { x:0.5, y:0.95, w:9, colW:olColW, rowH:Array(5).fill(0.26), border:bdr() });
 
   // Bottom: 3 columns
-  const cols = [
-    { title:"主要リスク", items:["キャッシュ最低残高¥138M — 入金遅延時の資金ショートリスク", "債務超過（FY25末〜FY27末）継続 — 取引先・金融機関への影響", "ライセンス販売のパイプライン構築が計画に追いつかないリスク"] },
-    { title:"成長機会", items:["T/D→本番転換の加速 — サイクル短縮による早期収益化", "アップセル（+3 Pod）の本格化 — 顧客単価¥2,688万への引き上げ", "グローバル展開 — 米国市場での新規獲得の本格化"] },
-    { title:"要議論事項", items:["FY2026上期のキャッシュ管理策 — ブリッジファイナンスの要否", "債務超過解消のための資本施策 — 増資・DES等の検討", "採用体制 — 離職率25%抑制とFY2027グロス26名採用の実現性"] },
+  // TODO: データから動的生成 — outlook.discussion_columns[] を使用
+  const cols = outlook.discussion_columns || [
+    { title:"主要リスク", items:[] },
+    { title:"成長機会", items:[] },
+    { title:"要議論事項", items:[] },
   ];
   const colWidth = 2.9, colGap = 0.15;
   cols.forEach((col, i) => {
@@ -797,7 +789,7 @@ const q = data.fy2026_quarterly;
 // ============================================================
 // WRITE FILE
 // ============================================================
-const out = "/sessions/sleepy-intelligent-gauss/FY2026_v2.pptx";
+const out = process.argv[3] || `output/${fy_label}_business_plan.pptx`;
 pres.writeFile({ fileName: out })
   .then(() => console.log("✅ PPTX created: " + out))
   .catch(err => console.error("❌ Error:", err));

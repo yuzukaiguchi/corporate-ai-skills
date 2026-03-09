@@ -1,0 +1,65 @@
+# ============================================================
+# Company Configuration
+# ============================================================
+# Copy this file to company.yaml and fill in your values.
+# This file is generated automatically by the onboarding skill.
+# Run: /onboarding
+# ============================================================
+
+# --- Company Profile ---
+company:
+  name: ""                          # e.g., "Acme Corp"
+  industry: ""                      # e.g., "B2B SaaS", "Manufacturing", "Retail"
+  language: "ja"                    # ja / en
+  currency: "JPY"                   # JPY / USD / EUR
+
+# --- Fiscal Year ---
+fiscal_year:
+  start_month: 4                    # 1-12 (e.g., 4 = April start)
+  current_fy_label: ""              # e.g., "FY2026"
+  # For freee: fiscal_year API param = calendar year of start_month
+  # e.g., FY2026 starting Dec 2025 → freee fiscal_year = 2025
+
+# --- Accounting Software ---
+accounting:
+  provider: ""                      # freee / quickbooks / both / other
+  freee:
+    company_id:                     # numeric ID
+    tax_included: false             # true if amounts include tax
+  quickbooks:
+    company_id: ""                  # string ID (e.g., "9130355829649816")
+  other:
+    name: ""                        # e.g., "MoneyForward", "Yayoi"
+
+# --- Approval Workflow ---
+approval:
+  has_purchase_requests: false      # true if company uses 購買申請
+  purchase_request_source: ""       # freee_csv / api / manual
+  has_payment_requests: false       # true if company uses 支払依頼
+  payment_methods:                  # list of payment methods used
+    - "請求書払い"
+    - "コーポレートカード"
+    - "立替経費精算"
+  # Methods that require payment request (支払依頼)
+  methods_requiring_payment_request:
+    - "請求書払い"
+
+# --- Data Sources ---
+data_sources:
+  google_sheets:
+    enabled: false
+    account: ""                     # e.g., "user@company.com"
+    doc_ids: {}                     # key: description, value: doc_id
+  salesforce:
+    enabled: false
+  box:
+    enabled: false
+    folder_url: ""
+  google_drive:
+    enabled: false
+    invoice_folder_url: ""
+
+# --- Output ---
+output:
+  local_path: "./output"
+  google_drive_path: ""             # optional: shared drive path for outputs

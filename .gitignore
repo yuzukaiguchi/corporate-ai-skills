@@ -1,0 +1,22 @@
+# Company-specific config (contains IDs, fiscal year, etc.)
+config/company.yaml
+
+# API credentials
+.env
+
+# Output data
+output/
+*.xlsx
+*.csv
+*.zip
+
+# Playwright MCP artifacts
+.playwright-mcp/
+
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/

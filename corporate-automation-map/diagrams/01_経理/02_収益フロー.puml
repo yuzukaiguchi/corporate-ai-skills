@@ -1,0 +1,124 @@
+@startuml 収益フロー
+!theme plain
+title 経理業務フロー ② 収益（案件管理〜入金〜収益計上）
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 20
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2196F3
+skinparam PartitionBorderColor #999999
+skinparam swimlaneTitleFontSize 14
+
+|#FFE0B2| 営業 |
+|#C8E6C9| 経理担当 |
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+|#F5F5F5| SFDC / freee |
+
+' === 案件管理〜見積 ===
+
+|#FFE0B2| 営業 |
+start
+:SFDCで案件管理（商談を作成・更新）;
+
+|#E1BEE7| Claude Code |
+:SFDCの見積ステージ商談を取得;
+
+:freee MCPで**見積書**を作成;
+
+|#BBDEFB| CFO |
+:見積内容の確認;
+
+' === 交渉〜発注書 ===
+
+|#FFE0B2| 営業 |
+:顧客と交渉・見積合意;
+
+:顧客から**発注書**（注文書）を受領
+（メール添付 / Box共有）;
+
+|#E1BEE7| Claude Code |
+:発注書PDFを読み取り
+SFDC商談データと照合;
+
+:発注書をBox/Google Driveに格納;
+
+' === 受注〜請求 ===
+
+|#FFE0B2| 営業 |
+:SFDCで受注確定（Closed Won）;
+
+|#E1BEE7| Claude Code |
+:freee MCPで**請求書**を作成;
+note right
+  支払条件：月末締め翌月末払い等
+  （company.yamlの設定に従う）
+end note
+
+|#BBDEFB| CFO |
+:請求書の確認・送付承認;
+
+|#E1BEE7| Claude Code |
+:freeeで請求書を確定・送付;
+
+' === 売上仕訳 ===
+
+:売上仕訳の計上;
+
+if (案件商品の収益認識パターン) then (スポット取引)
+  :売掛金 / 売上高;
+else (期間按分が必要)
+  :売掛金 / **契約負債**（前受収益）;
+
+  :契約管理Excelに追記
+  （③収益按分のインプット）;
+endif
+
+' === 入金〜消込 ===
+
+|#F5F5F5| SFDC / freee |
+:銀行口座に入金;
+
+|#E1BEE7| Claude Code |
+:freee銀行明細と売掛金を照合;
+
+:入金消込の仕訳
+預金 / 売掛金;
+
+|#BBDEFB| CFO |
+:消込結果の確認;
+
+' === 収益の期間按分（月次） ===
+
+|#E1BEE7| Claude Code |
+:契約管理Excelを読み込み
+日割按分で当月計上額を計算;
+note right
+  例：年額120万円、365日契約
+  → 日額3,288円 × 当月日数
+end note
+
+:月次の収益振替仕訳
+**契約負債** → **売上高**;
+
+:必要に応じて**契約資産**を計上;
+
+' === BS残高検証 ===
+
+:BS残高の検証;
+note right
+  ・売掛金残高
+  ・契約資産残高
+  ・契約負債残高
+  理論値 vs freee実残高を突合
+end note
+
+|#BBDEFB| CFO |
+:差異があれば調査・修正判断;
+
+stop
+
+@enduml

@@ -1,0 +1,164 @@
+@startuml 費用フロー
+!theme plain
+title 経理業務フロー ① 費用（購買申請〜仕訳計上）
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 20
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2196F3
+skinparam PartitionBorderColor #888888
+skinparam PartitionFontSize 15
+skinparam PartitionFontStyle bold
+skinparam swimlaneTitleFontSize 14
+
+|#FFE0B2| 申請者 |
+|#C8E6C9| 経理担当 |
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+|#F5F5F5| 外部システム |
+
+' ==========================================
+' 共通：購買申請
+' ==========================================
+
+|#FFE0B2| 申請者 |
+start
+partition "**共通：購買申請**" {
+  :**購買申請**
+  freee画面で事前承認を受ける;
+  note right
+    **対象**: 年度予算 / 都度執行
+    **例外**: 交通費は経費精算で処理
+  end note
+
+  |#E1BEE7| Claude Code |
+  :Playwright MCPで購買申請一覧を
+  CSVダウンロード（照合台帳）;
+}
+
+' ==========================================
+' 経路A：法人クレカ（UPSIDER）
+' ==========================================
+
+|#FFE0B2| 申請者 |
+partition "**経路A：法人クレカ（UPSIDER）**" {
+  :UPSIDERで決済;
+
+  :UPSIDER上で証票（領収書・請求書）を登録;
+
+  |#F5F5F5| 外部システム |
+  :UPSIDERからfreeeへ半自動連携
+  （仕訳が自動起票される）;
+
+  |#E1BEE7| Claude Code |
+  :購買申請CSVと照合
+  （事前申請済みか確認）;
+
+  :freee仕訳の勘定科目・税区分チェック
+  （過去の同一取引先パターンと比較）;
+
+  |#BBDEFB| CFO |
+  :仕訳内容の確認・確定;
+
+  |#E1BEE7| Claude Code |
+  :**freeeで仕訳を確定**;
+}
+
+' ==========================================
+' 経路B：請求書 → 銀行振込
+' ==========================================
+
+|#F5F5F5| 外部システム |
+partition "**経路B：請求書 → 銀行振込**" {
+  :取引先から請求書が届く
+  （メール添付 / Box共有フォルダ）;
+
+  |#E1BEE7| Claude Code |
+  :証票を自動収集
+  Gmail添付 / Box新着を検出;
+
+  :購買申請CSVと証票PDFを照合
+  （取引先名・金額・日付をマッチング）;
+
+  :freee支払依頼を作成
+  （既存の支払依頼と重複チェック）;
+
+  |#BBDEFB| CFO |
+  :支払依頼の承認;
+
+  |#C8E6C9| 経理担当 |
+  :銀行振込を実行;
+
+  |#E1BEE7| Claude Code |
+  :**freeeに仕訳計上**
+  未払金計上 → 振込時に消込;
+}
+
+' ==========================================
+' 経路C：銀行口座引き落とし
+' ==========================================
+
+|#F5F5F5| 外部システム |
+partition "**経路C：銀行口座引き落とし**" {
+  :銀行口座から自動引き落とし
+  （家賃・社保・公共料金・リース等）;
+
+  |#E1BEE7| Claude Code |
+  :freee明細の自動取り込みを確認;
+
+  :仕訳の自動推定を検証
+  （勘定科目・税区分・過去パターン）;
+
+  |#BBDEFB| CFO |
+  :**仕訳内容の確認・確定**;
+}
+
+' ==========================================
+' 経路D：立替経費精算
+' ==========================================
+
+|#FFE0B2| 申請者 |
+partition "**経路D：立替経費精算**" {
+  :個人で立替払い;
+
+  :freeeで経費申請（領収書PDF添付）;
+
+  |#E1BEE7| Claude Code |
+  :申請内容と領収書PDFの整合性チェック;
+  note right
+    ・金額の一致
+    ・日付の妥当性
+    ・宛名の確認（「上様」NG）
+    ・勘定科目・税率区分
+    ・二重申請の検出
+  end note
+
+  |#BBDEFB| CFO |
+  :承認判断（OK / NG / 差戻し）;
+
+  |#E1BEE7| Claude Code |
+  :**freeeで承認＋仕訳計上**
+  費用 / 未払金（従業員立替分）;
+
+  |#C8E6C9| 経理担当 |
+  :給与と合算して銀行振込で精算;
+}
+
+' ==========================================
+' 共通：最終照合
+' ==========================================
+
+|#E1BEE7| Claude Code |
+partition "**共通：最終照合**" {
+  :全経路の支払依頼 vs freee仕訳データ
+  の最終照合（重複計上チェック）;
+
+  :照合結果を一覧表で出力;
+}
+
+stop
+
+@enduml

@@ -1,0 +1,116 @@
+@startuml 連結決算フロー
+!theme plain
+title 経理業務フロー ⑤ 連結財務諸表作成
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 20
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2196F3
+skinparam PartitionBorderColor #999999
+skinparam swimlaneTitleFontSize 14
+
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+|#F5F5F5| freee / QuickBooks |
+
+' === 個別F/S収集 ===
+
+|#E1BEE7| Claude Code |
+start
+:④月次決算が完了していることを確認;
+
+fork
+  |#F5F5F5| freee / QuickBooks |
+  :freee MCPで親会社の
+  個別F/S（BS/PL）を取得;
+fork again
+  :QuickBooks MCPで子会社の
+  個別F/S（BS/PL）を取得
+  （USD建て）;
+end fork
+
+' === 勘定科目マッピング ===
+
+|#E1BEE7| Claude Code |
+:勘定科目マッピング
+（QuickBooks科目 → freee科目体系）;
+note right
+  ・US GAAP → JGAAP の差異調整
+  ・初回作成後は使い回し
+  ・重要性のある差異は調整仕訳を提示
+end note
+
+' === 外貨換算 ===
+
+:外貨換算（USD → JPY）;
+note right
+  ・資産/負債 → CR（決算日レート）
+  ・収益/費用 → AR（期中平均レート）
+  ・資本 → HR（取得日レート）
+  ・差額 → 為替換算調整勘定
+end note
+
+' === 単純合算 ===
+
+:親会社 ＋ 換算後子会社を
+単純合算;
+
+' === 資本連結 ===
+
+:資本連結;
+note right
+  ・子会社株式と子会社純資産の相殺消去
+  ・のれんの計上・償却
+end note
+
+' === 内部取引消去 ===
+
+:内部取引消去;
+note right
+  ・ロイヤリティ（収益/費用の相殺）
+  ・立替金/未払金（債権債務の相殺）
+  ・為替差額の処理
+end note
+
+' === 連結精算表出力 ===
+
+:連結精算表を作成;
+note right
+  個別F/S → 換算 → 合算
+  → 消去 → 連結 の流れが
+  追えるワークシート
+end note
+
+:連結F/Sを出力;
+fork
+  :連結貸借対照表（BS）;
+fork again
+  :連結損益計算書（PL）;
+fork again
+  :連結株主資本等変動計算書（SS）;
+end fork
+
+' === 検証 ===
+
+:連結精算表の貸借一致を確認;
+
+:内部取引の親子間残高
+一致を検証;
+
+:為替換算調整勘定の増減が
+為替レート変動で説明できるか確認;
+
+' === CFO確認 ===
+
+|#BBDEFB| CFO |
+:連結数値の確認・承認;
+
+:監査法人との形式すり合わせ
+（必要に応じて）;
+
+stop
+
+@enduml

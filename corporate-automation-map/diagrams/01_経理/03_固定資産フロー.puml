@@ -1,0 +1,93 @@
+@startuml 固定資産フロー
+!theme plain
+title 経理業務フロー ③ 固定資産（計上〜償却管理）
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 20
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2196F3
+skinparam PartitionBorderColor #999999
+skinparam swimlaneTitleFontSize 14
+
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+
+' === 固定資産候補の検出 ===
+
+|#E1BEE7| Claude Code |
+start
+:①費用フローの支出データから
+固定資産候補を自動検出;
+note right
+  **検出条件**
+  ・金額10万円以上
+  ・利用先・摘要からPC/モニター/
+    オフィス家具等を判定
+end note
+
+:固定資産候補リストを提示;
+
+' === CFO判断 ===
+
+|#BBDEFB| CFO |
+if (固定資産として計上？) then (Yes)
+
+  :資産区分・耐用年数を指示;
+  note right
+    ・工具器具備品（PCなら4年）
+    ・器具及び備品（机なら8年）
+    ・少額減価償却（30万円未満）
+      → 即時償却の適用可否
+    ・償却方法（定額法/定率法）
+  end note
+
+  ' === 固定資産登録 ===
+
+  |#E1BEE7| Claude Code |
+  :証票PDFから品名・型番を確認;
+
+  :freee固定資産台帳に登録;
+  note right
+    ・資産名（例：ノートPC Dell Latitude）
+    ・取得日・取得価額
+    ・資産区分・耐用年数・償却方法
+  end note
+
+  :対応する仕訳の勘定科目を修正
+  （消耗品費 → 工具器具備品 等）;
+
+else (No：費用処理)
+
+  :費用（消耗品費等）のまま処理;
+  stop
+
+endif
+
+' === 月次償却 ===
+
+:毎月の償却額を計算;
+
+:償却仕訳を計上
+減価償却費 / 減価償却累計額;
+
+' === スケジュール管理 ===
+
+:向こう12ヶ月の
+償却スケジュールを出力;
+
+|#BBDEFB| CFO |
+:償却額を確認
+（PLインパクト・予算対比）;
+
+' === 税務連動 ===
+
+|#E1BEE7| Claude Code |
+:法人税別表十六の計算データ生成
+（会計 vs 税務の償却差異）;
+
+stop
+
+@enduml

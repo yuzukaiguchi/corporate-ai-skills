@@ -1,0 +1,105 @@
+@startuml 月次決算フロー
+!theme plain
+title 経理業務フロー ④ 月次決算
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 20
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2196F3
+skinparam PartitionBorderColor #999999
+skinparam swimlaneTitleFontSize 14
+
+|#C8E6C9| 経理担当 |
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+
+' === 前提確認 ===
+
+|#C8E6C9| 経理担当 |
+start
+:月次締め開始を指示;
+
+|#E1BEE7| Claude Code |
+:①費用・②収益・③固定資産の
+仕訳が全て計上済みか確認;
+
+' === 8項目チェック ===
+
+:月次締めチェック（8項目）;
+
+fork
+  :未承認仕訳の検出;
+fork again
+  :勘定残高の異常値チェック
+  （前月比で大幅変動）;
+fork again
+  :費用の計上漏れ検出
+  （前月あり→当月なし）;
+fork again
+  :未消込残高の確認
+  （売掛金・買掛金）;
+fork again
+  :補助科目の差異チェック;
+fork again
+  :前受収益の按分検証
+  （②収益フローとの整合性）;
+fork again
+  :銀行残高照合
+  （freee残高 vs 実残高）;
+fork again
+  :親子間取引の照合
+  （⑤連結への準備）;
+end fork
+
+:チェック結果Excelを出力;
+
+' === 異常対応 ===
+
+|#C8E6C9| 経理担当 |
+if (異常あり？) then (Yes)
+  :異常項目を調査・修正;
+
+  |#E1BEE7| Claude Code |
+  :修正仕訳を提案;
+
+  |#BBDEFB| CFO |
+  :修正仕訳の承認;
+
+  |#E1BEE7| Claude Code |
+  :freeeに修正仕訳を計上;
+else (No)
+endif
+
+' === 月次試算表生成 ===
+
+|#E1BEE7| Claude Code |
+:月次試算表を生成;
+note right
+  ・損益計算書（PL）
+  ・貸借対照表（BS）
+  ・前月比（増減額・増減率）
+  ・予算比（達成率・乖離額）
+  ・粗利率・営業利益率
+end note
+
+:アドホックレポート対応;
+note right
+  自然言語で質問するだけ：
+  「SaaS支出の月別推移は？」
+  「予算超過の科目は？」
+  「外注費の取引先別TOP5は？」
+end note
+
+' === CFO確認 ===
+
+|#BBDEFB| CFO |
+:月次数値の確認・承認;
+
+:経営会議向け資料として承認;
+
+stop
+
+@enduml

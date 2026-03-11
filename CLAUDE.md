@@ -27,18 +27,50 @@
 
 ## スキル一覧
 
+### 経理 — 費用計上
+
+| スキル | 内容 | 頻度 |
+|--------|------|------|
+| `invoice-collection` | 請求書 PDF の自動収集・証票フォルダ整理 | 日次〜週次 |
+| `payment-request` | 支払依頼のドラフト作成・重複チェック | 週次 |
+| `freee-txn-register` | 未処理明細の仕訳登録（入金・出金両方）| **日次** |
+| `expense-claim-review` | 立替経費申請の領収書チェック・承認 | 随時 |
+| `purchase-request-audit` | 購買申請と全支出の横断照合 | 月次 |
+
+### 経理 — 収益計上
+
+| スキル | 内容 | 頻度 |
+|--------|------|------|
+| `quote-create` | SFDC 商談から見積書作成 | 随時 |
+| `po-filing` | 発注書の受領・格納・SFDC 照合 | 随時 |
+| `invoice-issue` | 請求書の発行・送付 | 月次 |
+| `revenue-allocation` | 収益の期間按分・振替仕訳 | 月次 |
+| `receivable-aging` | 売掛金エイジング・請求漏れ検出 | 月次 |
+
+### 経理 — 固定資産・月次決算
+
+| スキル | 内容 | 頻度 |
+|--------|------|------|
+| `fixed-asset-management` | 固定資産登録・月次償却 | 随時 / 月次 |
+| `monthly-close-check` | 月次締め 8 項目チェック | 月次 |
+
+### 経営報告
+
 | スキル | 内容 |
 |--------|------|
-| `onboarding` | 初回セットアップ — company.yaml を対話生成 |
-| `purchase-request-audit` | 購買申請 CSV 取得・発注先分析・支払依頼照合 |
 | `monthly-board-report` | 月次取締役会報告スライド（PPTX） |
 | `quarterly-board-report` | 四半期取締役会報告スライド（PPTX） |
 | `business-plan-report` | 中期事業計画スライド（PPTX） |
-| `pptx-slide-patterns` | 再利用可能なスライドパターンカタログ（報告書スキルから参照） |
+
+### ユーティリティ・テーマ
+
+| スキル | 内容 |
+|--------|------|
+| `onboarding` | 初回セットアップ — company.yaml を対話生成 |
+| `auth-setup` | MCP サーバーの認証状態一括確認・再認証案内 |
+| `pptx-slide-patterns` | 再利用可能なスライドパターンカタログ（内部参照） |
 | `pptx-executive-theme` | 濃紺 + グレー階調のエグゼクティブ向けスライドテーマ |
 | `pptx-corporate-theme` | グリーン + グレー階調のコーポレートスライドテーマ |
-| `auth-setup` | MCP サーバーの認証状態一括確認・再認証案内 |
-| `monthly-close-check` | 月次締めチェック — 計上漏れ検出・締め処理状況確認 |
 
 ## MCP サーバー
 
@@ -46,11 +78,11 @@
 
 | サーバー | 公式リポジトリ | 使用スキル |
 |---------|--------------|-----------|
-| freee-mcp | [freee/freee-mcp](https://github.com/freee/freee-mcp) | purchase-request-audit, monthly-board-report, monthly-close-check |
+| freee-mcp | [freee/freee-mcp](https://github.com/freee/freee-mcp) | freee-txn-register, payment-request, expense-claim-review, invoice-issue, quote-create, revenue-allocation, receivable-aging, fixed-asset-management, purchase-request-audit, monthly-close-check, monthly-board-report |
 | playwright | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | purchase-request-audit（CSV エクスポート） |
-| quickbooks-online-mcp | [intuit/quickbooks-online-mcp-server](https://github.com/intuit/quickbooks-online-mcp-server) | monthly-board-report（海外子会社） |
-| salesforce | [salesforcecli/mcp](https://github.com/salesforcecli/mcp) | monthly-board-report |
-| box | [box-community/mcp-server-box](https://github.com/box-community/mcp-server-box) | purchase-request-audit（請求書 PDF 照合） |
+| quickbooks-online-mcp | [intuit/quickbooks-online-mcp-server](https://github.com/intuit/quickbooks-online-mcp-server) | monthly-board-report, monthly-close-check（海外子会社） |
+| salesforce | [salesforcecli/mcp](https://github.com/salesforcecli/mcp) | quote-create, po-filing, invoice-issue, receivable-aging, monthly-board-report |
+| box | [box-community/mcp-server-box](https://github.com/box-community/mcp-server-box) | invoice-collection, po-filing（請求書・発注書 PDF） |
 
 ## ドキュメント
 

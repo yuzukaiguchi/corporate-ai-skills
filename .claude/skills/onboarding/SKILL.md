@@ -157,15 +157,33 @@ company.yaml 生成後、利用可能なスキルを案内する：
 ```
 セットアップが完了しました！以下のスキルが利用できます：
 
-[購買申請・承認フローがある場合]
-- /purchase-request-audit — 購買申請のCSV取得・月次集計・支払依頼照合
+【日次業務】
+- /freee-txn-register — 銀行/カードの未処理明細を仕訳登録
 
-[freee/QuickBooksを使っている場合]
-- /monthly-board-report — 月次取締役会報告スライド生成
-- /quarterly-board-report — 四半期取締役会報告スライド生成
-- /business-plan-report — 中期事業計画スライド生成
+【費用計上サイクル】
+- /invoice-collection — 請求書PDFの自動収集・証票フォルダ整理
+- /payment-request — 支払依頼のドラフト作成
+- /expense-claim-review — 立替経費申請の領収書チェック・承認
+- /purchase-request-audit — 購買申請と全支出の横断照合（月次）
+
+【収益計上サイクル】
+- /quote-create — SFDC商談から見積書作成
+- /po-filing — 発注書の受領・格納
+- /invoice-issue — 請求書の発行
+- /revenue-allocation — 収益の期間按分・振替仕訳（月次）
+- /receivable-aging — 売掛金エイジング・請求漏れ検出（月次）
+
+【固定資産・月次決算】
+- /fixed-asset-management — 固定資産登録・月次償却
+- /monthly-close-check — 月次締め8項目チェック
+
+【経営報告】
+- /monthly-board-report — 月次取締役会報告スライド
+- /quarterly-board-report — 四半期取締役会報告スライド
+- /business-plan-report — 中期事業計画スライド
 
 まず何をしますか？
+まずは日次業務の /freee-txn-register から始めるのがおすすめです。
 ```
 
 ---

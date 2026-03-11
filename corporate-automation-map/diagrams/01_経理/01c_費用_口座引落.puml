@@ -1,0 +1,55 @@
+@startuml 費用_経路C_口座引落
+!theme plain
+title 費用フロー：経路C — 銀行口座引き落とし
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2E7D32
+skinparam swimlaneTitleFontSize 14
+
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+|#F5F5F5| 銀行 / freee |
+
+|#F5F5F5| 銀行 / freee |
+start
+:銀行口座から自動引き落とし
+（家賃・社保・公共料金・リース等）;
+
+:freee銀行API連携で明細を取り込み
+wallet_txns が作成される;
+
+|#E1BEE7| Claude Code |
+group ❸ freee-txn-register（仕訳登録） {
+  :未処理の引落明細（wallet_txns）を取得;
+
+  if (「自動で経理」で登録済み？) then (Yes)
+    :自動登録された仕訳内容を検証
+    （勘定科目・税区分・取引先）;
+  else (No：未登録)
+    :過去の同一摘要パターンを検索;
+
+    :勘定科目・税区分を推定;
+    note right
+      例：
+      ・「ｼﾁﾖｳｿﾝﾐﾝｾﾞｲ」→ 租税公課
+      ・「ﾐﾂｲﾌﾄﾞｳｻﾝ」→ 地代家賃
+      ・「ﾆﾎﾝﾈﾝｷﾝｷｺｳ」→ 法定福利費
+    end note
+
+    :expense deal として仕訳登録;
+  endif
+
+  :登録結果をCFOに提示;
+}
+
+|#BBDEFB| CFO |
+:仕訳内容の確認・確定;
+
+stop
+
+@enduml

@@ -1,0 +1,72 @@
+@startuml 費用_経路A_請求書払い
+!theme plain
+title 費用フロー：経路A — 請求書 → 銀行振込
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #E65100
+skinparam swimlaneTitleFontSize 14
+
+|#F5F5F5| 取引先 |
+|#C8E6C9| 経理担当 |
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+
+|#F5F5F5| 取引先 |
+start
+:請求書を送付
+（メール添付 / Box共有フォルダ）;
+
+|#E1BEE7| Claude Code |
+group ❶ invoice-collection（証票収集） {
+  :Gmail添付ファイルを検索・収集
+  Boxの新着ファイルを検出;
+
+  :請求書PDFから取引先名・金額・
+  日付・品目を読み取り;
+
+  :Google Drive / Boxの
+  証票フォルダに整理・格納;
+
+  :購買申請CSVと証票をマッチング
+  （取引先名・金額で照合）;
+
+  :既に格納済みの証票と重複チェック;
+}
+
+group ❷ payment-request（支払依頼） {
+  :freee支払依頼をドラフト作成;
+
+  :既存の支払依頼との重複チェック;
+
+  :支払依頼一覧をCFOに提示;
+}
+
+|#BBDEFB| CFO |
+:支払依頼の承認;
+
+|#C8E6C9| 経理担当 |
+:銀行振込を実行
+（楽たす総合振込 等）;
+
+|#E1BEE7| Claude Code |
+group ❸ freee-txn-register（仕訳登録） {
+  :銀行口座の出金明細（wallet_txns）を確認;
+
+  :支払依頼のdeal_idと紐付けて
+  expense deal として仕訳登録;
+  note right
+    勘定科目・税区分は
+    支払依頼の内容を引き継ぐ
+  end note
+
+  :未払金の消込を確認;
+}
+
+stop
+
+@enduml

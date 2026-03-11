@@ -1,0 +1,65 @@
+@startuml 費用_共通_購買申請
+!theme plain
+title 費用フロー：共通 — 購買申請（起点）
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2196F3
+skinparam swimlaneTitleFontSize 14
+
+|#FFE0B2| 申請者 |
+|#E1BEE7| Claude Code |
+
+|#FFE0B2| 申請者 |
+start
+:freee画面で**購買申請**を作成;
+note right
+  **対象**
+  ・年度予算に基づく支出
+  ・都度執行の支出
+  **例外**: 交通費は経費精算（経路D）で処理
+end note
+
+:上長の事前承認を受ける;
+
+|#E1BEE7| Claude Code |
+:Playwright MCPで購買申請一覧を
+CSVダウンロード;
+note right
+  freee購買申請はAPIで取得不可
+  → 画面操作でCSVエクスポート
+  このCSVが全経路の照合台帳になる
+end note
+
+:購買申請CSVをGoogle Driveに保存;
+
+|#FFE0B2| 申請者 |
+:支払手段に応じた経路へ;
+
+split
+  -[#E65100]->
+  :**経路A**
+  請求書 → 銀行振込;
+  detach
+split again
+  -[#1565C0]->
+  :**経路B**
+  法人クレカ（UPSIDER）;
+  detach
+split again
+  -[#2E7D32]->
+  :**経路C**
+  銀行口座引き落とし;
+  detach
+split again
+  -[#6A1B9A]->
+  :**経路D**
+  立替経費精算;
+  detach
+end split
+
+@enduml

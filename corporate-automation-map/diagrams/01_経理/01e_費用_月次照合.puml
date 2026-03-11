@@ -1,0 +1,76 @@
+@startuml 費用_月次照合
+!theme plain
+title 費用フロー：月次 — 購買申請の横断照合
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #F57F17
+skinparam swimlaneTitleFontSize 14
+
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+
+|#E1BEE7| Claude Code |
+start
+group ❺ purchase-request-audit（既存スキル） {
+  :購買申請CSV（共通フローでDL済み）を読み込み;
+
+  fork
+    :freee MCPで今月の
+    支払依頼一覧を取得
+    （経路A）;
+  fork again
+    :freee MCPで今月の
+    カード明細を取得
+    （経路B）;
+  fork again
+    :freee MCPで今月の
+    口座引落明細を取得
+    （経路C）;
+  end fork
+
+  :購買申請CSVと全経路の支出を
+  取引先名・金額でマッチング;
+  note right
+    定常支出（月額SaaS、家賃等）は
+    除外リストで管理
+  end note
+
+  :照合結果を分類;
+
+  split
+    :**申請済み**
+    購買申請に対応する支出がある;
+    detach
+  split again
+    :**共通支出（除外対象）**
+    定常的な支出（購買申請不要）;
+    detach
+  split again
+    :**未申請**
+    購買申請がない支出
+    → 要事後申請 or 要CFO判断; <<#FFCDD2>>
+  end split
+
+  :照合結果Excel（発注先別集計・
+  支払スケジュール・照合結果）を出力;
+}
+
+|#BBDEFB| CFO |
+:未申請の支出について判断;
+note right
+  ・利用者に事後申請を求める
+  ・規程違反として記録する
+  ・除外リストに追加する
+end note
+
+:申請カバー率を確認
+（月次モニタリング）;
+
+stop
+
+@enduml

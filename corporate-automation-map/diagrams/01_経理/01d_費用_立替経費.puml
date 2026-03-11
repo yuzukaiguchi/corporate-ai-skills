@@ -1,0 +1,86 @@
+@startuml 費用_経路D_立替経費
+!theme plain
+title 費用フロー：経路D — 立替経費精算
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #6A1B9A
+skinparam swimlaneTitleFontSize 14
+
+|#FFE0B2| 申請者 |
+|#C8E6C9| 経理担当 |
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+
+|#FFE0B2| 申請者 |
+start
+:個人で立替払い;
+
+:freeeで経費申請を作成
+（領収書PDFを添付）;
+
+|#E1BEE7| Claude Code |
+group ❹ expense-claim-review（経費チェック） {
+  :freee MCPで未承認の
+  経費申請を全件取得;
+
+  :各申請の添付領収書PDFを読み取り;
+
+  :申請内容と領収書の整合性チェック;
+  note right
+    **チェック項目**
+    ・金額の一致
+    ・日付の妥当性（申請月の範囲内か）
+    ・宛名の確認（「上様」はNG）
+    ・税率区分（飲食8% / その他10%）
+    ・勘定科目の妥当性
+      （タクシー→旅費交通費、会食→交際費）
+    ・二重申請の検出
+      （同一金額・日付・店舗の過去申請）
+  end note
+
+  :チェック結果を一覧で提示
+  （OK / NG / 注意、理由付き）;
+}
+
+|#BBDEFB| CFO |
+if (承認する？) then (OK)
+  :承認;
+elseif (問題あり) then (NG)
+  :差戻し（理由を記載）;
+  |#FFE0B2| 申請者 |
+  :申請内容を修正・再提出;
+  detach
+else (要確認)
+  :詳細確認後に判断;
+  detach
+endif
+
+|#E1BEE7| Claude Code |
+group ❹ expense-claim-review（承認処理） {
+  :freee MCPで経費申請を承認;
+  note right
+    承認と同時に deal が自動作成
+    費用 / 未払金（従業員立替分）
+  end note
+}
+
+|#C8E6C9| 経理担当 |
+:給与計算時に立替分を合算;
+
+:銀行振込で精算;
+
+|#E1BEE7| Claude Code |
+group ❸ freee-txn-register（消込） {
+  :給与振込の出金明細（wallet_txns）を確認;
+
+  :未払金（従業員立替分）の消込を登録;
+}
+
+stop
+
+@enduml

@@ -1,0 +1,70 @@
+@startuml 費用_経路B_法人クレカ
+!theme plain
+title 費用フロー：経路B — 法人クレカ（UPSIDER / AMEX）
+
+skinparam backgroundColor #FEFEFE
+skinparam titleFontSize 18
+skinparam titleFontStyle bold
+skinparam activityFontSize 13
+skinparam noteFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #1565C0
+skinparam swimlaneTitleFontSize 14
+
+|#FFE0B2| 申請者 |
+|#BBDEFB| CFO |
+|#E1BEE7| Claude Code |
+|#F5F5F5| UPSIDER / freee |
+
+|#FFE0B2| 申請者 |
+start
+:UPSIDERで決済;
+
+:UPSIDER上で証票
+（領収書・請求書）を登録;
+
+|#F5F5F5| UPSIDER / freee |
+:UPSIDERからfreeeへ半自動連携
+wallet_txns（カード明細）が作成される;
+
+|#E1BEE7| Claude Code |
+group ❸ freee-txn-register（仕訳登録） {
+  :未処理のカード明細（wallet_txns）を取得;
+
+  :「自動で経理」で自動登録済みの
+  仕訳内容を検証;
+
+  :勘定科目・税区分を
+  過去の同一取引先パターンと比較;
+
+  if (過去パターンと一致？) then (Yes)
+    :自動推定の内容で仕訳確認;
+  else (No / 初回取引先)
+    :勘定科目・税区分の候補を提示;
+  endif
+
+  :購買申請CSVと照合
+  （事前申請済みか確認）;
+  note right
+    **未申請**の場合
+    → 要事後申請としてフラグ
+  end note
+
+  if (金額10万円以上？) then (Yes)
+    :固定資産候補としてフラグ
+    → fixed-asset-management へ; <<#FFECB3>>
+  else (No)
+  endif
+
+  :仕訳一覧をCFOに提示;
+}
+
+|#BBDEFB| CFO |
+:仕訳内容の確認・確定;
+
+|#E1BEE7| Claude Code |
+:freeeで仕訳を確定登録;
+
+stop
+
+@enduml

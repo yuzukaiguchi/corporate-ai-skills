@@ -37,6 +37,10 @@ accounting:
   other:
     name: ""                        # 例: "マネーフォワード", "弥生会計"
 
+# --- 経費申請デフォルト ---
+expense:
+  default_section_id:               # 経費申請時のデフォルト部門ID（freeeの部門ID）
+
 # --- 承認ワークフロー ---
 approval:
   has_purchase_requests: false      # true = 購買申請の仕組みがある

@@ -128,7 +128,7 @@ Claude Code 内で `/auth-setup` を実行すると、全サーバーの認証�
 
 | 段階 | セットアップ対象 | 使えるようになるスキル |
 |------|---------------|-------------------|
-| **まず最初に** | freee MCP | `/freee-txn-register`、`/payment-request`、`/expense-claim-review`、`/fixed-asset-management`、`/monthly-close-check` |
+| **まず最初に** | freee MCP | `/freee-txn-register`、`/payment-request`、`/expense-claim-review`、`/create-receipt-expense`、`/fixed-asset-management`、`/monthly-close-check` |
 | **収益管理が必要なら** | + Salesforce MCP | `/quote-create`、`/invoice-issue`、`/receivable-aging` |
 | **請求書管理が必要なら** | + Box MCP | `/invoice-collection`、`/po-filing` |
 | **経営報告を作るなら** | + Google Sheets (gog) + QuickBooks MCP | `/monthly-board-report`、`/quarterly-board-report`、`/business-plan-report` |

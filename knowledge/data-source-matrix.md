@@ -64,6 +64,7 @@
 | `/invoice-collection` | Box MCP | — |
 | `/payment-request` | freee API | — |
 | `/expense-claim-review` | freee API | — |
+| `/create-receipt-expense` | ローカル画像, freee API | Python (PIL) |
 | `/purchase-request-audit` | freee API, Playwright | — |
 | `/quote-create` | Salesforce MCP | freee API |
 | `/po-filing` | Box MCP, Salesforce MCP | — |

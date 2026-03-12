@@ -104,6 +104,7 @@ rules/ のルールには必須メタデータ（rule_id, version, owner, last_r
 invoice-collection → payment-request → freee-txn-register
                                               │
 expense-claim-review ────────────→ freee-txn-register
+create-receipt-expense ───────────→ expense-claim-review（承認側）
                                               │
                                               ├→ fixed-asset-management
                                               │
@@ -144,6 +145,7 @@ freee API の共通仕様・注意事項は `knowledge/providers/freee.md` を�
 | `payment-request` | 支払依頼のドラフト作成・重複チェック | 週次 |
 | `freee-txn-register` | 未処理明細の仕訳登録（入金・出金両方）| **日次** |
 | `expense-claim-review` | 立替経費申請の領収書チェック・承認 | 随時 |
+| `create-receipt-expense` | ローカル領収書から経費申請（画像分割・OCR・申請作成） | 随時 |
 | `purchase-request-audit` | 購買申請と全支出の横断照合 | 月次 |
 
 ### 経理 — 収益計上
@@ -180,6 +182,16 @@ freee API の共通仕様・注意事項は `knowledge/providers/freee.md` を�
 | `pptx-slide-patterns` | 再利用可能なスライドパターンカタログ（内部参照） |
 | `pptx-executive-theme` | 濃紺 + グレー階調のエグゼクティブ向けスライドテーマ |
 | `pptx-corporate-theme` | グリーン + グレー階調のコーポレートスライドテーマ |
+
+## スキル命名規則
+
+**新規スキルは `verb-object` 形式（動詞-名詞）で命名する。** 例: `create-receipt-expense`, `review-expense-claim`
+
+- ユーザー向け実行スキル: `verb-object`（例: `create-`, `review-`, `check-`, `audit-`, `collect-`, `issue-`, `allocate-`）
+- 内部参照スキル（テーマ・パターン）: `topic-qualifier`（例: `pptx-executive-theme`）
+- ライフサイクルスキル: 単語そのまま（例: `onboarding`）
+
+既存スキルは noun-verb 形式のものが残っているが、新規作成時に既存に合わせてはならない。breaking change を許容できるタイミングで既存も verb-object にリネームする。
 
 ## SKILL.md の書き方
 

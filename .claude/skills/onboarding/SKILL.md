@@ -190,6 +190,7 @@ company.yaml 生成後、利用可能なスキルを案内する：
 - /invoice-collection — 請求書PDFの自動収集・証票フォルダ整理
 - /payment-request — 支払依頼のドラフト作成
 - /expense-claim-review — 立替経費申請の領収書チェック・承認
+- /create-receipt-expense — ローカル領収書から経費申請（画像分割・OCR・申請作成）
 - /purchase-request-audit — 購買申請と全支出の横断照合（月次）
 
 【収益計上サイクル】

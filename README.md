@@ -47,6 +47,7 @@ archive/                 # 旧ドキュメント（参照用）
 | `/payment-request` | 支払依頼のドラフト作成・重複チェック | 週次 | freee MCP |
 | `/freee-txn-register` | 未処理明細の仕訳登録（入金・出金両方） | **日次** | freee MCP |
 | `/expense-claim-review` | 立替経費申請の領収書チェック・承認 | 随時 | freee MCP |
+| `/create-receipt-expense` | ローカル領収書から経費申請（画像分割・OCR・申請作成） | 随時 | freee MCP, Python (Pillow) |
 | `/purchase-request-audit` | 購買申請と全支出の横断照合 | 月次 | freee MCP, Playwright MCP |
 
 ### 経理 — 収益計上サイクル

@@ -20,8 +20,25 @@ skinparam swimlaneTitleFontSize 14
 start
 :個人で立替払い;
 
-:freeeで経費申請を作成
-（領収書PDFを添付）;
+if (申請方法は？) then (手動)
+  :freeeで経費申請を作成
+  （領収書PDFを添付）;
+else (create-receipt-expense)
+  |#E1BEE7| Claude Code |
+  group ❹' create-receipt-expense（領収書→経費申請） {
+    :領収書写真を受け取り;
+    :Claude マルチモーダルで読み取り
+    Python (PIL) で画像を分割;
+    :各領収書のデータ抽出
+    （日付・金額・発行元）;
+    :経費カテゴリ・申請経路を選択;
+    :申請内容を提示 → ユーザー確認;
+    :freee_file_upload で各画像をアップロード;
+    :expense_application を POST
+    （複数 purchase_lines）;
+  }
+  |#FFE0B2| 申請者 |
+endif
 
 |#E1BEE7| Claude Code |
 group ❹ expense-claim-review（経費チェック） {

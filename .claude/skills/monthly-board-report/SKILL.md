@@ -100,12 +100,19 @@ mkdir -p 03_月次報告/YYYY年M月/output
 米国子会社の財務データはQuickBooks Online MCPツールで取得する。
 
 ```
-# P&L: 当月、前月、前年同月の3期間を取得
-quickbooks_get_profit_loss(startDate, endDate)
+# P&L: qbo-mcp は summarize_column_by 未対応のため、月別にループ呼び出し
+# 当月
+qbo_reports_profit_and_loss(start_date="2026-02-01", end_date="2026-02-28")
+# 前月
+qbo_reports_profit_and_loss(start_date="2026-01-01", end_date="2026-01-31")
+# 前年同月
+qbo_reports_profit_and_loss(start_date="2025-02-01", end_date="2025-02-28")
 
 # BS: 当月末時点
-quickbooks_get_balance_sheet(reportDate)
+qbo_reports_balance_sheet(start_date="2026-02-01", end_date="2026-02-28")
 ```
+
+> **注**: qbo-mcp（[wyre-technology/qbo-mcp](https://github.com/wyre-technology/qbo-mcp)）は `summarize_column_by` パラメータに未対応。月次推移が必要な場合は月別にループ呼び出しする。日付は `YYYY-MM-DD` 形式。
 
 取得したデータからPL科目（Revenue、COGS、Gross Profit、Operating Expenses、Net Income）とBS科目（Total Assets、Total Liabilities、Equity）を抽出し、USD建てで整理する。親子間取引（Intercompany）はFreee BS上の関係会社勘定とQuickBooks BS上のIntercompany勘定を突合する。
 

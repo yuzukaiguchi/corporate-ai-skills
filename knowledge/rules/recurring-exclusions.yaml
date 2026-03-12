@@ -1,0 +1,41 @@
+---
+rule_id: recurring-exclusions-001
+version: "1.0"
+owner: CFO
+last_reviewed: 2026-03-11
+effective_from: 2025-04-01
+authority: なし（社内規程）
+---
+
+# 購買申請不要の定常支出リスト
+# freee-txn-register（固定資産候補からの除外）、purchase-request-audit（照合からの除外）が参照する。
+# 会社固有の追加除外は config/company.yaml でオーバーライド可能。
+
+exclusions:
+  # 施設関連
+  - account: "地代家賃"
+    reason: "賃貸借契約に基づく定常支出"
+  - account: "水道光熱費"
+    reason: "公共料金"
+
+  # 人件費関連
+  - account: "法定福利費"
+    reason: "社会保険料・労働保険料"
+  - account: "給料手当"
+    reason: "給与支払い"
+
+  # 税金・公課
+  - account: "租税公課"
+    reason: "税金・公課"
+
+  # 保険
+  - account: "保険料"
+    reason: "保険契約に基づく定常支出"
+
+  # リース
+  - account: "リース料"
+    reason: "リース契約に基づく定常支出"
+
+  # 通信
+  - account: "通信費"
+    reason: "電話・インターネット等の月額料金"

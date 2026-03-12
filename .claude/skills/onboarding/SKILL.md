@@ -113,6 +113,29 @@ Q12: 以下のデータソースを使っていますか？（該当するもの
      [各データソースについて必要な情報をヒアリング]
 ```
 
+### Phase 5b: 業務閾値設定（オプション）
+
+```
+Q12a: 固定資産と判定する金額の閾値はいくらですか？
+      デフォルト: config/company.example.yaml の fixed_asset_threshold を参照
+      詳細: knowledge/rules/fixed-asset-rules.md
+      → fixed_asset_threshold
+
+Q12b: 売掛金・買掛金の滞留を「危険」と判定する日数は？
+      デフォルト: config/company.example.yaml の aging_threshold_days を参照
+      詳細: knowledge/rules/aging-brackets.md
+      → aging_threshold_days
+```
+
+### Phase 5c: 摘要キーワードマッピング（オプション）
+
+```
+Q12c: 仕訳推定用の摘要キーワードマッピングを設定しますか？
+      config/keyword-mapping.example.yaml をコピーして、
+      会社の取引先パターンに合わせて編集できます。
+      → config/keyword-mapping.yaml にコピー
+```
+
 ### Phase 6: 出力先
 
 ```
@@ -131,12 +154,15 @@ Q13: 生成したファイル（Excel等）の保存先はどこにしますか�
 2. ヒアリング内容を埋めて `config/company.yaml` を生成
 3. 生成内容をユーザーに表示して確認を取る
 4. 確認OKなら保存
+5. `config/keyword-mapping.example.yaml` を `config/keyword-mapping.yaml` にコピー（Q12c で「はい」の場合）
 
 ```python
 import yaml
 
 config = {
     "company": { ... },
+    "fixed_asset_threshold": ...,       # Q12a の回答（デフォルトは company.example.yaml 参照）
+    "aging_threshold_days": ...,       # Q12b の回答（デフォルトは company.example.yaml 参照）
     "fiscal_year": { ... },
     "accounting": { ... },
     "approval": { ... },

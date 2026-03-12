@@ -29,7 +29,7 @@ confirmation_required: true
 | freee 会計 API | `freee_api_get` MCP | 仕訳一覧（`approval_flow_status=all`） | チェック①（未承認仕訳） |
 | freee 会計 API | `freee_api_get` MCP | 売掛金・買掛金の補助科目残高 | チェック④（未消込） |
 | Freee Google Sheets | `gog` CLI | PL月次推移（3ヶ月分） | チェック③（費用計上漏れ） |
-| QuickBooks MCP | `quickbooks_get_balance_sheet` | BS（USD建て） | チェック⑧（親子間照合） |
+| QuickBooks MCP | `qbo_reports_balance_sheet` | BS（USD建て） | チェック⑧（親子間照合） |
 | ユーザー入力 | 対話 | 銀行残高（通帳/ネットバンキング値） | チェック⑦（銀行照合） |
 
 **freee APIパラメータ**:
@@ -91,6 +91,8 @@ confirmation_required: true
 **出力**: 取引先名、前々月金額、前月金額、当月金額、判定
 
 ### ④ 売掛金・買掛金の消込確認
+
+> エージング区分: knowledge/rules/aging-brackets.md (aging-001 v1.0)
 
 **目的**: 長期未消込の売掛金・買掛金を検出。
 

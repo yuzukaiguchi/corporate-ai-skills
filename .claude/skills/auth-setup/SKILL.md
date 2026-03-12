@@ -35,14 +35,20 @@ description: "認証セットアップスキル。コーポレート業務自動
 
 ### 1.2 MCP設定
 
-`~/.mcp.json` に追加:
+**推奨**: Claude Code プラグインとしてインストール:
+
+```bash
+claude plugin install freee/freee-mcp
+```
+
+**代替**: `~/.mcp.json` に手動追加:
 
 ```json
 {
   "mcpServers": {
     "freee-mcp": {
-      "command": "node",
-      "args": ["{freee_mcp_server_path}/server.js"],
+      "command": "npx",
+      "args": ["freee-mcp"],
       "env": {
         "FREEE_CLIENT_ID": "{freee_client_id}",
         "FREEE_CLIENT_SECRET": "{freee_client_secret}",
@@ -81,6 +87,8 @@ freee_set_current_company(company_id={freee_company_id})
 | `freee_api_list_paths` | 利用可能なAPIパス一覧 |
 | `freee_current_user` | 現在のユーザー情報 |
 | `freee_get_current_company` | 現在の対象会社 |
+| `freee_file_upload` | ファイルアップロード |
+| `freee_clear_auth` | 認証情報のクリア |
 
 ### 1.5 重要な注意点
 
@@ -91,71 +99,85 @@ freee_set_current_company(company_id={freee_company_id})
 
 ---
 
-## 2. QuickBooks Online MCP
+## 2. QuickBooks Online MCP（qbo-mcp）
 
-### 2.1 Intuit Developer設定
+公式リポジトリ: [wyre-technology/qbo-mcp](https://github.com/wyre-technology/qbo-mcp)
+
+### 2.1 Intuit Developer 設定
 
 1. [Intuit Developer](https://developer.intuit.com/) にサインアップ
 2. 「My Apps」→「Create an app」
 3. プラットフォーム: **QuickBooks Online and Payments**
-4. スコープ: `com.intuit.quickbooks.accounting`（会計データ読み取り）
-5. リダイレクトURI: `http://localhost:3456/callback`
+4. スコープ: `com.intuit.quickbooks.accounting`
+5. リダイレクトURI: `https://developer.intuit.com/v2/OAuth2Playground/RedirectUrl`
 6. **Client ID** と **Client Secret** を控える
-7. Production環境用のキーを取得（Sandbox→Productionの切り替え）
+7. Production 環境用のキーを取得（Sandbox → Production の切り替え）
 
-### 2.2 MCP設定
+### 2.2 インストール
+
+```bash
+git clone https://github.com/wyre-technology/qbo-mcp.git
+cd qbo-mcp
+npm install
+npm run build
+```
+
+### 2.3 トークン取得（OAuth2 Playground）
+
+qbo-mcp は OAuth フローを内蔵していない。Intuit の OAuth2 Playground で事前にトークンを取得する。
+
+1. [OAuth2 Playground](https://developer.intuit.com/v2/ui#/playground) にアクセス
+2. 作成したアプリを選択
+3. スコープ `com.intuit.quickbooks.accounting` を選択
+4. **Authorize** → QuickBooks アカウントでログイン → 対象会社を選択
+5. **Get tokens** で Access Token と Refresh Token を取得
+6. **Realm ID**（Company ID）もこの画面に表示される
+
+### 2.4 MCP 設定
+
+`~/.mcp.json` に追加:
 
 ```json
 {
   "mcpServers": {
-    "quickbooks-online-mcp": {
+    "qbo-mcp": {
       "command": "node",
-      "args": ["{quickbooks_mcp_path}/dist/index.js"],
+      "args": ["{qbo_mcp_path}/dist/index.js"],
       "env": {
-        "QUICKBOOKS_CLIENT_ID": "{qb_client_id}",
-        "QUICKBOOKS_CLIENT_SECRET": "{qb_client_secret}",
-        "QUICKBOOKS_REDIRECT_URI": "http://localhost:3456/callback",
-        "QUICKBOOKS_ENVIRONMENT": "production"
+        "QBO_ACCESS_TOKEN": "{access_token}",
+        "QBO_REALM_ID": "{realm_id}"
       }
     }
   }
 }
 ```
 
-### 2.3 認証フロー（OAuth 2.0 + PKCE）
+### 2.5 トークン管理
 
-```
-# 1. 認証URLを生成
-quickbooks_generate_auth_url
+| 項目 | 値 |
+|------|-----|
+| アクセストークン有効期限 | 1時間 |
+| リフレッシュトークン有効期限 | 101日 |
+| 自動リフレッシュ | **なし**（手動更新が必要） |
 
-# 2. ブラウザで認証URL開き、Intuitアカウントでログイン
-# 3. リダイレクト後のURLからcodeパラメータを取得
+**トークン更新手順**（1時間ごとに必要な場合）:
+1. OAuth2 Playground で **Refresh token** ボタンをクリック
+2. 新しい Access Token を `~/.mcp.json` の `QBO_ACCESS_TOKEN` に反映
+3. Claude Code を再起動（MCP 設定を再読み込み）
 
-# 4. コードをトークンに交換
-quickbooks_exchange_code(code="{authorization_code}")
+**運用上の注意**: 月次処理は通常30分以内で完了するため、処理開始前にトークンを更新すれば期限切れの問題は発生しにくい。101日以上 QuickBooks を使わない場合はリフレッシュトークンが期限切れになるため、2.3 の手順で再認証する。
 
-# 5. 認証確認
-quickbooks_check_auth
-```
-
-### 2.4 トークン管理
-
-- **保存先**: `~/.quickbooks-mcp/tokens.json`
-- **アクセストークン有効期限**: 1時間（自動リフレッシュ）
-- **リフレッシュトークン有効期限**: 101日
-- **期限切れ時**: `quickbooks_generate_auth_url` → `quickbooks_exchange_code` で再認証
-- **共有**: Claude Code と Claude Desktop で `tokens.json` を共有可能
-
-### 2.5 利用可能ツール
+### 2.6 利用可能ツール
 
 | ツール | 用途 |
 |--------|------|
-| `quickbooks_get_profit_loss` | P&L取得（期間指定） |
-| `quickbooks_get_balance_sheet` | BS取得（日付指定） |
-| `quickbooks_get_company_info` | 会社情報 |
-| `quickbooks_get_customers` | 顧客一覧 |
-| `quickbooks_get_invoices` | 請求書一覧 |
-| `quickbooks_get_items` | 商品一覧 |
+| `qbo_reports_profit_and_loss` | P&L 取得（期間指定） |
+| `qbo_reports_balance_sheet` | BS 取得（期間指定） |
+| `qbo_reports_aged_receivables` | A/R エイジング |
+| `qbo_reports_aged_payables` | A/P エイジング |
+| `qbo_reports_customer_sales` | 顧客別売上 |
+
+**注意**: `summarize_column_by` パラメータは未対応。月次推移が必要な場合はスキル側で月別ループ呼び出しで対応する。
 
 ---
 
@@ -284,16 +306,24 @@ def parse_tsv(tsv_text):
 
 ## 5. Playwright MCP
 
+公式リポジトリ: [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp)
+
 ### 5.1 インストール
 
-Claude Code/Desktop の MCP設定に追加:
+**推奨**: Claude Code CLI でインストール:
+
+```bash
+claude mcp add playwright npx @playwright/mcp@latest
+```
+
+**代替**: `~/.mcp.json` に手動追加:
 
 ```json
 {
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["@anthropic-ai/mcp-playwright"]
+      "args": ["@playwright/mcp@latest"]
     }
   }
 }
@@ -335,6 +365,8 @@ browser_wait_for(state="networkidle")
 
 ## 6. Box MCP
 
+公式リポジトリ: [box-community/mcp-server-box](https://github.com/box-community/mcp-server-box)
+
 ### 6.1 Box Developer Console設定
 
 1. [Box Developer Console](https://app.box.com/developers/console) にログイン
@@ -344,14 +376,22 @@ browser_wait_for(state="networkidle")
 5. スコープ: `Read all files and folders`, `Write all files and folders`
 6. **Client ID** と **Client Secret** を控える
 
-### 6.2 MCP設定
+### 6.2 インストールと MCP設定
+
+```bash
+git clone https://github.com/box-community/mcp-server-box.git
+cd mcp-server-box
+uv sync
+```
+
+`~/.mcp.json` に追加:
 
 ```json
 {
   "mcpServers": {
     "box": {
-      "command": "npx",
-      "args": ["@anthropic-ai/mcp-box"],
+      "command": "uv",
+      "args": ["run", "--directory", "{box_mcp_path}", "src/mcp_server_box.py"],
       "env": {
         "BOX_CLIENT_ID": "{box_client_id}",
         "BOX_CLIENT_SECRET": "{box_client_secret}"
@@ -390,7 +430,6 @@ browser_wait_for(state="networkidle")
 |--------|------|---------|
 | `.env` | API Client ID/Secret | gitignore、プロジェクトごと |
 | `~/.mcp.json` | MCPサーバー設定（認証情報含む） | ホームディレクトリ、全プロジェクト共通 |
-| `~/.quickbooks-mcp/tokens.json` | QBアクセス/リフレッシュトークン | 自動管理、101日で期限切れ |
 | macOS Keyring | gog CLIの認証情報 | `GOG_KEYRING_PASSWORD` で保護 |
 
 ### 7.2 gitignore 必須ファイル
@@ -407,7 +446,7 @@ config/company.yaml
 | サービス | アクセストークン | リフレッシュトークン | 自動更新 |
 |---------|----------------|--------------------|---------|
 | freee | 24時間 | 無期限（再認証で更新） | MCPサーバーが自動 |
-| QuickBooks | 1時間 | 101日 | MCPサーバーが自動 |
+| QuickBooks | 1時間 | 101日 | **手動**（OAuth2 Playground で更新） |
 | Salesforce | 2時間 | 無期限（Revoke時のみ失効） | MCPサーバーが自動 |
 | Google (gog) | 1時間 | 無期限 | gog CLIが自動 |
 | Box | 1時間 | 60日 | MCPサーバーが自動 |

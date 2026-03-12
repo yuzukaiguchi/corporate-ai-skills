@@ -15,9 +15,11 @@ confirmation_required: true
 
 ## ワークフロー（資産登録）
 
+> 検出基準: knowledge/rules/fixed-asset-rules.md (fixed-asset-001 v1.0)
+
 ```
 Step 1: 固定資産候補の確認
-  → freee-txn-register で検出された10万円以上の支出リスト
+  → freee-txn-register で検出された高額支出（10万円以上）リスト
 
 Step 2: CFOの判断
   → 固定資産 or 費用の判定、資産区分・耐用年数の指示

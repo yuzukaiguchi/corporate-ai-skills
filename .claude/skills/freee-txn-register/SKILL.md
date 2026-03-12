@@ -130,6 +130,9 @@ GET /api/1/deals
 
 ### 4-2. 固定資産候補の検出
 
+> 判定基準の詳細: knowledge/rules/fixed-asset-rules.md (fixed-asset-001 v1.0)
+> 閾値: config/company.yaml の fixed_asset_threshold を参照
+
 金額10万円以上の出金明細を固定資産候補としてフラグ：
 - 候補リストを作成し、CFOに提示
 - CFOが固定資産と判断した場合 → `fixed-asset-management` スキルへ

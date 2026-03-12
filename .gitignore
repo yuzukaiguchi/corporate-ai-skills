@@ -1,5 +1,6 @@
 # Company-specific config (contains IDs, fiscal year, etc.)
 config/company.yaml
+config/keyword-mapping.yaml
 
 # API credentials
 .env

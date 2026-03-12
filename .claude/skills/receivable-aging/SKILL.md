@@ -45,6 +45,8 @@ GET /api/1/deals
 
 ## Step 2: エイジング表の作成
 
+> 区分定義: knowledge/rules/aging-brackets.md (aging-001 v1.0)
+
 | 区分 | 条件 | リスク |
 |------|------|--------|
 | Current | 30日以内 | 低 |

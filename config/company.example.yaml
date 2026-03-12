@@ -13,6 +13,12 @@ company:
   language: "ja"                    # ja / en
   currency: "JPY"                   # JPY / USD / EUR
 
+# --- 共通閾値 ---
+# 固定資産判定の閾値（円）。knowledge/rules/fixed-asset-rules.md のデフォルト値。
+fixed_asset_threshold: 100000
+# エージング「危険」区分の閾値（日数）。knowledge/rules/aging-brackets.md のデフォルト値。
+aging_threshold_days: 90
+
 # --- 会計年度 ---
 fiscal_year:
   start_month: 4                    # 1-12（例: 4 = 4月開始）
@@ -139,7 +145,8 @@ monthly_close:
     - "PagerDuty"
     - "Slack"
     - "Zoom"
-  # 未消込残高の検出閾値（この日数を超える未消込残高を検出）
+  # [非推奨] トップレベルの aging_threshold_days を使用してください。
+  # 後方互換のため残しています。
   aging_threshold_days: 90
   # 残高異常検知から除外する勘定科目（季節変動が大きい科目等）
   exclude_accounts:
@@ -156,3 +163,7 @@ monthly_close:
 output:
   local_path: "./output"
   google_drive_path: ""             # 任意: 共有ドライブのパス
+
+# --- 摘要キーワードマッピング ---
+# 仕訳推定用のキーワード→勘定科目マッピングは別ファイルで管理:
+# config/keyword-mapping.example.yaml → config/keyword-mapping.yaml にコピーして編集

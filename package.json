@@ -1,6 +1,12 @@
 {
   "private": true,
   "description": "Corporate AI Skills - Claude Code skills for back-office automation",
+  "scripts": {
+    "check:syntax": "bash scripts/check-syntax.sh",
+    "check:frontmatter": "node scripts/check-frontmatter.mjs",
+    "check:references": "node scripts/check-references.mjs",
+    "check": "npm run check:syntax && npm run check:frontmatter && npm run check:references"
+  },
   "dependencies": {
     "pptxgenjs": "^4.0.1"
   }

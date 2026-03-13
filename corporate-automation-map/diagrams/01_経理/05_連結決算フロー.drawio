@@ -1,0 +1,252 @@
+<mxfile host="draw.io" modified="2026-03-13T00:00:00.000Z" agent="draw.io" version="21.0.0" type="device">
+  <diagram id="consolidated-flow" name="連結決算フロー">
+    <mxGraphModel dx="1400" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="経理業務フロー ⑤ 連結財務諸表作成" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="800" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: CFO -->
+        <mxCell id="lane_cfo" value="CFO" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#BBDEFB;strokeColor=#6C8EBF;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="80" width="300" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: Claude Code -->
+        <mxCell id="lane_claude" value="Claude Code" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#E1BEE7;strokeColor=#9673A6;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="330" y="80" width="620" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: freee/QuickBooks -->
+        <mxCell id="lane_system" value="freee/QuickBooks" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#F5F5F5;strokeColor=#999999;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="950" y="80" width="420" height="1480" as="geometry" />
+        </mxCell>
+
+        <!-- START -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="600" y="120" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- 1. Claude Code: 月次決算完了確認 -->
+        <mxCell id="n1" value="④月次決算が&#xa;完了していることを確認" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="510" y="180" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_start_n1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="start" target="n1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Parallel fork bar -->
+        <mxCell id="fork1" value="" style="shape=line;strokeWidth=3;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="980" y="260" width="360" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n1_fork" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n1" target="fork1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2a. freee: 親会社の個別F/S取得 -->
+        <mxCell id="n2a" value="freee MCPで親会社の&#xa;個別F/S（BS/PL）を取得" style="rounded=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="980" y="300" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ef_2a" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="n2a" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2b. QuickBooks: 子会社の個別F/S取得 -->
+        <mxCell id="n2b" value="QuickBooks MCPで子会社の&#xa;個別F/S（BS/PL）を取得&#xa;（USD建て）" style="rounded=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="300" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ef_2b" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="n2b" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Join bar -->
+        <mxCell id="join1" value="" style="shape=line;strokeWidth=3;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="980" y="390" width="360" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ej_2a" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n2a" target="join1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ej_2b" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n2b" target="join1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Claude Code: 勘定科目マッピング -->
+        <mxCell id="n3" value="勘定科目マッピング&#xa;（QuickBooks科目→freee科目体系）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="490" y="430" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_join_n3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="join1" target="n3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: GAAP差異 -->
+        <mxCell id="note1" value="US GAAP→JGAAPの差異調整&#xa;初回作成後は使い回し&#xa;重要性のある差異は調整仕訳を提示" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="770" y="420" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note1" target="n3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4. Claude Code: 外貨換算 -->
+        <mxCell id="n4" value="外貨換算（USD→JPY）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="510" y="520" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n3_n4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n3" target="n4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: 換算レート -->
+        <mxCell id="note2" value="資産/負債→CR（決算日レート）&#xa;収益/費用→AR（期中平均レート）&#xa;資本→HR（取得日レート）&#xa;差額→為替換算調整勘定" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="770" y="500" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note2" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note2" target="n4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5. Claude Code: 単純合算 -->
+        <mxCell id="n5" value="親会社＋換算後子会社を&#xa;単純合算" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="510" y="600" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n4_n5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n4" target="n5" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6. Claude Code: 資本連結 -->
+        <mxCell id="n6" value="資本連結" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="690" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n5_n6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n5" target="n6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: 資本連結 -->
+        <mxCell id="note3" value="子会社株式と子会社純資産の&#xa;相殺消去&#xa;のれんの計上・償却" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="770" y="670" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note3" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note3" target="n6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Claude Code: 内部取引消去 -->
+        <mxCell id="n7" value="内部取引消去" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="770" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n6_n7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n6" target="n7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: 内部取引 -->
+        <mxCell id="note4" value="ロイヤリティ（収益/費用の相殺）&#xa;立替金/未払金（債権債務の相殺）&#xa;為替差額の処理" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="770" y="755" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note4" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note4" target="n7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 8. Claude Code: 連結精算表を作成 -->
+        <mxCell id="n8" value="連結精算表を作成" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="510" y="850" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n7_n8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n7" target="n8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: 精算表内容 -->
+        <mxCell id="note5" value="個別F/S→換算→合算→消去→連結&#xa;の流れが追えるワークシート" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="770" y="840" width="220" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note5" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note5" target="n8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 9. Claude Code: 連結精算表の貸借一致確認 -->
+        <mxCell id="n10" value="連結精算表の貸借一致を確認" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="490" y="920" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n8_n10" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n8" target="n10" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 10. Claude Code: 内部取引の親子間残高一致検証 -->
+        <mxCell id="n11" value="内部取引の&#xa;親子間残高一致を検証" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="490" y="990" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n10_n11" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n10" target="n11" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 11. Claude Code: 為替換算調整勘定の増減確認 -->
+        <mxCell id="n12" value="為替換算調整勘定の増減が&#xa;為替レート変動で&#xa;説明できるか確認" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1070" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n11_n12" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n11" target="n12" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 12. Claude Code: 連結F/Sを出力 → Parallel fork -->
+        <mxCell id="n9" value="連結F/Sを出力" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="1160" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n12_n9" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n12" target="n9" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Fork for 3 outputs -->
+        <mxCell id="fork2" value="" style="shape=line;strokeWidth=3;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1230" width="430" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n9_fork2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n9" target="fork2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="o1" value="連結貸借対照表（BS）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1260" width="140" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" value="連結損益計算書（PL）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="545" y="1260" width="140" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" value="連結株主資本等&#xa;変動計算書（SS）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="710" y="1260" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="efo1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork2" target="o1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="efo2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork2" target="o2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="efo3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork2" target="o3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Join bar -->
+        <mxCell id="join2" value="" style="shape=line;strokeWidth=3;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1320" width="430" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ejo1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="o1" target="join2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ejo2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="o2" target="join2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ejo3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="o3" target="join2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- 13. CFO: 連結数値の確認・承認 -->
+        <mxCell id="n13" value="連結数値の確認・承認" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="110" y="1370" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_join2_n13" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="join2" target="n13" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 14. CFO: 監査法人との形式すり合わせ -->
+        <mxCell id="n14" value="監査法人との形式すり合わせ&#xa;（必要に応じて）" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1440" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n13_n14" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n13" target="n14" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- END -->
+        <mxCell id="end" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="185" y="1520" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n14_end" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n14" target="end" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

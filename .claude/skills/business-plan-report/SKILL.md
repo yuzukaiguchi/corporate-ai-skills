@@ -60,6 +60,12 @@ Pythonスクリプトで全ソースから必要データを抽出し、2つのJ
 ```json
 // slide_data.json
 {
+  "meta": {
+    "fy_label": "FY2026-FY2028",
+    "company_name": "株式会社Example",
+    "plan_year": "FY2026",
+    "prior_year": "FY2025"
+  },
   "fy_summary": {
     "{prior_fy}": { "revenue": 0, "license_revenue": ..., "service_revenue": ..., "cogs": ..., "gross_profit": ..., "opex": ..., "operating_profit": ..., "license_ratio": ... },
     "{plan_fy}": { ... },

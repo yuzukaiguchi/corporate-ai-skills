@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-13T00:00:00.000Z" agent="Codex" version="26.0.11">
+  <diagram id="cost-flow-e" name="費用フロー：月次照合">
+    <mxGraphModel dx="1400" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="2" value="費用フロー：月次 — 購買申請の横断照合" style="text;html=1;whiteSpace=wrap;fontSize=28;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="3経路の支出を並列取得し、購買申請CSVと照合する" style="text;html=1;whiteSpace=wrap;fontSize=14;fontColor=#666666;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="1120" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Column backgrounds -->
+        <mxCell id="10" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="700" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="740" y="130" width="420" height="920" as="geometry" />
+        </mxCell>
+
+        <!-- Column headers -->
+        <mxCell id="20" value="Claude Code" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5B8E8;strokeColor=#9673A6;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="CFO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B7E1B0;strokeColor=#82B366;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="740" y="90" width="420" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1: 購買申請CSV読み込み -->
+        <mxCell id="30" value="購買申請CSV&#xa;（共通フローでDL済み）を読み込み" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="200" y="170" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2: 3経路並列取得 (fan-out edges from c1) -->
+        <mxCell id="31" value="freee MCPで今月の&#xa;支払依頼一覧を取得&#xa;（経路A）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="300" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="freee MCPで今月の&#xa;カード明細を取得&#xa;（経路B）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="280" y="300" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="freee MCPで今月の&#xa;口座引落明細を取得&#xa;（経路C）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="500" y="300" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3: マッチング -->
+        <mxCell id="34" value="購買申請CSVと全経路の支出を&#xa;取引先名・金額でマッチング" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="170" y="440" width="330" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Note: recurring exclusion -->
+        <mxCell id="35" value="定常支出（月額SaaS、家賃等）は&#xa;除外リストで管理" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="540" y="435" width="190" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4: 照合結果を分類 → 3分岐 -->
+        <mxCell id="36" value="照合結果を分類" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="560" width="180" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 3 classification branches -->
+        <mxCell id="37" value="申請済み:&#xa;購買申請に対応する&#xa;支出がある" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="660" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="共通支出（除外対象）:&#xa;定常的な支出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="660" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="未申請:&#xa;購買申請がない支出&#xa;→ 要CFO判断" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="480" y="660" width="210" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5: 照合結果Excel出力 -->
+        <mxCell id="40" value="照合結果Excel&#xa;（発注先別集計・支払スケジュール・照合結果）&#xa;を出力" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="160" y="790" width="360" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Step 6: CFO - 未申請支出の判断 -->
+        <mxCell id="41" value="未申請支出の判断" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="830" y="790" width="240" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Note: CFO options -->
+        <mxCell id="42" value="・利用者に事後申請を求める&#xa;・規程違反として記録する&#xa;・除外リストに追加する" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="780" y="660" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Step 7: CFO - 申請カバー率確認 -->
+        <mxCell id="43" value="申請カバー率を確認&#xa;（月次モニタリング）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="830" y="910" width="240" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Footer note -->
+        <mxCell id="44" value="purchase-request-audit スキルのフロー。3経路の支出を並列取得し、購買申請CSVと照合する。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1010" width="1120" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <!-- Step 1 → 3 parallel branches (fan-out) -->
+        <mxCell id="60" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="30" target="31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="61" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="30" target="32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="62" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="30" target="33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3 branches → matching -->
+        <mxCell id="63" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="31" target="34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="64" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="32" target="34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="65" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="33" target="34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note dashed edge -->
+        <mxCell id="66" value="" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" parent="1" source="34" target="35" />
+
+        <!-- Matching → classify -->
+        <mxCell id="67" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="34" target="36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Classify → 3 branches -->
+        <mxCell id="68" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="36" target="37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="69" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="36" target="38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="70" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="36" target="39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3 branches → Excel output -->
+        <mxCell id="71" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="37" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="72" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="38" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="73" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="39" target="40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Excel → CFO judge -->
+        <mxCell id="74" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="40" target="41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CFO note dashed edge -->
+        <mxCell id="75" value="" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" parent="1" source="41" target="42" />
+
+        <!-- CFO judge → CFO monitor -->
+        <mxCell id="76" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="41" target="43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

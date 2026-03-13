@@ -1,0 +1,289 @@
+<mxfile host="draw.io" modified="2026-03-13T00:00:00.000Z" agent="draw.io" version="21.0.0" type="device">
+  <diagram id="revenue-flow" name="収益フロー">
+    <mxGraphModel dx="1500" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="経理業務フロー ② 収益（案件管理〜入金〜収益計上）" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: 営業 -->
+        <mxCell id="lane_sales" value="営業" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#FFE0B2;strokeColor=#D6B656;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="80" width="250" height="1680" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: 経理担当 -->
+        <mxCell id="lane_accounting" value="経理担当" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#C8E6C9;strokeColor=#82B366;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="80" width="200" height="1680" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: CFO -->
+        <mxCell id="lane_cfo" value="CFO" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#BBDEFB;strokeColor=#6C8EBF;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="480" y="80" width="200" height="1680" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: Claude Code -->
+        <mxCell id="lane_claude" value="Claude Code" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#E1BEE7;strokeColor=#9673A6;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="680" y="80" width="460" height="1680" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: SFDC/freee -->
+        <mxCell id="lane_system" value="SFDC/freee" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#F5F5F5;strokeColor=#999999;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="80" width="330" height="1680" as="geometry" />
+        </mxCell>
+
+        <!-- START -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="140" y="120" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- 1. 営業: SFDCで案件管理 -->
+        <mxCell id="n1" value="SFDCで案件管理&#xa;（商談を作成・更新）" style="rounded=1;whiteSpace=wrap;fillColor=#FFE0B2;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="75" y="180" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_start_n1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="start" target="n1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Claude Code: SFDC見積ステージ商談取得 -->
+        <mxCell id="n2" value="SFDCの見積ステージ&#xa;商談を取得" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="180" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n1_n2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n1" target="n2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Claude Code: freee MCPで見積書作成 -->
+        <mxCell id="n3" value="freee MCPで&#xa;見積書を作成" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="260" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n2_n3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n2" target="n3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4. CFO: 見積内容の確認 -->
+        <mxCell id="n4" value="見積内容の確認" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="500" y="340" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n3_n4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n3" target="n4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5. 営業: 顧客と交渉・見積合意 -->
+        <mxCell id="n5" value="顧客と交渉・&#xa;見積合意" style="rounded=1;whiteSpace=wrap;fillColor=#FFE0B2;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="85" y="420" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n4_n5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n4" target="n5" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6. 営業: 発注書受領 -->
+        <mxCell id="n6" value="顧客から発注書&#xa;（注文書）を受領" style="rounded=1;whiteSpace=wrap;fillColor=#FFE0B2;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="85" y="500" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n5_n6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n5" target="n6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Claude Code: 発注書PDFを読み取りSFDC照合 -->
+        <mxCell id="n7" value="発注書PDFを読み取り&#xa;SFDC商談データと照合" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="500" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n6_n7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n6" target="n7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 8. Claude Code: 発注書を格納 -->
+        <mxCell id="n8" value="発注書を&#xa;Box/Google Driveに格納" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="580" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n7_n8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n7" target="n8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 9. 営業: SFDCで受注確定 -->
+        <mxCell id="n9" value="SFDCで受注確定&#xa;（Closed Won）" style="rounded=1;whiteSpace=wrap;fillColor=#FFE0B2;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="85" y="660" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n8_n9" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n8" target="n9" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 10. Claude Code: freee MCPで請求書作成 -->
+        <mxCell id="n10" value="freee MCPで&#xa;請求書を作成" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="660" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n9_n10" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n9" target="n10" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: 支払条件 -->
+        <mxCell id="note1" value="支払条件：月末締め&#xa;翌月末払い等" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="970" y="645" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note1" target="n10" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 11. CFO: 請求書の確認・送付承認 -->
+        <mxCell id="n11" value="請求書の確認・&#xa;送付承認" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="500" y="740" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n10_n11" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n10" target="n11" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 12. Claude Code: freeeで請求書を確定・送付 -->
+        <mxCell id="n12" value="freeeで請求書を&#xa;確定・送付" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="820" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n11_n12" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n11" target="n12" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 13. Claude Code: 売上仕訳の計上 -->
+        <mxCell id="n13" value="売上仕訳の計上" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="900" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n12_n13" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n12" target="n13" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 14. Diamond: 収益認識パターン -->
+        <mxCell id="d1" value="収益認識&#xa;パターン" style="rhombus;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="810" y="980" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n13_d1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n13" target="d1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- スポット -->
+        <mxCell id="n14a" value="売掛金 / 売上高" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="720" y="1000" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d1_n14a" value="スポット" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="d1" target="n14a" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 期間按分 -->
+        <mxCell id="n14b" value="売掛金 / 契約負債&#xa;（前受収益）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="950" y="1000" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d1_n14b" value="期間按分" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="d1" target="n14b" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 契約管理Excelに追記 -->
+        <mxCell id="n15" value="契約管理Excelに追記" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1080" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n14a_n15" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n14a" target="n15" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n14b_n15" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n14b" target="n15" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 15. SFDC/freee: 銀行口座に入金 -->
+        <mxCell id="n16" value="銀行口座に入金" style="rounded=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="1150" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n15_n16" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n15" target="n16" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 16. Claude Code: freee銀行明細と売掛金を照合 -->
+        <mxCell id="n17" value="freee銀行明細と&#xa;売掛金を照合" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1220" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n16_n17" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n16" target="n17" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 17. Claude Code: 入金消込仕訳 -->
+        <mxCell id="n18" value="入金消込の仕訳&#xa;預金/売掛金" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1300" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n17_n18" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n17" target="n18" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 18. CFO: 消込結果の確認 -->
+        <mxCell id="n19" value="消込結果の確認" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1300" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n18_n19" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n18" target="n19" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 19. Claude Code: 契約管理Excelから日割按分計算 -->
+        <mxCell id="n20" value="契約管理Excelを読み込み&#xa;日割按分で当月計上額を計算" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="750" y="1380" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n19_n20" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n19" target="n20" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: 日割按分例 -->
+        <mxCell id="note2" value="例：年額120万円、365日契約&#xa;→ 日額3,288円×当月日数" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1370" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note2" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note2" target="n20" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 20. Claude Code: 月次の収益振替仕訳 -->
+        <mxCell id="n21" value="月次の収益振替仕訳&#xa;契約負債→売上高" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1460" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n20_n21" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n20" target="n21" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 21. Claude Code: 契約資産計上 -->
+        <mxCell id="n22" value="必要に応じて&#xa;契約資産を計上" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1540" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n21_n22" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n21" target="n22" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 22. Claude Code: BS残高の検証 -->
+        <mxCell id="n23" value="BS残高の検証" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1620" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n22_n23" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n22" target="n23" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: BS残高検証内容 -->
+        <mxCell id="note3" value="売掛金残高、契約資産残高、&#xa;契約負債残高&#xa;理論値 vs freee実残高を突合" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1610" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note3" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note3" target="n23" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 23. CFO: 差異があれば調査・修正判断 -->
+        <mxCell id="n24" value="差異があれば&#xa;調査・修正判断" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1700" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n23_n24" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n23" target="n24" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- END -->
+        <mxCell id="end" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="565" y="1770" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n24_end" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n24" target="end" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

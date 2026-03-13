@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-13T00:00:00.000Z" agent="Codex" version="26.0.11">
+  <diagram id="corp-overview" name="Level 0">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="コーポレート業務全体フロー（Level 0）" style="text;html=1;whiteSpace=wrap;fontSize=28;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="詳細手順ではなく、起点領域から実行領域、管理・統制領域へ何が流れるかを整理する俯瞰図。" style="text;html=1;whiteSpace=wrap;fontSize=14;fontColor=#666666;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="1520" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="起点領域" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="360" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="実行領域" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="560" y="120" width="460" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="管理・統制領域" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="120" width="320" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="法務&#xa;契約・NDA&#xa;レビュー・台帳" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=20;fontStyle=1;align=left;verticalAlign=top;spacingTop=18;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="70" y="190" width="340" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="総務&#xa;文書・議事録&#xa;印章・保管" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE5CD;strokeColor=#D79B00;fontSize=20;fontStyle=1;align=left;verticalAlign=top;spacingTop=18;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="70" y="350" width="340" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="人事&#xa;採用・配置&#xa;評価・異動" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EAD3;strokeColor=#82B366;fontSize=20;fontStyle=1;align=left;verticalAlign=top;spacingTop=18;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="70" y="510" width="340" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="IT&#xa;アカウント・権限&#xa;MCP・IT資産" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D0E0E3;strokeColor=#6C8EBF;fontSize=20;fontStyle=1;align=left;verticalAlign=top;spacingTop=18;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="70" y="670" width="340" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="経理&#xa;請求・支払・月次決算&#xa;証憑・仕訳・残高" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CFE2F3;strokeColor=#6C8EBF;fontSize=22;fontStyle=1;align=left;verticalAlign=top;spacingTop=20;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="620" y="250" width="360" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="労務&#xa;給与・勤怠&#xa;社保・入退社" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EAD3;strokeColor=#82B366;fontSize=22;fontStyle=1;align=left;verticalAlign=top;spacingTop=20;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="620" y="550" width="360" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="財務&#xa;資金繰り・予算&#xa;経営報告・計画" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C9DAF8;strokeColor=#4A86E8;fontSize=20;fontStyle=1;align=left;verticalAlign=top;spacingTop=18;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="180" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="税務&#xa;消費税・法人税&#xa;源泉税・申告" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAD1DC;strokeColor=#B85450;fontSize=20;fontStyle=1;align=left;verticalAlign=top;spacingTop=18;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="400" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="内部監査&#xa;異常検知・統制評価&#xa;監査資料・調書" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4CCCC;strokeColor=#B85450;fontSize=20;fontStyle=1;align=left;verticalAlign=top;spacingTop=18;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="620" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="補足: 契約管理・支払管理・給与検証・税務申告などの個別フローは Level 1 に分解する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;dashed=1;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="720" width="640" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="契約条件" style="text;html=1;whiteSpace=wrap;fontSize=13;fontColor=#666666;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="470" y="235" width="110" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="文書・会議体" style="text;html=1;whiteSpace=wrap;fontSize=13;fontColor=#666666;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="470" y="395" width="110" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="採用・異動" style="text;html=1;whiteSpace=wrap;fontSize=13;fontColor=#666666;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="470" y="560" width="100" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="権限・基盤" style="text;html=1;whiteSpace=wrap;fontSize=13;fontColor=#666666;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="470" y="720" width="100" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="実績・残高" style="text;html=1;whiteSpace=wrap;fontSize=13;fontColor=#666666;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="285" width="100" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="給与・源泉税" style="text;html=1;whiteSpace=wrap;fontSize=13;fontColor=#666666;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="500" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="証憑・仕訳" style="text;html=1;whiteSpace=wrap;fontSize=13;fontColor=#666666;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="615" width="100" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="10" target="14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="11" target="14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="12" target="15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="13" target="15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="13" target="14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="14" target="16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="15" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="14" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="14" target="18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

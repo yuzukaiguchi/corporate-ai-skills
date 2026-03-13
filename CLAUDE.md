@@ -18,9 +18,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm install          # 依存パッケージ（pptxgenjs のみ）
+npm run check        # 検証（構文チェック + フロントマター検証 + 参照切れ検出）
 ```
 
-ビルド・リント・テストは存在しない。スキルは Markdown ファイルであり、コンパイル不要。
+`npm run check` はスキルの .js ファイル構文、SKILL.md フロントマター、パス参照の整合性を検証する。コードのビルド・リント・テストは存在しない。スキルは Markdown ファイルであり、コンパイル不要。
 
 ## リポジトリ構造
 

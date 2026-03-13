@@ -1,0 +1,231 @@
+<mxfile host="draw.io" modified="2026-03-13T00:00:00.000Z" agent="draw.io" version="21.0.0" type="device">
+  <diagram id="monthly-close-flow" name="月次決算フロー">
+    <mxGraphModel dx="1400" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="経理業務フロー ④ 月次決算" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="700" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: 経理担当 -->
+        <mxCell id="lane_accounting" value="経理担当" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#C8E6C9;strokeColor=#82B366;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="80" width="280" height="1280" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: CFO -->
+        <mxCell id="lane_cfo" value="CFO" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#BBDEFB;strokeColor=#6C8EBF;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="80" width="280" height="1280" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane: Claude Code -->
+        <mxCell id="lane_claude" value="Claude Code" style="shape=mxgraph.flowchart.swimlane;startSize=30;fillColor=#E1BEE7;strokeColor=#9673A6;fontStyle=1;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="80" width="780" height="1280" as="geometry" />
+        </mxCell>
+
+        <!-- START -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="155" y="120" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- 1. 経理担当: 月次締め開始を指示 -->
+        <mxCell id="n1" value="月次締め開始を指示" style="rounded=1;whiteSpace=wrap;fillColor=#C8E6C9;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="85" y="180" width="170" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_start_n1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="start" target="n1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Claude Code: 仕訳計上済み確認 -->
+        <mxCell id="n2" value="①費用・②収益・③固定資産の&#xa;仕訳が全て計上済みか確認" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="180" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n1_n2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n1" target="n2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Claude Code: 月次締めチェック（8項目） -->
+        <mxCell id="n3" value="月次締めチェック（8項目）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="260" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n2_n3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n2" target="n3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Parallel fork bar -->
+        <mxCell id="fork1" value="" style="shape=line;strokeWidth=3;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="650" y="320" width="680" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n3_fork" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n3" target="fork1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 8 parallel branches -->
+        <mxCell id="c1" value="未承認仕訳の検出" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="625" y="360" width="140" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="勘定残高の異常値チェック&#xa;（前月比で大幅変動）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="625" y="405" width="170" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="費用の計上漏れ検出&#xa;（前月あり→当月なし）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="625" y="450" width="170" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="未消込残高の確認&#xa;（売掛金・買掛金）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="625" y="495" width="170" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="補助科目の差異チェック" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="360" width="160" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="前受収益の按分検証&#xa;（②収益フローとの整合性）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="405" width="180" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="銀行残高照合&#xa;（freee残高vs実残高）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="360" width="160" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="親子間取引の照合&#xa;（⑤連結への準備）" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="405" width="160" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Fork to branches -->
+        <mxCell id="ef1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="c1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="c2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="c3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="c4" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="c5" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="c6" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="c7" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="fork1" target="c8" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Join bar -->
+        <mxCell id="join1" value="" style="shape=line;strokeWidth=3;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="650" y="560" width="680" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ej1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="c1" target="join1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="c2" target="join1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="c3" target="join1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="c4" target="join1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="c5" target="join1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="c6" target="join1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="c7" target="join1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ej8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="c8" target="join1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- 4. Claude Code: チェック結果Excel出力 -->
+        <mxCell id="n4" value="チェック結果Excelを出力" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="600" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_join_n4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="join1" target="n4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5. 経理担当: Diamond 異常あり？ -->
+        <mxCell id="d1" value="異常あり？" style="rhombus;whiteSpace=wrap;fillColor=#C8E6C9;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="120" y="670" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n4_d1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n4" target="d1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Yes branch: 異常項目を調査・修正 -->
+        <mxCell id="n5a" value="異常項目を調査・修正" style="rounded=1;whiteSpace=wrap;fillColor=#C8E6C9;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="85" y="780" width="170" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d1_yes" value="Yes" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="d1" target="n5a" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Claude Code: 修正仕訳を提案 -->
+        <mxCell id="n5b" value="修正仕訳を提案" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="780" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n5a_n5b" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n5a" target="n5b" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CFO: 修正仕訳の承認 -->
+        <mxCell id="n5c" value="修正仕訳の承認" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="380" y="850" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n5b_n5c" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n5b" target="n5c" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Claude Code: freeeに修正仕訳を計上 -->
+        <mxCell id="n5d" value="freeeに修正仕訳を計上" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="850" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n5c_n5d" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n5c" target="n5d" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6. Claude Code: 月次試算表を生成 -->
+        <mxCell id="n6" value="月次試算表を生成" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="940" width="230" height="40" as="geometry" />
+        </mxCell>
+        <!-- No from diamond merges here -->
+        <mxCell id="e_d1_no" value="No" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="d1" target="n6" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="940" />
+              <mxPoint x="620" y="940" />
+              <mxPoint x="620" y="960" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_n5d_n6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n5d" target="n6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: 月次試算表内容 -->
+        <mxCell id="note1" value="PL、BS、前月比（増減額・増減率）、&#xa;予算比（達成率・乖離額）、&#xa;粗利率・営業利益率" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="920" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note1" target="n6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Claude Code: アドホックレポート対応 -->
+        <mxCell id="n7" value="アドホックレポート対応" style="rounded=1;whiteSpace=wrap;fillColor=#E1BEE7;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="1020" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n6_n7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n6" target="n7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Note: アドホック例 -->
+        <mxCell id="note2" value="自然言語で質問するだけ:&#xa;「SaaS支出の月別推移は？」&#xa;「予算超過の科目は？」&#xa;「外注費の取引先別TOP5は？」" style="shape=note;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="1000" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note2" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#D6B656;" edge="1" source="note2" target="n7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 8. CFO: 月次数値の確認・承認 -->
+        <mxCell id="n8" value="月次数値の確認・承認" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="370" y="1110" width="170" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n7_n8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n7" target="n8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 9. CFO: 経営会議向け資料として承認 -->
+        <mxCell id="n9" value="経営会議向け資料として承認" style="rounded=1;whiteSpace=wrap;fillColor=#BBDEFB;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="355" y="1190" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n8_n9" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n8" target="n9" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- END -->
+        <mxCell id="end" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1270" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n9_end" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="n9" target="end" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

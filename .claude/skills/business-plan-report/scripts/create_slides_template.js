@@ -1,19 +1,25 @@
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
 
-// TODO: パスは実行時に指定。例: node create_slides_template.js ./data/slide_data.json ./data/additional_data.json
+// Usage: node create_slides_template.js [slide_data.json] [additional_data.json] [output.pptx]
 const dataPath = process.argv[2] || "./slide_data.json";
 const extraPath = process.argv[3] || "./additional_data.json";
 const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 const extra = JSON.parse(fs.readFileSync(extraPath, "utf8"));
 
+// Metadata from slide_data.json (set by the calling skill from config/company.yaml)
+const fyLabel = data.meta?.fy_label || "FY2026-FY2028";
+const companyName = data.meta?.company_name || "";
+
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
-pres.author = ""; // config/company.yaml の company.name を設定
-pres.title = "{fy_label} 中期事業計画"; // 実行時に置換
+pres.author = companyName;
+pres.title = `${fyLabel} 中期事業計画`;
 
 // ============================================================
-// Corporate Theme Style Constants
+// Corporate Theme Style Constants & Helpers
+// Canonical source: .claude/skills/pptx-corporate-theme/scripts/helpers.js
+// テンプレートのため直接コピーしているが、変更時はカノニカルソースと同期すること
 // ============================================================
 const C = {
   WHITE: "FFFFFF", BLACK: "000000",
@@ -32,12 +38,12 @@ function M(v) { if (v==null) return "—"; const m=v/1e6; return (m<0?"▲":"") 
 function M1(v) { if (v==null) return "—"; const m=v/1e6; return "¥" + Math.abs(m).toFixed(1) + "M"; }
 function Pct(v) { if (v==null) return "—"; return v.toFixed(1) + "%"; }
 
-function addHeader(s, title, sub) {
+function addHeader(s, title, sub, footerText) {
   s.addShape(pres.shapes.RECTANGLE, { x:0, y:0, w:10, h:0.04, fill:{color:C.GREEN} });
   s.addText(title, { x:0.5, y:0.15, w:9, h:0.5, fontFace:TF, fontSize:28, bold:true, color:C.DARK, margin:0 });
   if (sub) s.addText(sub, { x:0.5, y:0.65, w:9, h:0.25, fontFace:AF, fontSize:11, color:C.MID, margin:0 });
   s.addShape(pres.shapes.LINE, { x:0.5, y:5.38, w:9, h:0, line:{color:C.BORDER, width:0.5} });
-  s.addText("{company.name}｜{fy_label} 中期事業計画", { x:0.5, y:5.38, w:5, h:0.22, fontFace:AF, fontSize:7, color:C.LIGHT, margin:0 });
+  s.addText(footerText || `${companyName}｜${fyLabel} 中期事業計画`, { x:0.5, y:5.38, w:5, h:0.22, fontFace:AF, fontSize:7, color:C.LIGHT, margin:0 });
 }
 
 function bdr() { return {pt:0.5, color:C.BORDER}; }
@@ -78,8 +84,8 @@ const q = data.fy2026_quarterly;
   addHeader(s, "エグゼクティブサマリー", "// data.executive_summary.subtitle から取得");
 
   // 4 KPI cards — 値は slide_data.json から取得
-  const planYear = "FY2026"; // TODO: config から取得
-  const priorYear = "FY2025";
+  const planYear = data.meta?.plan_year || "FY2026";
+  const priorYear = data.meta?.prior_year || "FY2025";
   const kpis = [
     { label:"売上高", value: M(fy[planYear].revenue), sub:"YoY " + ((fy[planYear].revenue/fy[priorYear].revenue-1)*100).toFixed(0) + "%" },
     { label:"営業利益", value: M(fy[planYear].operating_profit), sub:"// 前年差をデータから算出" },
@@ -786,7 +792,7 @@ const q = data.fy2026_quarterly;
 // ============================================================
 // WRITE FILE
 // ============================================================
-const out = process.argv[3] || `output/${fy_label}_business_plan.pptx`;
+const out = process.argv[4] || `output/${fyLabel}_business_plan.pptx`;
 pres.writeFile({ fileName: out })
   .then(() => console.log("✅ PPTX created: " + out))
   .catch(err => console.error("❌ Error:", err));

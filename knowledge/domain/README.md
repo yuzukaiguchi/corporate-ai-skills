@@ -1,5 +1,7 @@
 # knowledge/domain/ — 専門知識
 
+> **Status**: このディレクトリは将来拡張用のスキャフォールディングです。tax/、legal/、labor/ は空（.gitkeep のみ）。専門知識ファイルは対応スキルの需要発生時に追加します。
+
 ## 目的
 
 税務・法務・労務の専門知識を格納するディレクトリ。詳細は [docs/architecture.md](../../docs/architecture.md) セクション 3-3 を参照。

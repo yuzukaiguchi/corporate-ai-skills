@@ -1,0 +1,196 @@
+<mxfile host="app.diagrams.net" modified="2026-03-13T00:00:00.000Z" agent="Claude Code" version="24.0.0" type="device">
+  <diagram id="purchase-request-flow" name="費用フロー：共通 — 購買申請（起点）">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="費用フロー：共通 — 購買申請（起点）" style="text;html=1;fontSize=28;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="10" width="1200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="購買申請の起票から支払経路への分岐まで" style="text;html=1;fontSize=14;fontStyle=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="0" y="50" width="1200" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane Container -->
+        <mxCell id="swimlane" value="" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=0;align=center;resizeLast=1;fillColor=none;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="50" y="85" width="1100" height="790" as="geometry" />
+        </mxCell>
+
+        <!-- Header Row -->
+        <mxCell id="headerRow" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=0;top=0;left=0;right=0;bottom=1;strokeColor=#666666;" vertex="1" parent="swimlane">
+          <mxGeometry width="1100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="headerCol1" value="申請者" style="shape=partialRectangle;connectable=0;fillColor=#FFE0B2;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;fontSize=16;align=center;strokeColor=#D6B656;" vertex="1" parent="headerRow">
+          <mxGeometry width="550" height="40" as="geometry">
+            <mxRectangle width="550" height="40" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="headerCol2" value="Claude Code" style="shape=partialRectangle;connectable=0;fillColor=#E1BEE7;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;fontSize=16;align=center;strokeColor=#9673A6;" vertex="1" parent="headerRow">
+          <mxGeometry x="550" width="550" height="40" as="geometry">
+            <mxRectangle width="550" height="40" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Body Row -->
+        <mxCell id="bodyRow" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=0;top=0;left=0;right=0;bottom=0;strokeColor=#666666;" vertex="1" parent="swimlane">
+          <mxGeometry y="40" width="1100" height="750" as="geometry" />
+        </mxCell>
+        <mxCell id="bodyCol1" value="" style="shape=partialRectangle;connectable=0;fillColor=#FFF8E7;top=0;left=0;bottom=0;right=0;overflow=hidden;strokeColor=#D6B656;opacity=30;" vertex="1" parent="bodyRow">
+          <mxGeometry width="550" height="750" as="geometry">
+            <mxRectangle width="550" height="750" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bodyCol2" value="" style="shape=partialRectangle;connectable=0;fillColor=#F3E5F5;top=0;left=0;bottom=0;right=0;overflow=hidden;strokeColor=#9673A6;opacity=30;" vertex="1" parent="bodyRow">
+          <mxGeometry x="550" width="550" height="750" as="geometry">
+            <mxRectangle width="550" height="750" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- START -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#333333;strokeColor=#333333;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="275" y="145" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1: 購買申請を作成 -->
+        <mxCell id="step1" value="freee画面で&lt;br&gt;&lt;b&gt;購買申請&lt;/b&gt;を作成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#D6B656;fontSize=14;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="190" y="200" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Note for Step 1 -->
+        <mxCell id="note1" value="対象: 年度予算に基づく支出、&lt;br&gt;都度執行の支出&lt;br&gt;&lt;br&gt;例外: 交通費は経費精算&lt;br&gt;（経路D）で処理" style="shape=note;size=15;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;align=left;spacingLeft=8;dashed=1;dashPattern=3 3;" vertex="1" parent="1">
+          <mxGeometry x="420" y="185" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="note1edge" style="edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=3 3;strokeColor=#D6B656;endArrow=none;" edge="1" source="step1" target="note1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2: 上長の事前承認 -->
+        <mxCell id="step2" value="上長の事前承認を受ける" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#D6B656;fontSize=14;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="190" y="300" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3: CSVダウンロード -->
+        <mxCell id="step3" value="Playwright MCPで&lt;br&gt;購買申請一覧をCSVダウンロード" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=14;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="700" y="390" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Note for Step 3 -->
+        <mxCell id="note3" value="freee購買申請はAPIで取得不可&lt;br&gt;→ 画面操作でCSVエクスポート&lt;br&gt;&lt;br&gt;このCSVが全経路の&lt;br&gt;照合台帳になる" style="shape=note;size=15;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;align=left;spacingLeft=8;dashed=1;dashPattern=3 3;" vertex="1" parent="1">
+          <mxGeometry x="960" y="375" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="note3edge" style="edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=3 3;strokeColor=#D6B656;endArrow=none;" edge="1" source="step3" target="note3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4: Google Driveに保存 -->
+        <mxCell id="step4" value="購買申請CSVを&lt;br&gt;Google Driveに保存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#9673A6;fontSize=14;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="700" y="490" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5: 支払手段に応じた経路へ -->
+        <mxCell id="step5" value="支払手段に応じた経路へ" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#D6B656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="210" y="570" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Branch A: 請求書→銀行振込 -->
+        <mxCell id="branchA" value="経路A:&lt;br&gt;請求書 → 銀行振込" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;arcSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="740" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Branch B: 法人クレカ -->
+        <mxCell id="branchB" value="経路B:&lt;br&gt;法人クレカ（UPSIDER）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=12;arcSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="740" width="170" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Branch C: 銀行口座引き落とし -->
+        <mxCell id="branchC" value="経路C:&lt;br&gt;銀行口座引き落とし" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=12;arcSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="740" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Branch D: 立替経費精算 -->
+        <mxCell id="branchD" value="経路D:&lt;br&gt;立替経費精算" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;fontSize=12;arcSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="740" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <!-- START → Step 1 -->
+        <mxCell id="e_start_s1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=blockThin;endFill=1;" edge="1" source="start" target="step1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1 → Step 2 -->
+        <mxCell id="e_s1_s2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=blockThin;endFill=1;" edge="1" source="step1" target="step2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2 → Step 3 (cross-lane) -->
+        <mxCell id="e_s2_s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=blockThin;endFill=1;" edge="1" source="step2" target="step3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="370" />
+              <mxPoint x="820" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 3 → Step 4 -->
+        <mxCell id="e_s3_s4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=blockThin;endFill=1;" edge="1" source="step3" target="step4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4 → Step 5 (cross-lane back) -->
+        <mxCell id="e_s4_s5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=blockThin;endFill=1;" edge="1" source="step4" target="step5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="560" />
+              <mxPoint x="290" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 5 → Branch A -->
+        <mxCell id="e_s5_bA" value="経路A" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E65100;strokeWidth=2;endArrow=blockThin;endFill=1;fontColor=#E65100;fontSize=11;fontStyle=1;labelBackgroundColor=none;" edge="1" source="step5" target="branchA" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="620" />
+              <mxPoint x="140" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 5 → Branch B -->
+        <mxCell id="e_s5_bB" value="経路B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1565C0;strokeWidth=2;endArrow=blockThin;endFill=1;fontColor=#1565C0;fontSize=11;fontStyle=1;labelBackgroundColor=none;" edge="1" source="step5" target="branchB" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 5 → Branch C -->
+        <mxCell id="e_s5_bC" value="経路C" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=2;endArrow=blockThin;endFill=1;fontColor=#2E7D32;fontSize=11;fontStyle=1;labelBackgroundColor=none;" edge="1" source="step5" target="branchC" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="620" />
+              <mxPoint x="510" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Step 5 → Branch D -->
+        <mxCell id="e_s5_bD" value="経路D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6A1B9A;strokeWidth=2;endArrow=blockThin;endFill=1;fontColor=#6A1B9A;fontSize=11;fontStyle=1;labelBackgroundColor=none;" edge="1" source="step5" target="branchD" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="620" />
+              <mxPoint x="690" y="620" />
+              <mxPoint x="690" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

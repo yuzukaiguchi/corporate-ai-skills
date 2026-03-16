@@ -1,0 +1,11 @@
+{
+  "_comment": "申込者（差出人）のデフォルト情報。",
+  "company_name": "株式会社Scalar",
+  "department": "コーポレート部",
+  "contact_name": "井口 柚香",
+  "sender_name": "深津 航",
+  "tel": "070-4806-4277",
+  "email": "backoffice@scalar-labs.com",
+  "postal_code": "162-0828",
+  "address": "東京都新宿区袋町5-1 faro神楽坂209"
+}
